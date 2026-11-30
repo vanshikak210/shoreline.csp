@@ -997,3 +997,114 @@ $sl-kit-tones: (
 
 // Account pages and preference looks (Profile / Preferences / Analytics).
 @import "shoreline-account";
+
+// ── Homepage hub (_includes/shoreline/home.html, assets/js/shoreline/home-hub.js) ──
+// Built from OCS components; these rules only fit them to Shoreline's look and themes.
+.sl-home {
+  .sl-hero--hub {
+    padding-top: 72px;
+    padding-bottom: 140px;
+
+    p { max-width: 640px; margin-left: auto; margin-right: auto; font-size: 1.15rem; }
+  }
+
+  // The chooser sits on the page, left-aligned like a tool, not a centered poster.
+  .sl-hub .sl-container,
+  .sl-explore .sl-container { text-align: left; }
+  .sl-hub h2,
+  .sl-explore h2 { text-align: left; &::after { margin-left: 0; } }
+
+  .sl-hub__tabs .ocs__tabs-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .sl-hub__tabs .ocs__tabs-btn {
+    white-space: nowrap;
+    font-family: $sl-heading-font;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.85rem 1.1rem;
+    @include sl-text-color($sl-muted);
+    border-bottom-width: 3px;
+
+    &.active {
+      @include sl-text-color($sl-heading);
+      border-bottom-color: $sl-teal;
+    }
+    &:focus-visible { outline: 3px solid $sl-sun; outline-offset: -3px; }
+  }
+
+  .sl-hub__panels { min-height: 0; }
+  .sl-hub .ocs__tabs-panel { padding: 1.75rem 0 0.5rem; }
+  .sl-hub .ocs__tabs-panel:focus-visible { outline: 2px dashed $sl-teal; outline-offset: 6px; }
+
+  .sl-hub h3 { margin: 0; font-size: 1.6rem; @include sl-text-color($sl-heading); }
+  .sl-hub .ocs__lead { @include sl-text-color($sl-text); max-width: 58ch; }
+
+  // Numbered steps: the OCS keypoint check mark becomes the step number in a sun-colored disc.
+  .sl-hub .ocs__keypoint { gap: 0.85rem; align-items: flex-start; @include sl-text-color($sl-text); }
+  .sl-hub .ocs__check {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: $sl-sun;
+    color: #1c244b;
+    font-family: $sl-heading-font;
+  }
+  .sl-hub .ocs__keypoint strong { @include sl-text-color($sl-heading); }
+
+  .sl-hub__doors { grid-template-columns: 1fr; align-content: start; }
+
+  // Doors: larger titles than the OCS default, Shoreline colors in every theme.
+  .ocs__nav-card {
+    padding: 1rem 1.15rem;
+    background: $sl-surface;
+    border-color: $sl-border;
+    border-left: 4px solid $sl-teal;
+    @include sl-text-color($sl-text);
+
+    &:hover, &:focus-visible { border-color: $sl-teal; background: $sl-mist; }
+    &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 2px; }
+  }
+  .ocs__nav-card-kicker { text-transform: none; letter-spacing: 0; font-size: 0.8rem; @include sl-text-color($sl-muted); }
+  .ocs__nav-card-title { font-family: $sl-heading-font; font-size: 1.2rem; @include sl-text-color($sl-heading); }
+  .ocs__nav-card .ocs__text { font-size: 0.92rem; @include sl-text-color($sl-text); }
+
+  // Right now: two callouts side by side (station status, your account).
+  .sl-section--mist { background: $sl-mist; }
+  .sl-now .sl-container { text-align: left; gap: 1.25rem; }
+  .sl-now .ocs__callout {
+    margin: 0;
+    padding: 1.5rem;
+    background: $sl-surface;
+    border: 1px solid $sl-border;
+    border-radius: 14px;
+    @include sl-text-color($sl-text);
+
+    h2 { margin: 0 0 0.75rem; font-size: 1.35rem; text-align: left; }
+    h2::after { display: none; }
+    p { @include sl-text-color($sl-text); }
+    .ocs__links { flex-wrap: wrap; gap: 10px; justify-content: flex-start; }
+  }
+  .sl-now__station { border-top: 6px solid $sl-sun !important; }
+
+  #stationStatus { font-family: $sl-body-font; font-size: 0.95rem; font-weight: 700; padding: 0.35rem 0.8rem; }
+  #stationStatus[data-state="open"] { background: #dff5e1; color: #1f6b2a; --pref-text-color: #1f6b2a; }
+  #stationStatus[data-state="closed"] { background: #fde7e7; color: #8f1d1d; --pref-text-color: #8f1d1d; }
+
+  .sl-explore__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 0; }
+  .sl-emergency { margin-top: 1rem; @include sl-text-color($sl-text); }
+  .sl-emergency a { @include sl-text-color($sl-teal-deep); font-weight: 700; }
+
+  @media (max-width: 760px) {
+    // The sticky header is taller on phones; keep /#volunteer etc. from hiding the heading.
+    .sl-hub { scroll-margin-top: 190px; }
+    .sl-explore__grid { grid-template-columns: 1fr; }
+    .sl-hub h3 { font-size: 1.35rem; }
+  }
+}

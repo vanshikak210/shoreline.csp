@@ -1,81 +1,105 @@
+{%- comment -%}
+  Shoreline homepage: a hub that sends people to the right page.
+  Words come from _data/shoreline_home.yml; the numbers live on Our Impact.
+  Built from OCS components only: ocs__tabs, ocs__split, ocs__keypoints, ocs__nav-grid /
+  ocs__nav-card, ocs__callout, ocs__status-pill, ocs__badge, ocs__btn.
+  Behaviour: assets/js/shoreline/home-hub.js (tabs, live Compass Station status, account strip).
+{%- endcomment -%}
+{%- assign home = site.data.shoreline_home -%}
+{%- assign contact = site.data.shoreline_pages.contact -%}
 <!-- markdownlint-disable MD033 -->
-<div class="shoreline-site">
+<div class="shoreline-site sl-home">
 
 {% include shoreline/header.html %}
 
-<section class="sl-hero" id="top">
+<section class="sl-hero sl-hero--hub" id="top">
     <div class="sl-container">
-        <h1>Everyone deserves a place to live.</h1>
-        <p>We help unsheltered individuals and families in San Diego's Central Beach Area find housing, health care, work, and support.</p>
-        <div class="ocs__links">
-            <a class="ocs__btn large alert-red fill" href="{{ '/shoreline/get-help' | relative_url }}">I Need Help</a>
-            <a class="ocs__btn large accent fill" href="{{ '/shoreline/volunteer' | relative_url }}">Volunteer</a>
-            <a class="ocs__btn large accent" href="{{ '/shoreline/donate' | relative_url }}">Donate</a>
+        <h1>{{ home.hero.title }}</h1>
+        <p>{{ home.hero.lead }}</p>
+    </div>
+</section>
+
+<section class="sl-section sl-hub" id="start" aria-labelledby="hubTitle">
+    <div class="sl-container">
+        <h2 id="hubTitle">What brings you here?</h2>
+        <div class="ocs__tabs sl-hub__tabs">
+            <ul class="ocs__tabs-list" role="tablist" aria-labelledby="hubTitle">
+                {%- for path in home.paths %}
+                <li role="presentation">
+                    <button type="button" class="ocs__tabs-btn{% if forloop.first %} active text-blue-500 border-blue-500{% endif %}"
+                            role="tab" id="tab-{{ path.id }}" aria-controls="panel-{{ path.id }}"
+                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                            {% unless forloop.first %}tabindex="-1"{% endunless %} data-path="{{ path.id }}">{{ path.tab }}</button>
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+        <div class="ocs__tabs-panels sl-hub__panels">
+            {%- for path in home.paths %}
+            <div class="ocs__tabs-panel" role="tabpanel" id="panel-{{ path.id }}" aria-labelledby="tab-{{ path.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+                <div class="ocs__split">
+                    <div class="ocs__stack">
+                        <h3>{{ path.heading }}</h3>
+                        <p class="ocs__lead">{{ path.lead }}</p>
+                        <div class="ocs__keypoints">
+                            {%- for step in path.steps %}
+                            <div class="ocs__keypoint"><b class="ocs__check" aria-hidden="true">{{ forloop.index }}</b><span><strong>{{ step.title }}</strong><br>{{ step.text }}</span></div>
+                            {%- endfor %}
+                        </div>
+                    </div>
+                    <nav class="ocs__nav-grid ocs__nav-grid--in-card sl-hub__doors" aria-label="{{ path.tab }}">
+                        {%- for door in path.doors %}
+                        {%- assign url = door.url -%}
+                        {%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
+                        <a class="ocs__nav-card" href="{{ url }}"{% if url contains "://" %} target="_blank" rel="noopener"{% endif %}>
+                            <span class="ocs__nav-card-kicker">{{ door.kicker }}</span>
+                            <span class="ocs__nav-card-title">{{ door.title }}</span>
+                            <span class="ocs__text">{{ door.text }}</span>
+                        </a>
+                        {%- endfor %}
+                    </nav>
+                </div>
+            </div>
+            {%- endfor %}
         </div>
     </div>
 </section>
 
-<section class="sl-section sl-section--teal">
-    <div class="sl-container sl-section__intro">
-        <h2>What Do We Do?</h2>
-        <p class="sl-section__lead">Harnessing the power of community relationships to address our neighborhood's most urgent social challenges.</p>
-        <p>For ten years, Shoreline has brought neighbors and partners together so unsheltered individuals and families in the Central Beach Area have a pathway to stability, dignity, and support.</p>
-    </div>
-</section>
-
-<section class="sl-section" id="impact">
-    <div class="sl-container">
-        <h2>Our Impact</h2>
-        <p class="sl-section__intro">What our community made possible in 2025.</p>
-
-        <div class="ocs__grid ocs__grid--standard cols-4">
-            <div class="ocs__grid-cell ocs__grid-cell--accent"><h3>23,154</h3>Encounters at The Compass Station</div>
-            <div class="ocs__grid-cell ocs__grid-cell--accent"><h3>13,430</h3>Guest visits</div>
-            <div class="ocs__grid-cell ocs__grid-cell--accent"><h3>1,022</h3>Street outreach engagements</div>
-            <div class="ocs__grid-cell ocs__grid-cell--accent"><h3>6,194</h3>Volunteer hours</div>
+<section class="sl-section sl-section--mist sl-now" aria-labelledby="nowTitle">
+    <div class="sl-container ocs__split">
+        <div class="ocs__callout sl-now__station">
+            <h2 id="nowTitle">Right now at The Compass Station</h2>
+            <p><span class="ocs__status-pill" id="stationStatus">Hours: Mon, Wed, Thu 10 AM to 4 PM · Tue, Fri 10 AM to 1 PM</span></p>
+            <p id="stationDetail">{{ contact.address }}</p>
+            <div class="ocs__links">
+                <a class="ocs__btn medium alert-red fill" href="tel:{{ contact.help_phone_tel }}">Call {{ contact.help_phone }}</a>
+                <a class="ocs__btn medium accent" href="https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109" target="_blank" rel="noopener">Directions</a>
+            </div>
         </div>
-        {%- assign report = site.data.shoreline_pages.impact_report %}
-        <p class="sl-note">From Shoreline's <a href="{{ report.url }}">{{ report.year }} Annual Impact Report</a>. <a href="{{ '/shoreline/impact' | relative_url }}">See our full impact</a></p>
-    </div>
-</section>
-
-<section class="sl-section sl-section--green">
-    <div class="sl-container">
-        <h2>How Can We Help You Today?</h2>
-        <p class="sl-section__intro">Whether you need support or want to give it, start here.</p>
-
-        <div class="ocs__grid ocs__grid--card cols-3">
-            <div class="ocs__grid-cell" id="need-help">
-                <h3>Need Help?</h3>
-                <p>Find the nearest shelter, get directions, and reach our outreach team.</p>
-                <a class="ocs__btn medium alert-red fill" href="{{ '/shoreline/get-help' | relative_url }}">Find Shelter</a>
-            </div>
-            <div class="ocs__grid-cell" id="volunteer">
-                <h3>Volunteer</h3>
-                <p>See where help is needed most and pick a shift that works for you.</p>
-                <a class="ocs__btn medium accent fill" href="{{ '/shoreline/volunteer' | relative_url }}">Pick a Shift</a>
-            </div>
-            <div class="ocs__grid-cell" id="donate">
-                <h3>Donate</h3>
-                <p>Give money or donate the items neighbors need right now. In 2025, 68% of Shoreline's spending went straight to programs.</p>
-                <a class="ocs__btn medium accent fill" href="{{ '/shoreline/donate' | relative_url }}">Give Today</a>
+        <div class="ocs__callout sl-now__account" id="hubAccount">
+            <h2>Your Shoreline account</h2>
+            <p>Sign in to choose how you help, keep your details, and log volunteer hours.</p>
+            <div class="ocs__links">
+                <a class="ocs__btn medium accent fill" href="{{ '/shoreline-login' | relative_url }}">Sign in or create an account</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="sl-section sl-section--emergency">
+<section class="sl-section sl-explore" aria-labelledby="exploreTitle">
     <div class="sl-container">
-        <div class="ocs__grid ocs__grid--standard cols-2">
-            <div class="ocs__grid-cell ocs__grid-cell--header">In an Emergency</div>
-            <div class="ocs__grid-cell">
-                <h3>Call 911</h3>
-                If you or someone near you is in danger.
-            </div>
-            <div class="ocs__grid-cell">
-                <h3>Call 2-1-1 San Diego</h3>
-                Free, 24/7 help finding shelter, food, and other services.
-            </div>
+        <h2 id="exploreTitle">Explore Shoreline</h2>
+        <nav class="ocs__nav-grid sl-explore__grid" aria-labelledby="exploreTitle">
+            {%- for door in home.explore %}
+            <a class="ocs__nav-card" href="{{ door.url | relative_url }}">
+                <span class="ocs__nav-card-kicker">{{ door.kicker }}</span>
+                <span class="ocs__nav-card-title">{{ door.title }}</span>
+                <span class="ocs__text">{{ door.text }}</span>
+            </a>
+            {%- endfor %}
+        </nav>
+        <div class="ocs__callout sl-emergency">
+            <strong>In an emergency, call 911.</strong> For shelter tonight, food or other services, call <a href="tel:211">2-1-1 San Diego</a>: free and open 24/7.
         </div>
     </div>
 </section>
@@ -85,3 +109,12 @@
 </div>
 <!-- markdownlint-enable MD033 -->
 
+<script type="application/json" id="compassHours">{{ home.compass_hours | jsonify }}</script>
+<script type="module">
+import { mountHomeHub } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
+mountHomeHub({
+    profileUrl: '{{ "/shoreline/profile" | relative_url }}',
+    preferencesUrl: '{{ "/shoreline/preferences" | relative_url }}',
+    analyticsUrl: '{{ "/shoreline/analytics" | relative_url }}',
+});
+</script>

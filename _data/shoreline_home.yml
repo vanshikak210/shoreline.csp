@@ -1,0 +1,75 @@
+# Homepage hub (_includes/shoreline/home.html). Edit the words here, not in the HTML.
+# The homepage is a hub: it sends people to the right page. Numbers live on Our Impact.
+
+hero:
+  title: "Everyone deserves a place to live."
+  lead: "Shoreline Community Services helps unsheltered neighbors in San Diego's Central Beach Area find housing, health care, work and support. Start wherever you are."
+
+# "What brings you here?" One tab per path. `id` is also the link: /#volunteer opens that tab.
+paths:
+  - id: help
+    tab: "I need help"
+    heading: "Help starts with one visit or one call"
+    lead: "You don't need an appointment to walk into The Compass Station, and our help line can tell you what's open today."
+    steps:
+      - { title: "Call or walk in", text: "Call (858) 247-7088 or come to 1004 Chalcedony St during open hours." }
+      - { title: "Meet a Guide", text: "A volunteer Guide greets you and asks what you need today." }
+      - { title: "Take the next step", text: "Showers, mail, IDs, a nurse, benefits, or a housing navigator." }
+    doors:
+      - { kicker: "Fastest", title: "Call the help line", text: "(858) 247-7088", url: "tel:+18582477088" }
+      - { kicker: "In person", title: "Get directions", text: "1004 Chalcedony St, San Diego", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109" }
+      - { kicker: "Everything we offer", title: "Get Help page", text: "Services, hours and what to bring.", url: "/shoreline/get-help" }
+      - { kicker: "Tonight", title: "Find a shelter bed", text: "Call 2-1-1, free and open 24/7.", url: "tel:211" }
+  - id: volunteer
+    tab: "I want to volunteer"
+    heading: "Give a few hours, change someone's week"
+    lead: "Create an account, tell us how you want to help, and log every hour you give on your profile."
+    steps:
+      - { title: "Create an account", text: "Pick \"Volunteer\" in the short survey after you sign up." }
+      - { title: "Choose a role", text: "Compass Station Guide, street outreach, nurse, or events and drives." }
+      - { title: "Log your hours", text: "Your profile keeps a running total of the time you give." }
+    doors:
+      - { kicker: "Start here", title: "Create an account", text: "Takes a minute.", url: "/shoreline-login" }
+      - { kicker: "See the roles", title: "Volunteer page", text: "How it works and where you're needed.", url: "/shoreline/volunteer" }
+      - { kicker: "Already volunteering", title: "Log my hours", text: "Add a shift to your profile.", url: "/shoreline/profile" }
+  - id: give
+    tab: "I want to give"
+    heading: "Give money, give things, or run a drive"
+    lead: "Every gift keeps The Compass Station open: showers, mail, IDs, a nurse, and a team that helps neighbors find housing and work."
+    steps:
+      - { title: "Give money", text: "One-time or monthly, through Shoreline's official giving page." }
+      - { title: "Drop off items", text: "New socks, underwear, toiletries, water bottles and snacks." }
+      - { title: "Rally your people", text: "Run a sock drive or collect winter gear for Share the Warmth." }
+    doors:
+      - { kicker: "Money", title: "Donate", text: "Ways to give and what a gift does.", url: "/shoreline/donate" }
+      - { kicker: "Official site", title: "Give on shorelinecs.org", text: "Shoreline's secure giving page.", url: "https://shorelinecs.org/donate/" }
+      - { kicker: "Things", title: "Most-needed items", text: "What to bring to The Compass Station.", url: "/shoreline/donate" }
+  - id: learn
+    tab: "I want to learn more"
+    heading: "Ten years of neighbors helping neighbors"
+    lead: "See the programs, the people behind them, and what the community made possible this year."
+    steps:
+      - { title: "The Compass Station", text: "A drop-in resource center at the heart of everything Shoreline does." }
+      - { title: "Outreach and respite", text: "Volunteers on the street, and a safe place to recover after the hospital." }
+      - { title: "Community Care Crew", text: "Paid transitional jobs so members can work their way home." }
+    doors:
+      - { kicker: "Programs and results", title: "Our Impact", text: "Stories, highlights and the 2025 report.", url: "/shoreline/impact" }
+      - { kicker: "The source", title: "shorelinecs.org", text: "Shoreline's official website.", url: "https://shorelinecs.org" }
+      - { kicker: "How we built this", title: "About this project", text: "Our CSP capstone with Shoreline.", url: "/capstone/shoreline-volunteer/" }
+
+# The Compass Station's hours (Pacific time); day 0 is Sunday. Matches Get Help.
+compass_hours:
+  - { day: 1, open: "10:00", close: "16:00" }
+  - { day: 2, open: "10:00", close: "13:00", note: "appointments 1 to 4 PM" }
+  - { day: 3, open: "10:00", close: "16:00" }
+  - { day: 4, open: "10:00", close: "16:00" }
+  - { day: 5, open: "10:00", close: "13:00" }
+
+# Every place the site goes, as one grid of doors.
+explore:
+  - { kicker: "Services", title: "Get Help", text: "Help line, hours, directions and services.", url: "/shoreline/get-help" }
+  - { kicker: "Time", title: "Volunteer", text: "Roles and how to start.", url: "/shoreline/volunteer" }
+  - { kicker: "Money and items", title: "Donate", text: "Ways to give.", url: "/shoreline/donate" }
+  - { kicker: "Results", title: "Our Impact", text: "Programs, stories and the 2025 report.", url: "/shoreline/impact" }
+  - { kicker: "Your account", title: "My Profile", text: "Your details and volunteer hours.", url: "/shoreline/profile" }
+  - { kicker: "Your account", title: "Preferences", text: "Language, theme, text size, read aloud.", url: "/shoreline/preferences" }
