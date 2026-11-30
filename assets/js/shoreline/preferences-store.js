@@ -8,6 +8,7 @@
 import { normalizePreferences, preferenceAttributes, translateCookieDomains } from './preferences-model.js';
 import { themeVariables, fontById } from './theme-model.js';
 import { mountReadAloud } from './read-aloud.js';
+import { keepNamesUntranslated } from './protected-names.js';
 
 const STORAGE_KEY = 'shoreline.preferences';
 // The theme's CSS variables, cached so the inline script in _includes/shoreline/header.html
@@ -84,7 +85,10 @@ export function applyLanguage(language) {
         return;
     }
     const current = document.documentElement.getAttribute('data-translate-lang') || '';
-    if (current !== language) api.applyLanguage(language);
+    if (current === language) return;
+    // Mark the brand and place names before Google Translate reads the page.
+    if (language) keepNamesUntranslated();
+    api.applyLanguage(language);
 }
 
 /** Remove every googtrans cookie this page can see, including ones on parent domains. */

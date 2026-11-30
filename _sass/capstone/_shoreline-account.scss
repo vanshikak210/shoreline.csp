@@ -274,6 +274,22 @@ html[data-sl-motion="reduce"] .shoreline-site {
   box-shadow: 0 6px 18px rgba(28, 36, 75, 0.25);
 }
 
+// Shown when the device has no voice for the page language (read-aloud.js).
+.sl-voice-note {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 80px;
+  z-index: 31;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: $sl-navy;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(28, 36, 75, 0.25);
+}
+
 // Floating language button (assets/js/shoreline/language-fab.js), bottom right on every
 // Shoreline page; the read-aloud button sits bottom left.
 .sl-lang-fab {
@@ -369,3 +385,8 @@ html[data-sl-motion="reduce"] .shoreline-site {
   &[aria-pressed="true"] { background: color-mix(in srgb, currentColor 15%, transparent); }
   svg { display: block; }
 }
+
+// Follow-along read aloud (read-aloud-highlight.js): soft tint on the sentence being read,
+// sun-yellow on the word being spoken. Fixed colors, readable in every theme.
+::highlight(sl-reading-sentence) { background-color: rgba(67, 192, 212, 0.22); }
+::highlight(sl-reading-word) { background-color: #fcb900; color: #1c244b; }

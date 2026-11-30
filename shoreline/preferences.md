@@ -116,6 +116,7 @@ custom_header: true
         <div class="ocs__field">
             <label class="ocs__label" for="prefVoice">Voice</label>
             <select class="ocs__input medium" id="prefVoice" name="voice"></select>
+            <small id="voiceNote" role="status"></small>
         </div>
         <div class="ocs__field">
             <label class="ocs__label" for="prefRate">Speed <output id="prefRateValue" for="prefRate"></output></label>

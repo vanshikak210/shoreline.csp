@@ -967,12 +967,18 @@ class GlobalNodCursor {
     const wasReset = window.localStorage.getItem('preferencesReset');
     if (wasReset === 'true') return;
 
-    // (3) Restore the user's saved theme (background, text color, font, accent,
+    // (3) Shoreline pages apply their own saved language, theme and read aloud
+    //     (assets/js/shoreline/preferences-store.js). This init runs after their
+    //     module, so applying the OCS language here would cancel Shoreline's
+    //     translation (an OCS language of '' clears the googtrans cookie).
+    if (document.querySelector('.shoreline-site')) return;
+
+    // (4) Restore the user's saved theme (background, text color, font, accent,
     //     selection color, button shape, language, etc.). No-op for guests.
     const prefs = LocalStoragePreferencesStore.get();
     if (prefs) ThemePreferencesEngine.apply(prefs);
 
-    // (4) Restart head-tracking on every navigation if the user has it enabled,
+    // (5) Restart head-tracking on every navigation if the user has it enabled,
     //     but only on pages that don't already render the dashboard's own toggle.
     GlobalNodCursor.init();
   }

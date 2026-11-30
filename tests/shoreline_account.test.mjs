@@ -200,3 +200,124 @@ test('signing in keeps device choices when the account has none, else follows th
     // A save that never reached the account wins over the account's older copy.
     assert.equal(accountSyncAction({ remote: { theme: 'midnight' }, local, unsynced: true }), 'upload');
 });
+
+test('the brand and place names are split out so translation can skip them', async () => {
+    const { nameSegments } = await import('../assets/js/shoreline/protected-names.js');
+    // Spaces around a name stay inside it, so translation can't glue words to it.
+    assert.deepEqual(nameSegments("Shoreline's Compass Station in San Diego"), [
+        { text: 'Shoreline', name: true }, { text: "'s", name: false }, { text: ' Compass Station ', name: true },
+        { text: 'in', name: false }, { text: ' San Diego', name: true },
+    ]);
+    assert.deepEqual(nameSegments('No names here'), [{ text: 'No names here', name: false }]);
+    // Whole words only: "Shorelines" is not the brand name.
+    assert.deepEqual(nameSegments('Shorelines'), [{ text: 'Shorelines', name: false }]);
+});
+
+// ── Natural voices per language, pauses, and follow-along positions (read-aloud-model.js) ──
+test('the most natural voice for the page language is chosen, never a novelty voice', async () => {
+    const { rankVoices, chooseVoice } = await import('../assets/js/shoreline/read-aloud-model.js');
+    const voices = [
+        { name: 'Zarvox', lang: 'en-US', localService: true },
+        { name: 'Samantha', lang: 'en-US', localService: true },
+        { name: 'Ava (Premium)', lang: 'en-US', localService: true },
+        { name: 'Google español', lang: 'es-ES', localService: false },
+        { name: 'Mónica', lang: 'es_ES', localService: true },
+    ];
+    assert.equal(rankVoices(voices, 'en')[0].name, 'Ava (Premium)');
+    assert.equal(rankVoices(voices, 'en').at(-1).name, 'Zarvox');
+    // On-device voices win over Chrome's online ones: they report words and keep playing.
+    assert.equal(chooseVoice(voices, '', 'es').name, 'Mónica');
+    // A chosen English voice is kept for English pages but not used to read Spanish.
+    assert.equal(chooseVoice(voices, 'Samantha', 'en').name, 'Samantha');
+    assert.equal(chooseVoice(voices, 'Samantha', 'es').name, 'Mónica');
+    assert.equal(chooseVoice(voices, '', 'te'), null);
+    // The online voice is still used when it is the only one for the language.
+    assert.equal(chooseVoice([{ name: 'Google 日本語', lang: 'ja-JP', localService: false }], '', 'ja').name, 'Google 日本語');
+});
+
+test('English pages are read in a US voice unless the browser asks for another region', async () => {
+    const { chooseVoice, speechLocale } = await import('../assets/js/shoreline/read-aloud-model.js');
+    assert.equal(speechLocale('en', []), 'en-us');
+    assert.equal(speechLocale('en', ['en-GB', 'en']), 'en-gb');
+    assert.equal(speechLocale('es', ['en-US']), 'es-us');
+    assert.equal(speechLocale('fa', []), 'fa');
+    const voices = [
+        { name: 'Google UK English Female', lang: 'en-GB', localService: false },
+        { name: 'Daniel', lang: 'en-GB', localService: true },
+        { name: 'Samantha', lang: 'en-US', localService: true },
+    ];
+    assert.equal(chooseVoice(voices, '', speechLocale('en', [])).name, 'Samantha');
+});
+
+test('Persian is read by an Arabic voice when the device has no Persian one', async () => {
+    const { chooseVoice } = await import('../assets/js/shoreline/read-aloud-model.js');
+    const voices = [
+        { name: 'Lekha', lang: 'hi-IN', localService: true },
+        { name: 'Geeta', lang: 'te-IN', localService: true },
+        { name: 'Majed', lang: 'ar-001', localService: true },
+        { name: 'Samantha', lang: 'en-US', localService: true },
+    ];
+    assert.equal(chooseVoice(voices, '', 'fa').name, 'Majed');
+    assert.equal(chooseVoice([...voices, { name: 'Dilara', lang: 'fa-IR', localService: true }], '', 'fa').name, 'Dilara');
+    // An English voice is never used for these pages, even when it was picked in Preferences.
+    assert.equal(chooseVoice(voices, 'Samantha', 'fa').name, 'Majed');
+    // Hindi is read by a Hindi voice (a Telugu voice is silent on Hindi text).
+    assert.equal(chooseVoice(voices, '', 'hi-in').name, 'Lekha');
+    assert.equal(chooseVoice(voices.filter(v => v.name !== 'Lekha'), '', 'hi-in'), null);
+});
+
+test('words are found in languages written without spaces', async () => {
+    const { wordAt } = await import('../assets/js/shoreline/read-aloud-model.js');
+    const text = '我们帮助社区';
+    const word = wordAt(text, 0, 'zh');
+    assert.ok(word.end > 0 && word.end < text.length, `expected one word, got ${text.slice(word.start, word.end)}`);
+    assert.deepEqual(wordAt('Shoreline community', 0, 'en'), { start: 0, end: 9 });
+});
+
+test('headings and labels end with a pause instead of running into the next line', async () => {
+    const { speakableText } = await import('../assets/js/shoreline/read-aloud-model.js');
+    assert.equal(speakableText('Our Impact\nWhat we did.\n\nDonate'), 'Our Impact. What we did. Donate.');
+});
+
+test('Hindi, Chinese and Urdu pages pause with their own full stop, never a spoken "dot"', async () => {
+    const { composeReading, sentenceStop, speechChunks } = await import('../assets/js/shoreline/read-aloud-model.js');
+    assert.equal(sentenceStop('hi'), '।');
+    assert.equal(sentenceStop('zh-CN'), '。');
+    assert.equal(sentenceStop('fa'), '.');
+    const heading = {}, body = {};
+    const hindi = composeReading([
+        { text: 'हम क्या करते हैं', block: heading },
+        { text: 'उपयोग करना।', block: body },
+        { text: 'Shoreline', block: {} },
+    ], '।').text;
+    assert.equal(hindi, 'हम क्या करते हैं। उपयोग करना। Shoreline');
+    // A danda ends a sentence, so long Hindi text splits there.
+    assert.deepEqual(speechChunks('पहला वाक्य। दूसरा वाक्य।', 12), ['पहला वाक्य।', 'दूसरा वाक्य।']);
+});
+
+test('page text pieces join with pauses and keep track of where each letter came from', async () => {
+    const { composeReading, wordAt } = await import('../assets/js/shoreline/read-aloud-model.js');
+    const blockA = {};
+    const blockB = {};
+    const reading = composeReading([
+        { text: '  Need   Help', block: blockA },
+        { text: '?', block: blockA },
+        { text: 'Find shelter', block: blockB },
+        { text: 'Pick a shift', block: {} },
+    ]);
+    assert.equal(reading.text, 'Need Help? Find shelter. Pick a shift');
+    assert.deepEqual(reading.positions[0], { piece: 0, offset: 2 });
+    assert.equal(reading.positions[reading.text.indexOf('Find') - 1], null);  // added pause space
+    const find = wordAt(reading.text, reading.text.indexOf('shelter'));
+    assert.equal(reading.text.slice(find.start, find.end), 'shelter');
+    const brand = wordAt('Shoreline’s team', 0);
+    assert.equal('Shoreline’s team'.slice(brand.start, brand.end), 'Shoreline’s');
+});
+
+test('chunk offsets point back into the text they came from', async () => {
+    const { speechChunkRanges } = await import('../assets/js/shoreline/read-aloud-model.js');
+    const text = 'One sentence. Two sentence! ' + 'many words '.repeat(30);
+    const ranges = speechChunkRanges(text, 50);
+    assert.equal(text.slice(ranges[0].start, ranges[0].end), 'One sentence. Two sentence!');
+    assert.ok(ranges.every(({ start, end }) => end - start <= 50 && text[start] !== ' ' && text[end - 1] !== ' '));
+});
