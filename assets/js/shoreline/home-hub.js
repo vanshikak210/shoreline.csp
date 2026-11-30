@@ -1,7 +1,7 @@
 ---
 ---
-// Homepage hub (_includes/shoreline/home.html): the "What brings you here?" tabs, the live
-// Compass Station status, and the account card (welcome back + quick actions when signed in).
+// Homepage hub (_includes/shoreline/home.html): the compass (four directions as tabs), the
+// live Compass Station status in the sun, and the account line (sign in, or hi + hours + quick links).
 
 import { apiURI, getShorelineUser } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 import { isShorelineAdmin } from '{{ site.baseurl }}/assets/js/shoreline/account-model.js';
@@ -42,7 +42,7 @@ export function stationStatus(hours, date = new Date()) {
         const left = toMinutes(today.close) - minutes;
         return {
             open: true,
-            headline: left <= 30 ? `Open now, closes in ${left} min` : `Open now until ${clockLabel(today.close)}`,
+            headline: left <= 30 ? `Open, closes in ${left} min` : `Open until ${clockLabel(today.close)}`,
             detail: today.note ? `Walk in any time before ${clockLabel(today.close)} (${today.note}).` : `Walk in any time before ${clockLabel(today.close)}.`,
         };
     }
@@ -54,7 +54,7 @@ export function stationStatus(hours, date = new Date()) {
         const when = ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[d];
         return {
             open: false,
-            headline: `Closed now, opens ${when} at ${clockLabel(slot.open)}`,
+            headline: `Closed · opens ${when} ${clockLabel(slot.open)}`,
             detail: 'The help line can still point you to food, shelter and services.',
         };
     }
@@ -64,7 +64,7 @@ export function stationStatus(hours, date = new Date()) {
 // ---- Tabs (OCS ocs__tabs: the active tab carries active/text-blue-500/border-blue-500) ----
 
 function mountTabs() {
-    const tabs = [...document.querySelectorAll('.sl-hub [role="tab"]')];
+    const tabs = [...document.querySelectorAll('.sl-compass [role="tab"]')];
     if (!tabs.length) return;
     const select = (tab, { focus = false, updateHash = true } = {}) => {
         tabs.forEach(t => {
@@ -76,9 +76,7 @@ function mountTabs() {
             t.tabIndex = on ? 0 : -1;
             document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
-        // On a phone the tab row scrolls sideways: keep the chosen tab in view.
-        const list = tab.closest('.ocs__tabs-list');
-        if (list) list.scrollLeft = Math.max(0, tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2);
+        document.querySelector('.sl-compass')?.setAttribute('data-heading', tab.dataset.path);
         if (focus) tab.focus();
         if (updateHash) history.replaceState(null, '', `#${tab.dataset.path}`);
     };
@@ -98,10 +96,7 @@ function mountTabs() {
     // /#volunteer (or #help, #give, #learn) opens that path, so other pages can link straight to it.
     const fromHash = () => {
         const wanted = tabs.find(t => `#${t.dataset.path}` === location.hash);
-        if (wanted) {
-            select(wanted, { updateHash: false });
-            document.getElementById('start').scrollIntoView();
-        }
+        if (wanted) select(wanted, { updateHash: false });
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
@@ -118,7 +113,8 @@ function mountStatus() {
         const status = stationStatus(hours);
         pill.textContent = status.headline;
         pill.dataset.state = status.open ? 'open' : 'closed';
-        document.getElementById('stationDetail').textContent = status.detail;
+        pill.title = status.detail;
+        pill.closest('.sl-compass')?.setAttribute('data-station', status.open ? 'open' : 'closed');
     };
     render();
     setInterval(render, 60000);
@@ -131,32 +127,28 @@ function el(tag, attrs = {}, text = '') {
 }
 
 async function mountAccount({ profileUrl, preferencesUrl, analyticsUrl }) {
-    const card = document.getElementById('hubAccount');
-    if (!card) return;
+    const slot = document.getElementById('hubAccount');
+    if (!slot) return;
     const user = await getShorelineUser();
-    if (!user) return;  // signed out: keep the sign-in card from the HTML
+    if (!user) return;  // signed out: keep the Sign in button from the HTML
 
     const first = String(user.name || user.uid || '').trim().split(/\s+/)[0] || 'friend';
-    const actions = el('div', { className: 'ocs__links' });
-    actions.append(
-        el('a', { className: 'ocs__btn medium accent fill', href: `${profileUrl}#hoursForm` }, 'Log hours'),
-        el('a', { className: 'ocs__btn medium accent', href: profileUrl }, 'My profile'),
-        el('a', { className: 'ocs__btn medium accent', href: preferencesUrl }, 'Preferences'),
-    );
-    if (isShorelineAdmin(user)) actions.append(el('a', { className: 'ocs__btn medium accent', href: analyticsUrl }, 'Analytics'));
-    const summary = el('p', {}, 'Pick up where you left off.');
-    card.replaceChildren(el('h2', {}, `Welcome back, ${first}`), summary, actions);
+    const hello = el('span', { className: 'sl-panel__hello' }, `Hi, ${first}`);
+    const links = [
+        el('a', { className: 'ocs__btn small accent fill', href: `${profileUrl}#hoursForm` }, 'Log hours'),
+        el('a', { className: 'ocs__btn small accent', href: profileUrl }, 'Profile'),
+        el('a', { className: 'ocs__btn small accent', href: preferencesUrl }, 'Preferences'),
+    ];
+    if (isShorelineAdmin(user)) links.push(el('a', { className: 'ocs__btn small accent', href: analyticsUrl }, 'Analytics'));
+    slot.replaceChildren(hello, ...links);
 
     // Their volunteer total, when the backend has it (plain GET: no CORS preflight).
     try {
         const res = await fetch(`${apiURI}/api/shoreline/profile`, { mode: 'cors', credentials: 'include', cache: 'no-store' });
         if (!res.ok) return;
-        const profile = await res.json();
-        const hours = Number(profile.total_hours) || 0;
-        summary.textContent = hours
-            ? `You've given ${hours % 1 ? hours.toFixed(1) : hours} hour${hours === 1 ? '' : 's'} across ${profile.shifts} shift${profile.shifts === 1 ? '' : 's'}. Thank you.`
-            : 'No hours logged yet. Add your first shift on your profile.';
-    } catch (_) { /* keep the generic line */ }
+        const hours = Number((await res.json()).total_hours) || 0;
+        if (hours) hello.textContent = `Hi, ${first} · ${hours % 1 ? hours.toFixed(1) : hours} hours given`;
+    } catch (_) { /* keep the short greeting */ }
 }
 
 export function mountHomeHub(urls) {
