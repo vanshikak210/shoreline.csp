@@ -999,304 +999,286 @@ $sl-kit-tones: (
 @import "shoreline-account";
 
 // ── Homepage hub (_includes/shoreline/home.html, assets/js/shoreline/home-hub.js) ──
-// One screen, no page scroll, no top bar: the ocean scene is the page, and a compass
-// (for The Compass Station) points to the four paths. OCS components inside; these rules
-// place them on the scene. The panel scrolls inside itself on very short screens.
+// One screen, no page scroll, no top bar: the ocean is the page. In the middle,
+// "What do you need today?" search with quick chips; along the bottom, a door to every page.
+// OCS components inside; these rules place them on the scene.
 body:has(.sl-home) { overflow: hidden; }
 .page-content:has(.sl-home) { padding: 0; }
 .sl-home > .sl-header,
 .sl-home > .sl-footer { display: none; }
+
+.sl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .sl-hubscreen {
   position: fixed;
   inset: 0;
   z-index: 5;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 0 clamp(24px, 4vw, 64px);
-  padding: clamp(16px, 3vh, 32px) clamp(16px, 5vw, 72px) clamp(56px, 9vh, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(10px, 2vh, 22px);
+  padding: clamp(14px, 2.5vh, 26px) clamp(16px, 4vw, 56px) clamp(44px, 7vh, 72px);
   overflow: hidden;
   @include sl-text-color(#fff);
   background:
-    radial-gradient(ellipse at 18% 108%, rgba(67, 192, 212, 0.55), transparent 60%),
-    linear-gradient(180deg, $sl-navy 0%, #23406f 48%, #2b7fa6 80%, $sl-teal 100%);
+    radial-gradient(ellipse at 85% -10%, rgba(252, 185, 0, 0.28), transparent 45%),
+    radial-gradient(ellipse at 15% 110%, rgba(67, 192, 212, 0.55), transparent 60%),
+    linear-gradient(180deg, $sl-navy 0%, #23406f 50%, #2b7fa6 82%, $sl-teal 100%);
 
-  // The same rolling waves as the other pages, along the bottom edge.
   &::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     bottom: -1px;
-    height: 90px;
+    height: 70px;
     background: $sl-page;
     -webkit-mask-image: $sl-wave-back, $sl-wave-mid, $sl-wave-front;
     mask-image: $sl-wave-back, $sl-wave-mid, $sl-wave-front;
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
-    -webkit-mask-size: 1440px 80px, 1440px 64px, 1440px 40px;
-    mask-size: 1440px 80px, 1440px 64px, 1440px 40px;
+    -webkit-mask-size: 1440px 64px, 1440px 50px, 1440px 32px;
+    mask-size: 1440px 64px, 1440px 50px, 1440px 32px;
     -webkit-mask-position: 0 100%, 300px 100%, 0 100%;
     mask-position: 0 100%, 300px 100%, 0 100%;
     animation: sl-waves 24s linear infinite;
     pointer-events: none;
-    opacity: 0.9;
+    opacity: 0.85;
   }
   > * { position: relative; z-index: 1; }
 }
 
+.sl-hubscreen__top {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .sl-hubscreen__brand {
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 10px;
   font-family: $sl-heading-font;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
+  text-decoration: none;
   @include sl-text-color(#fff);
 
+  img { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 3px; }
   small { display: block; font-size: 0.8rem; font-weight: 500; color: $sl-sun; --pref-text-color: #{$sl-sun}; }
-  .sl-logo__sun { width: 34px; height: 34px; }
 }
 
-.sl-hubscreen__compass {
+.sl-hubscreen__corner { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.sl-station {
+  font-family: $sl-body-font;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c244b;
+  --pref-text-color: #1c244b;
+
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #9aa8bb; }
+  &[data-state="open"]::before { background: #2e9e44; }
+  &[data-state="closed"]::before { background: #cf2e2e; }
+}
+
+// The finder: logo, question, search, chips.
+.sl-finder {
+  align-self: center;
+  width: min(760px, 100%);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  min-height: 0;
   text-align: center;
+  min-height: 0;
 
   h1 {
     margin: 0;
-    max-width: 16ch;
-    font-size: clamp(1.7rem, 3.6vw, 3rem);
-    line-height: 1.08;
+    font-size: clamp(1.8rem, 4.4vw, 3.3rem);
+    line-height: 1.05;
     @include sl-text-color(#fff);
     text-shadow: 0 4px 24px rgba(10, 20, 50, 0.35);
   }
 }
 
-.sl-hubscreen__ask {
-  margin: 0.6rem 0 clamp(38px, 6vh, 52px);
-  font-size: 1.05rem;
+.sl-finder__logo {
+  width: clamp(64px, 11vh, 104px);
+  height: clamp(64px, 11vh, 104px);
+  margin-bottom: clamp(8px, 1.8vh, 18px);
+  border-radius: 50%;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 12px 40px rgba(8, 18, 45, 0.35);
+}
+
+.sl-finder__tagline {
+  max-width: 60ch;
+  margin: 0.6rem 0 clamp(12px, 2.4vh, 24px);
+  font-size: 1rem;
   @include sl-text-color(rgba(255, 255, 255, 0.85));
 }
 
-// The compass: a ring with four points; the needle turns to the chosen path.
-.sl-compass {
-  --size: min(46vh, 34vw, 440px);
+.sl-finder__form {
   position: relative;
-  width: var(--size);
-  height: var(--size);
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) center / 2px 100% no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) center / 100% 2px no-repeat,
-    radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 55%, transparent 56%);
-
-  // Needle: from the sun toward the chosen point.
-  &::before {
-    content: "";
-    position: absolute;
-    left: calc(50% - 3px);
-    bottom: 50%;
-    width: 6px;
-    height: 44%;
-    border-radius: 6px 6px 0 0;
-    background: linear-gradient(0deg, transparent, $sl-sun);
-    transform-origin: 50% 100%;
-    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-  &[data-heading="volunteer"]::before { transform: rotate(90deg); }
-  &[data-heading="give"]::before { transform: rotate(180deg); }
-  &[data-heading="learn"]::before { transform: rotate(270deg); }
+  width: 100%;
 }
 
-// The four points sit on the ring (OCS tab buttons in Shoreline colors).
-.sl-compass .sl-compass__point {
+.sl-finder__icon {
   position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
   z-index: 2;
-  max-width: 9.5em;
-  padding: 0.55rem 0.9rem;
-  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.sl-finder .ocs__input {
+  width: 100%;
+  height: auto;
+  padding: 1rem 1.1rem 1rem 3.1rem;
+  border: 3px solid transparent;
   border-radius: 999px;
-  background: rgba(20, 34, 70, 0.55);
-  font-family: $sl-heading-font;
-  font-size: clamp(0.85rem, 1.25vw, 1.02rem);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: normal;
-  @include sl-text-color(#fff);
-  backdrop-filter: blur(4px);
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  background: #fff;
+  color: #1c244b;
+  font-size: 1.1rem;
+  box-shadow: 0 16px 40px rgba(8, 18, 45, 0.35);
 
-  &:hover { background: rgba(20, 34, 70, 0.8); border-color: #fff; }
-  &.active {
-    background: $sl-sun;
-    border-color: $sl-sun;
-    @include sl-text-color(#1c244b);
-  }
-  &:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  &::placeholder { color: #6b7280; }
+  &:focus { outline: none; border-color: $sl-sun; }
 }
-.sl-compass__point--help { top: 0; left: 50%; transform: translate(-50%, -50%); }
-.sl-compass__point--volunteer { top: 50%; right: 0; transform: translate(45%, -50%); }
-.sl-compass__point--give { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
-.sl-compass__point--learn { top: 50%; left: 0; transform: translate(-45%, -50%); }
 
-// The sun in the middle is The Compass Station: bright when open, dim when closed.
-.sl-compass__sun {
+// Matches drop over the chips; each is an OCS nav card.
+.sl-finder__results {
   position: absolute;
-  inset: 27%;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border-radius: 50%;
-  padding: 8px;
-  background: radial-gradient(circle at 40% 35%, #ffe07a, $sl-sun 70%);
-  box-shadow: 0 0 0 10px rgba(252, 185, 0, 0.18), 0 0 60px 10px rgba(252, 185, 0, 0.35);
-  transition: filter 0.3s, box-shadow 0.3s;
-
-  .sl-compass__sun-name {
-    font-family: $sl-heading-font;
-    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
-    font-weight: 700;
-    line-height: 1.15;
-    @include sl-text-color(#1c244b);
-  }
-  .ocs__status-pill {
-    max-width: 100%;
-    font-family: $sl-body-font;
-    font-size: clamp(0.62rem, 0.9vw, 0.78rem);
-    font-weight: 700;
-    white-space: normal;
-    background: rgba(255, 255, 255, 0.85);
-    color: #1c244b;
-    --pref-text-color: #1c244b;
-  }
-}
-.sl-compass[data-station="closed"] .sl-compass__sun {
-  filter: saturate(0.35) brightness(0.95);
-  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08);
-}
-.sl-compass [data-state="open"] { color: #1f6b2a !important; }
-.sl-compass [data-state="closed"] { color: #8f1d1d !important; }
-
-// The chosen path's panel: a card on the water.
-.sl-hubscreen__panels {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 0;
-}
-
-.sl-panel {
-  min-height: 0;
+  left: 12px;
+  right: 12px;
+  top: calc(100% + 8px);
+  z-index: 10;
+  display: grid;
+  gap: 4px;
+  max-height: min(46vh, 420px);
   overflow-y: auto;
-  padding: clamp(16px, 3vh, 28px) clamp(18px, 2.4vw, 32px);
-  border-radius: 22px 22px 22px 6px;
+  padding: 8px;
+  border-radius: 18px;
   background: $sl-surface;
-  box-shadow: 0 24px 60px rgba(8, 18, 45, 0.35);
+  box-shadow: 0 20px 50px rgba(8, 18, 45, 0.4);
   text-align: left;
-  @include sl-text-color($sl-text);
 
-  &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 4px; }
-
-  h2 {
-    margin: 0 0 0.8rem;
-    font-size: clamp(1.3rem, 2.2vw, 1.85rem);
-    line-height: 1.15;
-    @include sl-text-color($sl-heading);
-    &::after { display: none; }
-  }
-
-  .ocs__keypoints { gap: 0.45rem; margin-bottom: 0.9rem; }
-  .ocs__keypoint { gap: 0.7rem; align-items: flex-start; font-size: 0.95rem; @include sl-text-color($sl-text); }
-  .ocs__keypoint strong { @include sl-text-color($sl-heading); }
-  .ocs__check {
-    display: grid;
-    place-items: center;
-    flex: 0 0 1.7rem;
-    height: 1.7rem;
-    border-radius: 50%;
-    background: $sl-sun;
-    color: #1c244b;
-    font-family: $sl-heading-font;
-    font-size: 0.9rem;
-  }
-}
-
-.sl-panel__doors {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  &[hidden] { display: none; }
 
   .ocs__nav-card {
-    gap: 2px;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid $sl-border;
+    gap: 1px;
+    padding: 0.6rem 0.85rem;
+    border: 0;
     border-radius: 12px;
-    background: $sl-mist;
+    background: transparent;
     @include sl-text-color($sl-text);
 
-    &:hover, &:focus-visible { border-color: $sl-teal; background: $sl-surface; }
-    &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 2px; }
+    &[aria-selected="true"], &:hover { background: $sl-mist; transform: none; }
   }
-  .ocs__nav-card-title { font-family: $sl-heading-font; font-size: 1.05rem; @include sl-text-color($sl-heading); }
-  .ocs__nav-card .ocs__text { font-size: 0.85rem; @include sl-text-color($sl-text); }
+  .ocs__nav-card-title { font-family: $sl-heading-font; font-size: 1.02rem; @include sl-text-color($sl-heading); }
+  .ocs__text { font-size: 0.85rem; @include sl-text-color($sl-text); }
 }
 
-.sl-panel__foot {
-  display: flex;
+.sl-finder__none { margin: 0; padding: 0.75rem; @include sl-text-color($sl-text); }
+
+.sl-finder__chips {
+  justify-content: center;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: clamp(12px, 2.2vh, 20px);
+
+  .ocs__btn {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff !important;
+    --pref-text-color: #fff;
+    font-weight: 600;
+
+    &:hover, &:focus-visible { color: #1c244b !important; background: #fff; color: #1c244b; --pref-text-color: #1c244b; }
+  }
+}
+
+// Doors along the bottom: one per page, each with its own drawing.
+.sl-doors {
+  width: min(1180px, 100%);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sl-door.ocs__nav-card {
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0.85rem 0.95rem;
+  border: 0;
+  border-radius: 16px;
+  background: $sl-surface;
+  box-shadow: 0 10px 30px rgba(8, 18, 45, 0.25);
+  @include sl-text-color($sl-text);
+
+  &:hover, &:focus-visible { background: $sl-mist; transform: translateY(-3px); }
+  &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 2px; }
+
+  .ocs__nav-card-title { flex: 0 0 auto; font-family: $sl-heading-font; font-size: 1.05rem; @include sl-text-color($sl-heading); }
+  .ocs__text { font-size: 0.8rem; line-height: 1.3; @include sl-text-color($sl-muted); }
+}
+.sl-door__icon { flex: 0 0 auto; width: 36px; height: 36px; color: $sl-teal-deep; margin-bottom: 2px; }
+.sl-door--1 .sl-door__icon { color: #cf2e2e; }   // Get Help stands out in the alert red
+
+.sl-hubscreen__help {
+  margin: 0;
   font-size: 0.9rem;
+  text-align: center;
   @include sl-text-color(rgba(255, 255, 255, 0.92));
 
-  #hubAccount { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  a:not(.ocs__btn) { font-weight: 700; color: $sl-sun; --pref-accent-color: #{$sl-sun}; }
-}
-.sl-panel__hello { font-weight: 700; @include sl-text-color(#fff); }
-
-[data-sl-motion="reduce"] .sl-compass::before { transition: none; }
-
-// Phones and narrow windows: compass on top, panel below; still one screen.
-@media (max-width: 820px) {
-  .sl-hubscreen {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto minmax(0, 1fr);
-    gap: 10px;
-    padding: 14px 14px 64px;
-  }
-  .sl-hubscreen__brand { font-size: 1.1rem; small { display: inline; margin-left: 4px; } }
-  .sl-hubscreen__compass h1 { font-size: clamp(1.35rem, 6vw, 1.8rem); max-width: none; }
-  .sl-hubscreen__ask { margin: 0.25rem 0 24px; font-size: 0.95rem; }
-  .sl-compass { --size: min(30vh, 56vw); margin-bottom: 22px; }
-  .sl-compass .sl-compass__point { font-size: 0.78rem; padding: 0.4rem 0.6rem; max-width: 7.5em; }
-  .sl-compass__point--volunteer { transform: translate(30%, -50%); }
-  .sl-compass__point--learn { transform: translate(-30%, -50%); }
-  .sl-hubscreen__panels { justify-content: flex-start; min-height: 0; }
-  .sl-panel { flex: 1 1 auto; padding: 14px 16px; border-radius: 18px; }
-  .sl-panel h2 { font-size: 1.2rem; }
-  // On a phone the doors matter most: the steps are on each page anyway.
-  .sl-panel .ocs__keypoints { display: none; }
-  .sl-panel__doors .ocs__nav-card .ocs__text { display: none; }
-  .sl-panel__foot { font-size: 0.8rem; margin-top: 8px; }
+  a { font-weight: 700; color: $sl-sun; --pref-accent-color: #{$sl-sun}; }
 }
 
-// Short phones (iPhone SE size): smaller compass and title so the doors stay on screen.
-@media (max-width: 820px) and (max-height: 720px) {
-  .sl-hubscreen__compass h1 { font-size: 1.2rem; }
-  .sl-hubscreen__ask { margin-bottom: 20px; }
-  .sl-compass { --size: min(24vh, 50vw); margin-bottom: 18px; }
-  .sl-compass__sun .sl-compass__sun-name { display: none; }
-  .sl-panel__help { display: none; }
+[data-sl-motion="reduce"] .sl-door.ocs__nav-card:hover { transform: none; }
+
+// Tablets and phones: three doors a row, smaller type; still one screen.
+@media (max-width: 900px) {
+  .sl-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sl-door.ocs__nav-card { align-items: center; text-align: center; padding: 0.6rem 0.4rem; .ocs__text { display: none; } }
+  .sl-door__icon { width: 30px; height: 30px; }
+}
+
+@media (max-width: 600px) {
+  .sl-hubscreen { padding: 12px 12px 48px; gap: 10px; }
+  .sl-hubscreen__brand { font-size: 1.05rem; small { display: none; } img { width: 36px; height: 36px; } }
+  .sl-station { font-size: 0.72rem; padding: 0.3rem 0.6rem; }
+  .sl-hubscreen__brand span { display: none; }
+  .sl-finder__tagline { display: none; }
+  .sl-finder h1 { margin-bottom: 14px; }
+  .sl-finder .ocs__input { font-size: 1rem; padding: 0.8rem 1rem 0.8rem 2.8rem; }
+  .sl-finder__icon { left: 14px; }
+  .sl-finder__chips .ocs__btn { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+  .sl-door.ocs__nav-card .ocs__nav-card-title { font-size: 0.9rem; }
+  .sl-hubscreen__help { font-size: 0.78rem; }
+}
+
+@media (max-height: 700px) and (max-width: 600px) {
+  .sl-finder__logo { display: none; }
 }

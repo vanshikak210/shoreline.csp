@@ -1,10 +1,8 @@
 {%- comment -%}
-  Shoreline homepage: one screen, no scrolling, no top bar. The page is the hub.
-  A compass (Shoreline runs The Compass Station) points four ways: get help, volunteer,
-  give, learn. Picking a direction opens its panel with the next steps and the doors in.
-  The sun in the middle of the compass is The Compass Station's live open/closed status.
-  Words: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
-  OCS components: ocs__tabs-btn, ocs__keypoints, ocs__nav-grid / ocs__nav-card, ocs__status-pill, ocs__btn.
+  Shoreline homepage: one screen, no scrolling, no top bar. The page is the hub:
+  "What do you need today?" search, quick chips, and a row of doors to every page.
+  Words and the search list: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
+  OCS components: ocs__input, ocs__btn (chips), ocs__nav-grid / ocs__nav-card, ocs__status-pill.
 {%- endcomment -%}
 {%- assign home = site.data.shoreline_home -%}
 {%- assign contact = site.data.shoreline_pages.contact -%}
@@ -15,58 +13,55 @@
 {% include shoreline/header.html %}
 
 <main class="sl-hubscreen" id="start">
-    <div class="sl-hubscreen__brand" translate="no">
-        <span class="sl-logo__sun" aria-hidden="true"></span>
-        <span>Shoreline <small>Community Services</small></span>
+    <div class="sl-hubscreen__top">
+        <a class="sl-hubscreen__brand" href="{{ '/' | relative_url }}" translate="no">
+            <img src="{{ '/images/capstone/shoreline.jpeg' | relative_url }}" alt="" width="44" height="44">
+            <span>Shoreline <small>Community Services</small></span>
+        </a>
+        <div class="sl-hubscreen__corner">
+            <a class="ocs__status-pill sl-station" id="stationStatus" href="{{ '/shoreline/get-help' | relative_url }}"
+               title="The Compass Station, 1004 Chalcedony St">The Compass Station</a>
+            <span id="hubAccount"><a class="ocs__btn small accent fill" href="{{ '/shoreline-login' | relative_url }}">Sign in</a></span>
+        </div>
     </div>
 
-    <section class="sl-hubscreen__compass" aria-labelledby="hubTitle">
-        <h1 id="hubTitle">{{ home.hero.title }}</h1>
-        <p class="sl-hubscreen__ask">Where do you want to go?</p>
+    <section class="sl-finder" aria-labelledby="hubTitle">
+        <img class="sl-finder__logo" src="{{ '/images/capstone/shoreline.jpeg' | relative_url }}" alt="Shoreline Community Services logo: people joined around a rising sun" width="96" height="96">
+        <h1 id="hubTitle">{{ home.title }}</h1>
+        <p class="sl-finder__tagline">{{ home.tagline }}</p>
 
-        <div class="sl-compass" role="tablist" aria-label="Where do you want to go?">
-            {%- for path in home.paths %}
-            <button type="button" class="ocs__tabs-btn sl-compass__point sl-compass__point--{{ path.id }}{% if forloop.first %} active text-blue-500 border-blue-500{% endif %}"
-                    role="tab" id="tab-{{ path.id }}" aria-controls="panel-{{ path.id }}"
-                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                    {% unless forloop.first %}tabindex="-1"{% endunless %} data-path="{{ path.id }}">{{ path.tab }}</button>
+        <form class="sl-finder__form" role="search" id="hubSearch">
+            <label class="sl-sr-only" for="hubQuery">Search Shoreline</label>
+            <svg class="sl-finder__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input class="ocs__input large" id="hubQuery" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="{{ home.placeholder }}" role="combobox" aria-autocomplete="list"
+                   aria-expanded="false" aria-controls="hubResults">
+            <div class="sl-finder__results" id="hubResults" role="listbox" aria-label="Matches" hidden></div>
+        </form>
+
+        <nav class="ocs__links sl-finder__chips" aria-label="Popular">
+            {%- for chip in home.chips %}
+            {%- assign url = chip.url -%}
+            {%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
+            <a class="ocs__btn small pill" href="{{ url }}">{{ chip.label }}</a>
             {%- endfor %}
-            <div class="sl-compass__sun" aria-live="polite">
-                <span class="sl-compass__sun-name">The Compass Station</span>
-                <span class="ocs__status-pill" id="stationStatus">Mon, Wed, Thu 10 to 4 · Tue, Fri 10 to 1</span>
-            </div>
-        </div>
+        </nav>
     </section>
 
-    <section class="sl-hubscreen__panels" aria-label="Your next steps">
-        {%- for path in home.paths %}
-        <div class="sl-panel" role="tabpanel" id="panel-{{ path.id }}" aria-labelledby="tab-{{ path.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
-            <h2>{{ path.heading }}</h2>
-            <div class="ocs__keypoints">
-                {%- for step in path.steps %}
-                <div class="ocs__keypoint"><b class="ocs__check" aria-hidden="true">{{ forloop.index }}</b><span><strong>{{ step.title }}</strong> {{ step.text }}</span></div>
-                {%- endfor %}
-            </div>
-            <nav class="ocs__nav-grid ocs__nav-grid--in-card sl-panel__doors" aria-label="{{ path.tab }}">
-                {%- for door in path.doors %}
-                {%- assign url = door.url -%}
-                {%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
-                <a class="ocs__nav-card" href="{{ url }}"{% if url contains "://" %} target="_blank" rel="noopener"{% endif %}>
-                    <span class="ocs__nav-card-title">{{ door.title }}</span>
-                    <span class="ocs__text">{{ door.text }}</span>
-                </a>
-                {%- endfor %}
-            </nav>
-        </div>
+    <nav class="ocs__nav-grid sl-doors" aria-label="Every page">
+        {%- for door in home.doors %}
+        <a class="ocs__nav-card sl-door sl-door--{{ forloop.index }}" href="{{ door.url | relative_url }}">
+            {%- include shoreline/door-icon.html index=forloop.index %}
+            <span class="ocs__nav-card-title">{{ door.title }}</span>
+            <span class="ocs__text">{{ door.text }}</span>
+        </a>
         {%- endfor %}
+    </nav>
 
-        <div class="sl-panel__foot">
-            <span id="hubAccount">
-                <a class="ocs__btn small accent fill" href="{{ '/shoreline-login' | relative_url }}">Sign in</a>
-            </span>
-            <span class="sl-panel__help">Need help now? <a href="tel:{{ contact.help_phone_tel }}">{{ contact.help_phone }}</a> · Emergency: <a href="tel:911">911</a> · Shelter tonight: <a href="tel:211">2-1-1</a></span>
-        </div>
-    </section>
+    <p class="sl-hubscreen__help">
+        Need help now? <a href="tel:{{ contact.help_phone_tel }}">{{ contact.help_phone }}</a>
+        · In danger: <a href="tel:911">911</a> · Shelter tonight: <a href="tel:211">2-1-1</a>
+    </p>
 </main>
 
 {% include shoreline/footer.html %}
@@ -74,6 +69,14 @@
 </div>
 <!-- markdownlint-enable MD033 -->
 
+{%- comment -%} The search list, with each link resolved here so the script needs no baseurl logic. {%- endcomment -%}
+{%- capture search_json -%}[
+{%- for item in home.search -%}
+{%- assign url = item.url -%}
+{%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif -%}
+{"title":{{ item.title | jsonify }},"text":{{ item.text | jsonify }},"url":{{ url | jsonify }},"words":{{ item.words | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]{%- endcapture -%}
+<script type="application/json" id="hubSearchData">{{ search_json }}</script>
 <script type="application/json" id="compassHours">{{ home.compass_hours | jsonify }}</script>
 <script type="module">
 import { mountHomeHub } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';

@@ -1,10 +1,9 @@
 ---
 ---
-// Homepage hub (_includes/shoreline/home.html): the compass (four directions as tabs), the
-// live Compass Station status in the sun, and the account line (sign in, or hi + hours + quick links).
+// Homepage hub (_includes/shoreline/home.html): the "What do you need today?" search,
+// the live Compass Station status pill, and the sign-in / avatar corner.
 
-import { apiURI, getShorelineUser } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
-import { isShorelineAdmin } from '{{ site.baseurl }}/assets/js/shoreline/account-model.js';
+import { renderShorelineAuth } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 
 const ZONE = 'America/Los_Angeles';
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -42,7 +41,7 @@ export function stationStatus(hours, date = new Date()) {
         const left = toMinutes(today.close) - minutes;
         return {
             open: true,
-            headline: left <= 30 ? `Open, closes in ${left} min` : `Open until ${clockLabel(today.close)}`,
+            headline: left <= 30 ? `Compass Station: open, closes in ${left} min` : `Compass Station: open until ${clockLabel(today.close)}`,
             detail: today.note ? `Walk in any time before ${clockLabel(today.close)} (${today.note}).` : `Walk in any time before ${clockLabel(today.close)}.`,
         };
     }
@@ -54,55 +53,116 @@ export function stationStatus(hours, date = new Date()) {
         const when = ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[d];
         return {
             open: false,
-            headline: `Closed · opens ${when} ${clockLabel(slot.open)}`,
+            headline: `Compass Station: closed, opens ${when} ${clockLabel(slot.open)}`,
             detail: 'The help line can still point you to food, shelter and services.',
         };
     }
-    return { open: false, headline: 'Closed now', detail: 'Call the help line for what is open.' };
+    return { open: false, headline: 'Compass Station: closed', detail: 'Call the help line for what is open.' };
 }
 
-// ---- Tabs (OCS ocs__tabs: the active tab carries active/text-blue-500/border-blue-500) ----
+// ---- Search (pure: list + words typed -> best matches) ----
 
-function mountTabs() {
-    const tabs = [...document.querySelectorAll('.sl-compass [role="tab"]')];
-    if (!tabs.length) return;
-    const select = (tab, { focus = false, updateHash = true } = {}) => {
-        tabs.forEach(t => {
-            const on = t === tab;
-            t.classList.toggle('active', on);
-            t.classList.toggle('text-blue-500', on);
-            t.classList.toggle('border-blue-500', on);
-            t.setAttribute('aria-selected', String(on));
-            t.tabIndex = on ? 0 : -1;
-            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-        });
-        document.querySelector('.sl-compass')?.setAttribute('data-heading', tab.dataset.path);
-        if (focus) tab.focus();
-        if (updateHash) history.replaceState(null, '', `#${tab.dataset.path}`);
-    };
-    tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(tab));
-        tab.addEventListener('keydown', event => {
-            const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-            if (event.key in keys) {
-                event.preventDefault();
-                select(tabs[(i + keys[event.key] + tabs.length) % tabs.length], { focus: true });
-            } else if (event.key === 'Home' || event.key === 'End') {
-                event.preventDefault();
-                select(tabs[event.key === 'Home' ? 0 : tabs.length - 1], { focus: true });
-            }
-        });
+const normalize = text => String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, ' ');
+
+/**
+ * The items that match what was typed, best first (at most `limit`).
+ * Every word typed must match the title, text or extra words; a title match counts most.
+ */
+export function rankMatches(items, query, limit = 6) {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    const scored = [];
+    items.forEach((item, order) => {
+        const title = normalize(item.title);
+        const words = normalize(`${item.words} ${item.text}`).split(/\s+/);
+        const titleWords = title.split(/\s+/);
+        let score = 0;
+        for (const term of terms) {
+            if (titleWords.some(w => w.startsWith(term))) score += 3;
+            else if (words.some(w => w.startsWith(term))) score += 2;
+            else if (title.includes(term) || words.some(w => w.includes(term))) score += 1;
+            else return;  // every word typed has to match somewhere
+        }
+        scored.push({ item, score, order });
     });
-    // /#volunteer (or #help, #give, #learn) opens that path, so other pages can link straight to it.
-    const fromHash = () => {
-        const wanted = tabs.find(t => `#${t.dataset.path}` === location.hash);
-        if (wanted) select(wanted, { updateHash: false });
-    };
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
+    return scored.sort((a, b) => b.score - a.score || a.order - b.order).slice(0, limit).map(s => s.item);
 }
 
-// ---- Live status and account card ----
+function mountSearch() {
+    const form = document.getElementById('hubSearch');
+    const input = document.getElementById('hubQuery');
+    const box = document.getElementById('hubResults');
+    const dataEl = document.getElementById('hubSearchData');
+    if (!form || !input || !box || !dataEl) return;
+    const items = JSON.parse(dataEl.textContent);
+    let matches = [];
+    let active = -1;
+
+    const open = isOpen => {
+        box.hidden = !isOpen;
+        input.setAttribute('aria-expanded', String(isOpen));
+    };
+    const highlight = index => {
+        active = index;
+        [...box.children].forEach((row, i) => row.setAttribute('aria-selected', String(i === index)));
+        if (index >= 0) input.setAttribute('aria-activedescendant', `hubResult-${index}`);
+        else input.removeAttribute('aria-activedescendant');
+    };
+    const render = () => {
+        matches = rankMatches(items, input.value);
+        box.replaceChildren();
+        if (!input.value.trim()) { open(false); return; }
+        if (!matches.length) {
+            const none = document.createElement('p');
+            none.className = 'sl-finder__none';
+            none.textContent = 'Nothing matched. Try "shower", "food" or "volunteer", or call the help line: (858) 247-7088.';
+            box.append(none);
+        }
+        matches.forEach((item, i) => {
+            // Each match is an OCS nav card; text goes in with textContent (never HTML).
+            const row = document.createElement('a');
+            row.className = 'ocs__nav-card';
+            row.id = `hubResult-${i}`;
+            row.href = item.url;
+            row.setAttribute('role', 'option');
+            row.tabIndex = -1;
+            const title = document.createElement('span');
+            title.className = 'ocs__nav-card-title';
+            title.textContent = item.title;
+            const text = document.createElement('span');
+            text.className = 'ocs__text';
+            text.textContent = item.text;
+            row.append(title, text);
+            row.addEventListener('mouseenter', () => highlight(i));
+            box.append(row);
+        });
+        open(true);
+        highlight(matches.length ? 0 : -1);
+    };
+
+    input.addEventListener('input', render);
+    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+    input.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            if (!matches.length) return;
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            highlight((active + step + matches.length) % matches.length);
+        } else if (event.key === 'Escape') {
+            input.value = '';
+            render();
+        }
+    });
+    // Enter goes to the highlighted match (the best one unless the arrows moved).
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const choice = matches[active] || matches[0];
+        if (choice) window.location.href = choice.url;
+    });
+    document.addEventListener('click', event => { if (!form.contains(event.target)) open(false); });
+}
+
+// ---- Live status and account corner ----
 
 function mountStatus() {
     const pill = document.getElementById('stationStatus');
@@ -113,46 +173,15 @@ function mountStatus() {
         const status = stationStatus(hours);
         pill.textContent = status.headline;
         pill.dataset.state = status.open ? 'open' : 'closed';
-        pill.title = status.detail;
-        pill.closest('.sl-compass')?.setAttribute('data-station', status.open ? 'open' : 'closed');
+        pill.title = `${status.detail} 1004 Chalcedony St.`;
     };
     render();
     setInterval(render, 60000);
 }
 
-function el(tag, attrs = {}, text = '') {
-    const node = Object.assign(document.createElement(tag), attrs);
-    if (text) node.textContent = text;
-    return node;
-}
-
-async function mountAccount({ profileUrl, preferencesUrl, analyticsUrl }) {
-    const slot = document.getElementById('hubAccount');
-    if (!slot) return;
-    const user = await getShorelineUser();
-    if (!user) return;  // signed out: keep the Sign in button from the HTML
-
-    const first = String(user.name || user.uid || '').trim().split(/\s+/)[0] || 'friend';
-    const hello = el('span', { className: 'sl-panel__hello' }, `Hi, ${first}`);
-    const links = [
-        el('a', { className: 'ocs__btn small accent fill', href: `${profileUrl}#hoursForm` }, 'Log hours'),
-        el('a', { className: 'ocs__btn small accent', href: profileUrl }, 'Profile'),
-        el('a', { className: 'ocs__btn small accent', href: preferencesUrl }, 'Preferences'),
-    ];
-    if (isShorelineAdmin(user)) links.push(el('a', { className: 'ocs__btn small accent', href: analyticsUrl }, 'Analytics'));
-    slot.replaceChildren(hello, ...links);
-
-    // Their volunteer total, when the backend has it (plain GET: no CORS preflight).
-    try {
-        const res = await fetch(`${apiURI}/api/shoreline/profile`, { mode: 'cors', credentials: 'include', cache: 'no-store' });
-        if (!res.ok) return;
-        const hours = Number((await res.json()).total_hours) || 0;
-        if (hours) hello.textContent = `Hi, ${first} · ${hours % 1 ? hours.toFixed(1) : hours} hours given`;
-    } catch (_) { /* keep the short greeting */ }
-}
-
-export function mountHomeHub(urls) {
-    mountTabs();
+export function mountHomeHub() {
+    mountSearch();
     mountStatus();
-    mountAccount(urls);
+    // Same corner as every other Shoreline page: Login button, or the avatar with its menu.
+    renderShorelineAuth(document.getElementById('hubAccount'));
 }
