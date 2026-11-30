@@ -1037,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', function(){
        <div>
            <h3><a href="{% post_url 2026-09-11-shoreline-volunteer-capstone %}">Shoreline Community Services</a></h3>
            <p>Extending Shoreline Community Services' outreach through smarter volunteer coordination and easier giving, this capstone project bridges technology and grassroots community care in San Diego.</p>
-           <p>Team: Vanshika Keswani, Nitya Kasse, Hsu-Cheng Lin</p>
+           <p>Team: Vanshika Keswani, Nitya Kasse</p>
        </div>
    </div>
 

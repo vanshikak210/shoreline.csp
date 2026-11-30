@@ -70,6 +70,24 @@ permalink: /capstone/shoreline-volunteer/
 
 Follow our team's actual issues, assignments, and progress on GitHub.
 
+<div class="ocs__callout">
+    <strong>Mandatory team meeting:</strong> every other Wednesday, 1:45 - 2:15 PM, with our Shoreline partners.
+    <span id="shorelineNextMeeting"></span>
+    Each meeting gets an agenda card on the board (labels <code>meeting</code> and <code>mandatory</code>).
+</div>
+
+<script>
+// Next meeting: every 14 days from Wednesday Nov 18, 2026 (same rhythm as
+// .github/workflows/partner-meeting.yml, which opens each agenda issue).
+(function () {
+    var el = document.getElementById('shorelineNextMeeting');
+    if (!el) return;
+    var next = new Date(2026, 10, 18, 14, 15);  // end of the first meeting, local time
+    while (next < new Date()) next.setDate(next.getDate() + 14);
+    el.textContent = 'Next: ' + next.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '.';
+})();
+</script>
+
 {% if shoreline_data.Board %}
 {% include ocs_kanban_board.html url=shoreline_data.Board.url filter=shoreline_data.Board.filter title=shoreline_data.Board.title %}
 {% endif %}
@@ -78,7 +96,7 @@ Follow our team's actual issues, assignments, and progress on GitHub.
 
 ---
 
-<div class="ocs__grid ocs__grid--card cols-3">
+<div class="ocs__grid ocs__grid--card cols-2">
     <div class="ocs__grid-cell ocs__grid-cell--header">Teammates/Collaborators</div>
     <div class="ocs__grid-cell ocs__grid-cell--accent">
         <strong>Nitya Hamsini Kasse</strong>
@@ -93,10 +111,6 @@ Follow our team's actual issues, assignments, and progress on GitHub.
         <a class="ocs__btn alert-green iridescent fill small" href="https://github.com/vanshikak210">
             GitHub
         </a>
-    </div>
-    <div class="ocs__grid-cell ocs__grid-cell--accent">
-        <strong>Hsu-Cheng Lin</strong>
-        <p>Technologist/Developer</p>
     </div>
 </div>
 
