@@ -1,0 +1,77 @@
+# Our Impact (/shoreline/impact): stories, not numbers. Rendered by _includes/shoreline/impact.html
+# with assets/js/shoreline/impact.js. The figures are on /shoreline/report.
+#
+# Photos are Shoreline Community Services' own, loaded from shorelinecs.org (credited on the page).
+
+photos:
+  hero: "https://shorelinecs.org/wp-content/uploads/2026/04/shoreline1-16-1024x683.jpg"
+  compass: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
+  outreach: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
+  respite: "https://shorelinecs.org/wp-content/uploads/2024/01/Respite-Hotels-web-e1705612206935.webp"
+  crew: "https://shorelinecs.org/wp-content/uploads/2024/01/CCC-Images-DSC-2925.webp"
+
+hero:
+  title: "Our Impact"
+  lead: "Ten years of neighbors helping neighbors in San Diego's Central Beach Area. Walk through a visit, meet the programs, and see what the community made possible."
+
+# "A visit to The Compass Station": one guest's morning, step by step (Back / Next).
+visit:
+  heading: "A visit to The Compass Station"
+  intro: "Follow one guest through a morning at Shoreline's drop-in center."
+  steps:
+    - title: "Walk in"
+      text: "No appointment needed. A volunteer Guide says hello by name, offers coffee, and asks what would help most today."
+    - title: "Get clean"
+      text: "A hot shower, a haircut and a load of laundry. For a lot of guests, this is the first time in days they've felt like themselves."
+    - title: "Get your papers back"
+      text: "Shoreline holds guests' mail and helps replace lost IDs and birth certificates, the papers every job and lease asks for."
+    - title: "See a nurse"
+      text: "A volunteer nurse checks a sore foot. Acupuncture, dental care, and mental health and substance use support are also on site."
+    - title: "Plan the next step"
+      text: "A housing navigator and a benefits specialist sit down with the guest: Medi-Cal, CalFresh, a housing application, or a paid job with the Community Care Crew."
+
+# Programs: one tab each.
+programs:
+  - id: compass
+    name: "The Compass Station"
+    photo: compass
+    alt: "The Compass Station, Shoreline's drop-in resource center"
+    text: "Shoreline's drop-in resource center and the heart of daily operations. Guests meet housing navigators, benefits specialists, healthcare providers and volunteer Guides; get mail, ID and document help; and use laundry, showers, haircuts, computers and Wi-Fi."
+    helps: "Anyone experiencing homelessness in the Central Beach Area, five days a week."
+    link: { label: "Hours and services", url: "/shoreline/get-help" }
+  - id: outreach
+    name: "Volunteer Community Outreach"
+    photo: outreach
+    alt: "Volunteers working together in the community"
+    text: "Trained volunteers, accompanied by Family Health Centers, walk the Central Beach Area offering food, water, supplies, first aid and a friendly face, and invite people to The Compass Station."
+    helps: "Neighbors living outside who haven't come in yet."
+    link: { label: "Join the outreach team", url: "/shoreline/volunteer" }
+  - id: respite
+    name: "Medical Respite Hotel Program"
+    photo: respite
+    alt: "A hotel used for the medical respite program"
+    text: "People discharged from a hospital or emergency room recover in a safe, dignified hotel room with follow-up care, food, medication support and case management, instead of going back to the street."
+    helps: "Medically fragile neighbors who need a place to heal."
+    link: { label: "Get help", url: "/shoreline/get-help" }
+  - id: crew
+    name: "Community Care Crew"
+    photo: crew
+    alt: "A Community Care Crew member sweeping up trash in Pacific Beach"
+    text: "Paid transitional jobs (street cleaning, power washing, landscaping, janitorial work and graffiti removal) with case management, career counseling and a path to move up. Coming in 2026: Compass Commons, micro-cabins where Crew members can live while they prepare for permanent housing."
+    helps: "Neighbors ready to work their way home."
+    link: { label: "Support the Crew", url: "/shoreline/donate" }
+
+# 2025 highlights: tap a card to read the story.
+highlights:
+  - title: "No Neighbor Hungry"
+    teaser: "When CalFresh froze, the community stepped in."
+    text: "When a temporary CalFresh freeze during the federal government shutdown put neighbors at risk of hunger, the community donated shelf-stable food that went out through The Compass Station."
+  - title: "Share the Warmth"
+    teaser: "Winter gear, chosen by the people who need it."
+    text: "Neighbors collected winter essentials for the annual Holiday Giveaway, where Guests choose the items they need most."
+  - title: "Community Events"
+    teaser: "Bingo, a hoopla, a festival and carols."
+    text: "Black Tie Bingo, Summer Hoopla, the Family Fall Festival and Cocktails & Carols brought supporters together and raised funds."
+  - title: "Compass Commons"
+    teaser: "Coming in 2026: a place to live while you work."
+    text: "An on-site micro-cabin community where Care Crew members can live while they prepare for permanent housing."

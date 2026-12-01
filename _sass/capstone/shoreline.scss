@@ -1232,3 +1232,151 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-intro__logo { display: none; }
   .sl-hubscreen { padding-top: 56px; gap: 12px; }
 }
+
+// ── Our Impact (_includes/shoreline/impact.html, assets/js/shoreline/impact.js) ──
+// Stories you click through; the numbers are on /shoreline/report.
+
+// Hero over one of Shoreline's photos (set as --photo on the section), same waves as the others.
+.sl-hero.sl-photo-hero {
+  background:
+    linear-gradient(180deg, rgba(28, 36, 75, 0.82) 0%, rgba(28, 36, 75, 0.55) 55%, rgba(46, 166, 189, 0.65) 100%),
+    var(--photo) center / cover no-repeat,
+    $sl-navy;
+
+  p { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .ocs__links { justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 1.25rem; }
+}
+
+// A light button for dark backgrounds (OCS button, white fill).
+.ocs__btn.sl-btn-light {
+  background: #fff;
+  border-color: #fff;
+  color: #1c244b !important;
+  --pref-text-color: #1c244b;
+  &:hover { background: $sl-mist; }
+}
+
+.sl-photo-credit { margin-top: 1.25rem; font-size: 0.85rem; opacity: 0.85; a { color: inherit; text-decoration: underline; } }
+
+// Shared look for photos in a frame.
+.sl-visit__photo,
+.sl-program__photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px 22px 22px 6px;
+  box-shadow: 0 18px 40px rgba(28, 36, 75, 0.18);
+  background: $sl-mist;
+
+  img { display: block; width: 100%; height: 100%; min-height: 260px; max-height: 420px; object-fit: cover; }
+}
+
+// "A visit to The Compass Station": photo on one side, the step story on the other.
+.sl-visit .sl-container,
+.sl-programs .sl-container { text-align: left; }
+.sl-visit h2, .sl-programs h2, .sl-highlights h2 { text-align: left; &::after { margin-left: 0; } }
+.sl-visit .sl-section__intro, .sl-highlights .sl-section__intro { margin-left: 0; text-align: left; }
+
+.sl-visit__body { align-items: center; gap: clamp(20px, 4vw, 48px); }
+
+.sl-visit__dots {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+
+  &::before { content: none; }
+  li::marker { content: none; }
+}
+
+.sl-visit__dot {
+  width: 40px;
+  height: 40px;
+  border: 2px solid $sl-border;
+  border-radius: 50%;
+  background: $sl-surface;
+  font-family: $sl-heading-font;
+  font-weight: 700;
+  cursor: pointer;
+  @include sl-text-color($sl-muted);
+
+  &.is-done { border-color: $sl-teal; @include sl-text-color($sl-teal-deep); }
+  &.is-current { background: $sl-sun; border-color: $sl-sun; @include sl-text-color(#1c244b); }
+  &:focus-visible { outline: 3px solid $sl-teal; outline-offset: 2px; }
+}
+
+.sl-visit__card.ocs__card {
+  min-height: 190px;
+  padding: 1.4rem 1.5rem;
+  border-radius: 18px;
+  background: $sl-surface;
+  border: 1px solid $sl-border;
+  @include sl-text-color($sl-text);
+
+  h3 { margin: 0 0 0.5rem; font-size: 1.6rem; @include sl-text-color($sl-heading); }
+  p { font-size: 1.05rem; line-height: 1.6; @include sl-text-color($sl-text); }
+}
+.sl-visit__count { margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 700; @include sl-text-color($sl-teal-deep); }
+.sl-visit__nav { margin-top: 1rem; gap: 10px; justify-content: flex-start; }
+
+// Programs: OCS tabs, then the chosen program's photo and story.
+.sl-programs__tabs .ocs__tabs-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sl-programs__tabs .ocs__tabs-btn {
+  white-space: nowrap;
+  font-family: $sl-heading-font;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-bottom-width: 3px;
+  @include sl-text-color($sl-muted);
+  &.active { border-bottom-color: $sl-teal; @include sl-text-color($sl-heading); }
+  &:focus-visible { outline: 3px solid $sl-sun; outline-offset: -3px; }
+}
+.sl-program { align-items: center; gap: clamp(20px, 4vw, 48px); padding-top: 1.75rem; }
+// OCS splits are display: grid, which would beat the hidden attribute on inactive panels.
+.sl-program[hidden], .sl-visit__card[hidden] { display: none !important; }
+.sl-program__text {
+  h3 { margin: 0 0 0.6rem; font-size: 1.6rem; @include sl-text-color($sl-heading); }
+  p { line-height: 1.65; @include sl-text-color($sl-text); }
+}
+.sl-program__helps { padding: 0.75rem 1rem; border-radius: 12px; background: $sl-surface; border-left: 4px solid $sl-sun; }
+
+// Highlights: tap a card to open its story (native <details>).
+.sl-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.sl-highlight-card.ocs__card {
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid $sl-border;
+  background: $sl-surface;
+  text-align: left;
+  @include sl-text-color($sl-text);
+
+  summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 1.1rem 3rem 1.1rem 1.2rem;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.6rem; font-weight: 700; color: $sl-teal-deep; }
+    strong { font-family: $sl-heading-font; font-size: 1.2rem; @include sl-text-color($sl-heading); }
+    span { @include sl-text-color($sl-muted); }
+  }
+  &[open] summary::after { content: "–"; }
+  &[open] { border-color: $sl-teal; }
+  > p { margin: 0; padding: 0 1.2rem 1.2rem; line-height: 1.6; @include sl-text-color($sl-text); }
+}
+
+.sl-impact-next .ocs__links { justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 760px) {
+  .sl-highlights__grid { grid-template-columns: 1fr; }
+  .sl-visit__photo img, .sl-program__photo img { min-height: 180px; max-height: 240px; }
+}

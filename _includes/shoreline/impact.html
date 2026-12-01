@@ -1,0 +1,126 @@
+{%- comment -%}
+  Our Impact (/shoreline/impact): stories you click through, no numbers (they're on /shoreline/report).
+  1. Photo hero. 2. "A visit to The Compass Station" stepper (Back / Next, or tap a step).
+  3. Programs as tabs, each with Shoreline's photo. 4. Highlights you tap open. 5. Report + get involved.
+  Words: _data/shoreline_impact.yml. Behaviour: assets/js/shoreline/impact.js.
+  OCS components: ocs__btn, ocs__tabs-btn, ocs__split, ocs__card, ocs__links, ocs__badge.
+{%- endcomment -%}
+{%- assign impact = site.data.shoreline_impact -%}
+<!-- markdownlint-disable MD033 -->
+<div class="shoreline-site sl-impact">
+
+{% include shoreline/header.html %}
+
+<section class="sl-hero sl-photo-hero" style="--photo: url('{{ impact.photos.hero }}')">
+    <div class="sl-container">
+        <h1>{{ impact.hero.title }}</h1>
+        <p>{{ impact.hero.lead }}</p>
+        <div class="ocs__links">
+            <a class="ocs__btn medium accent fill" href="#visit">Walk through a visit</a>
+            <a class="ocs__btn medium sl-btn-light" href="{{ '/shoreline/report' | relative_url }}">2025 Annual Report</a>
+        </div>
+    </div>
+</section>
+
+<section class="sl-section sl-visit" id="visit" aria-labelledby="visitTitle">
+    <div class="sl-container">
+        <h2 id="visitTitle">{{ impact.visit.heading }}</h2>
+        <p class="sl-section__intro">{{ impact.visit.intro }}</p>
+        <div class="ocs__split sl-visit__body">
+            <figure class="sl-visit__photo">
+                <img src="{{ impact.photos.compass }}" alt="The Compass Station, Shoreline's drop-in resource center" loading="lazy">
+            </figure>
+            <div class="sl-visit__story">
+                <ol class="sl-visit__dots" aria-label="Steps">
+                    {%- for step in impact.visit.steps %}
+                    <li><button type="button" class="sl-visit__dot{% if forloop.first %} is-current{% endif %}" data-step="{{ forloop.index0 }}"
+                            aria-label="Step {{ forloop.index }}: {{ step.title }}"{% if forloop.first %} aria-current="step"{% endif %}>{{ forloop.index }}</button></li>
+                    {%- endfor %}
+                </ol>
+                <div class="sl-visit__cards" aria-live="polite">
+                    {%- for step in impact.visit.steps %}
+                    <article class="ocs__card sl-visit__card" data-step="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                        <p class="sl-visit__count">Step {{ forloop.index }} of {{ impact.visit.steps.size }}</p>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.text }}</p>
+                    </article>
+                    {%- endfor %}
+                </div>
+                <div class="ocs__links sl-visit__nav">
+                    <button type="button" class="ocs__btn medium accent" id="visitBack" disabled>Back</button>
+                    <button type="button" class="ocs__btn medium accent fill" id="visitNext">Next step</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sl-section sl-section--mist sl-programs" aria-labelledby="programsTitle">
+    <div class="sl-container">
+        <h2 id="programsTitle">Four programs, one path home</h2>
+        <div class="ocs__tabs sl-programs__tabs">
+            <ul class="ocs__tabs-list" role="tablist" aria-labelledby="programsTitle">
+                {%- for program in impact.programs %}
+                <li role="presentation">
+                    <button type="button" class="ocs__tabs-btn{% if forloop.first %} active text-blue-500 border-blue-500{% endif %}" role="tab"
+                            id="ptab-{{ program.id }}" aria-controls="ppanel-{{ program.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                            {% unless forloop.first %}tabindex="-1"{% endunless %}>{{ program.name }}</button>
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- for program in impact.programs %}
+        {%- assign photo = impact.photos[program.photo] %}
+        <div class="ocs__split sl-program" role="tabpanel" id="ppanel-{{ program.id }}" aria-labelledby="ptab-{{ program.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+            <figure class="sl-program__photo"><img src="{{ photo }}" alt="{{ program.alt }}" loading="lazy"></figure>
+            <div class="sl-program__text">
+                <h3>{{ program.name }}</h3>
+                <p>{{ program.text }}</p>
+                <p class="sl-program__helps"><strong>Who it helps:</strong> {{ program.helps }}</p>
+                <a class="ocs__btn medium accent fill" href="{{ program.link.url | relative_url }}">{{ program.link.label }}</a>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+</section>
+
+<section class="sl-section sl-highlights" aria-labelledby="highlightsTitle">
+    <div class="sl-container">
+        <h2 id="highlightsTitle">2025 highlights</h2>
+        <p class="sl-section__intro">Tap a story to read it.</p>
+        <div class="sl-highlights__grid">
+            {%- for item in impact.highlights %}
+            <details class="ocs__card sl-highlight-card">
+                <summary>
+                    <strong>{{ item.title }}</strong>
+                    <span>{{ item.teaser }}</span>
+                </summary>
+                <p>{{ item.text }}</p>
+            </details>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="sl-section sl-section--teal sl-impact-next">
+    <div class="sl-container">
+        <h2>Want the numbers?</h2>
+        <p class="sl-section__intro">Every figure from Shoreline's 2025 Annual Impact Report, from guest visits to where each dollar went.</p>
+        <div class="ocs__links">
+            <a class="ocs__btn medium sl-btn-light" href="{{ '/shoreline/report' | relative_url }}">Open the 2025 Annual Report</a>
+            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/volunteer' | relative_url }}">Volunteer</a>
+            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/donate' | relative_url }}">Donate</a>
+        </div>
+        <p class="sl-photo-credit">Photos: Shoreline Community Services (<a href="https://shorelinecs.org">shorelinecs.org</a>).</p>
+    </div>
+</section>
+
+{% include shoreline/footer.html %}
+
+</div>
+<!-- markdownlint-enable MD033 -->
+
+<script type="module">
+import { mountImpactPage } from '{{ site.baseurl }}/assets/js/shoreline/impact.js';
+mountImpactPage();
+</script>
