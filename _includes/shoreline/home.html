@@ -1,8 +1,9 @@
 {%- comment -%}
   Shoreline homepage: one screen, no scrolling, no top bar. The page is the hub:
-  "What do you need today?" search, quick chips, and a row of doors to every page.
-  Words and the search list: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
-  OCS components: ocs__input, ocs__btn (chips), ocs__nav-grid / ocs__nav-card, ocs__status-pill.
+  Shoreline's name and live Compass Station status on the left, a door to every page on
+  the right, the help line pinned bottom left.
+  Words: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
+  OCS components: ocs__nav-grid / ocs__nav-card, ocs__status-pill, ocs__btn.
 {%- endcomment -%}
 {%- assign home = site.data.shoreline_home -%}
 {%- assign contact = site.data.shoreline_pages.contact -%}
@@ -13,42 +14,21 @@
 {% include shoreline/header.html %}
 
 <main class="sl-hubscreen" id="start">
-    <div class="sl-hubscreen__top">
-        <a class="sl-hubscreen__brand" href="{{ '/' | relative_url }}" translate="no">
-            <img src="{{ '/images/capstone/shoreline.jpeg' | relative_url }}" alt="" width="44" height="44">
-            <span>Shoreline <small>Community Services</small></span>
-        </a>
-        <div class="sl-hubscreen__corner">
-            <a class="ocs__status-pill sl-station" id="stationStatus" href="{{ '/shoreline/get-help' | relative_url }}"
-               title="The Compass Station, 1004 Chalcedony St">The Compass Station</a>
-            <span id="hubAccount"><a class="ocs__btn small accent fill" href="{{ '/shoreline-login' | relative_url }}">Sign in</a></span>
-        </div>
+    <div class="sl-hubscreen__account" id="hubAccount">
+        <a class="ocs__btn small accent fill" href="{{ '/shoreline-login' | relative_url }}">Sign in</a>
     </div>
 
-    <section class="sl-finder" aria-labelledby="hubTitle">
-        <img class="sl-finder__logo" src="{{ '/images/capstone/shoreline.jpeg' | relative_url }}" alt="Shoreline Community Services logo: people joined around a rising sun" width="96" height="96">
-        <h1 id="hubTitle">{{ home.title }}</h1>
-        <p class="sl-finder__tagline">{{ home.tagline }}</p>
-
-        <form class="sl-finder__form" role="search" id="hubSearch">
-            <label class="sl-sr-only" for="hubQuery">Search Shoreline</label>
-            <svg class="sl-finder__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <input class="ocs__input large" id="hubQuery" type="search" autocomplete="off" spellcheck="false"
-                   placeholder="{{ home.placeholder }}" role="combobox" aria-autocomplete="list"
-                   aria-expanded="false" aria-controls="hubResults">
-            <div class="sl-finder__results" id="hubResults" role="listbox" aria-label="Matches" hidden></div>
-        </form>
-
-        <nav class="ocs__links sl-finder__chips" aria-label="Popular">
-            {%- for chip in home.chips %}
-            {%- assign url = chip.url -%}
-            {%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
-            <a class="ocs__btn small pill" href="{{ url }}">{{ chip.label }}</a>
-            {%- endfor %}
-        </nav>
+    <section class="sl-intro" aria-labelledby="hubTitle">
+        <img class="sl-intro__logo" src="{{ '/images/capstone/shoreline.jpeg' | relative_url }}"
+             alt="Shoreline Community Services logo: people joined around a rising sun" width="88" height="88">
+        <h1 id="hubTitle" translate="no">{{ home.name }}</h1>
+        <p class="sl-intro__tagline">{{ home.tagline }}</p>
+        <p class="sl-intro__lead">{{ home.lead }}</p>
+        <p class="sl-intro__place">The Compass Station · {{ contact.address }}</p>
+        <a class="ocs__status-pill sl-station" id="stationStatus" href="{{ '/shoreline/get-help' | relative_url }}">The Compass Station</a>
     </section>
 
-    <nav class="ocs__nav-grid sl-doors" aria-label="Every page">
+    <nav class="ocs__nav-grid sl-doors" aria-label="Where to go">
         {%- for door in home.doors %}
         <a class="ocs__nav-card sl-door sl-door--{{ forloop.index }}" href="{{ door.url | relative_url }}">
             {%- include shoreline/door-icon.html index=forloop.index %}
@@ -58,10 +38,9 @@
         {%- endfor %}
     </nav>
 
-    <p class="sl-hubscreen__help">
-        Need help now? <a href="tel:{{ contact.help_phone_tel }}">{{ contact.help_phone }}</a>
-        · In danger: <a href="tel:911">911</a> · Shelter tonight: <a href="tel:211">2-1-1</a>
-    </p>
+    <a class="sl-helpline" href="tel:{{ contact.help_phone_tel }}" aria-label="Call the Shoreline help line, {{ contact.help_phone }}">
+        <span class="sl-helpline__dot" aria-hidden="true"></span>Help line {{ contact.help_phone }}
+    </a>
 </main>
 
 {% include shoreline/footer.html %}
@@ -69,20 +48,8 @@
 </div>
 <!-- markdownlint-enable MD033 -->
 
-{%- comment -%} The search list, with each link resolved here so the script needs no baseurl logic. {%- endcomment -%}
-{%- capture search_json -%}[
-{%- for item in home.search -%}
-{%- assign url = item.url -%}
-{%- if url contains "://" or url contains "tel:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif -%}
-{"title":{{ item.title | jsonify }},"text":{{ item.text | jsonify }},"url":{{ url | jsonify }},"words":{{ item.words | jsonify }}}{% unless forloop.last %},{% endunless %}
-{%- endfor -%}]{%- endcapture -%}
-<script type="application/json" id="hubSearchData">{{ search_json }}</script>
 <script type="application/json" id="compassHours">{{ home.compass_hours | jsonify }}</script>
 <script type="module">
 import { mountHomeHub } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
-mountHomeHub({
-    profileUrl: '{{ "/shoreline/profile" | relative_url }}',
-    preferencesUrl: '{{ "/shoreline/preferences" | relative_url }}',
-    analyticsUrl: '{{ "/shoreline/analytics" | relative_url }}',
-});
+mountHomeHub();
 </script>

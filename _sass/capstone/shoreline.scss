@@ -999,286 +999,208 @@ $sl-kit-tones: (
 @import "shoreline-account";
 
 // ── Homepage hub (_includes/shoreline/home.html, assets/js/shoreline/home-hub.js) ──
-// One screen, no page scroll, no top bar: the ocean is the page. In the middle,
-// "What do you need today?" search with quick chips; along the bottom, a door to every page.
+// One screen, no page scroll, no top bar: the ocean is the page. Shoreline's name and live
+// status on the left, glass doors to every page on the right, the help line pinned bottom left.
 // OCS components inside; these rules place them on the scene.
 body:has(.sl-home) { overflow: hidden; }
 .page-content:has(.sl-home) { padding: 0; }
 .sl-home > .sl-header,
 .sl-home > .sl-footer { display: none; }
 
-.sl-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .sl-hubscreen {
   position: fixed;
   inset: 0;
   z-index: 5;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  justify-items: center;
-  gap: clamp(10px, 2vh, 22px);
-  padding: clamp(14px, 2.5vh, 26px) clamp(16px, 4vw, 56px) clamp(44px, 7vh, 72px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(56px, 9vh, 96px) clamp(20px, 6vw, 110px) clamp(80px, 12vh, 120px);
   overflow: hidden;
   @include sl-text-color(#fff);
   background:
-    radial-gradient(ellipse at 85% -10%, rgba(252, 185, 0, 0.28), transparent 45%),
-    radial-gradient(ellipse at 15% 110%, rgba(67, 192, 212, 0.55), transparent 60%),
-    linear-gradient(180deg, $sl-navy 0%, #23406f 50%, #2b7fa6 82%, $sl-teal 100%);
+    radial-gradient(ellipse at 12% 115%, rgba(67, 192, 212, 0.6), transparent 60%),
+    radial-gradient(ellipse at 95% 0%, rgba(46, 166, 189, 0.35), transparent 50%),
+    linear-gradient(165deg, $sl-navy 0%, #1f3d6b 45%, #276f97 78%, #2ea6bd 100%);
 
+  // The same rolling waves as the other pages, along the bottom edge.
   &::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     bottom: -1px;
-    height: 70px;
+    height: 80px;
     background: $sl-page;
     -webkit-mask-image: $sl-wave-back, $sl-wave-mid, $sl-wave-front;
     mask-image: $sl-wave-back, $sl-wave-mid, $sl-wave-front;
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
-    -webkit-mask-size: 1440px 64px, 1440px 50px, 1440px 32px;
-    mask-size: 1440px 64px, 1440px 50px, 1440px 32px;
+    -webkit-mask-size: 1440px 72px, 1440px 56px, 1440px 36px;
+    mask-size: 1440px 72px, 1440px 56px, 1440px 36px;
     -webkit-mask-position: 0 100%, 300px 100%, 0 100%;
     mask-position: 0 100%, 300px 100%, 0 100%;
     animation: sl-waves 24s linear infinite;
     pointer-events: none;
-    opacity: 0.85;
+    opacity: 0.8;
   }
   > * { position: relative; z-index: 1; }
 }
 
-.sl-hubscreen__top {
-  justify-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+// Sign in / avatar, top right (no bar behind it).
+.sl-hubscreen__account {
+  position: absolute;
+  top: clamp(14px, 3vh, 28px);
+  right: clamp(16px, 4vw, 56px);
+  z-index: 3;
 }
 
-.sl-hubscreen__brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: $sl-heading-font;
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-decoration: none;
-  @include sl-text-color(#fff);
-
-  img { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 3px; }
-  small { display: block; font-size: 0.8rem; font-weight: 500; color: $sl-sun; --pref-text-color: #{$sl-sun}; }
-}
-
-.sl-hubscreen__corner { display: flex; align-items: center; gap: 10px; min-width: 0; }
-
-.sl-station {
-  font-family: $sl-body-font;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.35rem 0.8rem;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1c244b;
-  --pref-text-color: #1c244b;
-
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  &::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #9aa8bb; }
-  &[data-state="open"]::before { background: #2e9e44; }
-  &[data-state="closed"]::before { background: #cf2e2e; }
-}
-
-// The finder: logo, question, search, chips.
-.sl-finder {
-  align-self: center;
-  width: min(760px, 100%);
+// Left: who Shoreline is and whether The Compass Station is open.
+.sl-intro {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 0;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
 
   h1 {
     margin: 0;
-    font-size: clamp(1.8rem, 4.4vw, 3.3rem);
-    line-height: 1.05;
+    font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     @include sl-text-color(#fff);
-    text-shadow: 0 4px 24px rgba(10, 20, 50, 0.35);
+    text-shadow: 0 6px 30px rgba(10, 20, 50, 0.35);
   }
 }
 
-.sl-finder__logo {
-  width: clamp(64px, 11vh, 104px);
-  height: clamp(64px, 11vh, 104px);
-  margin-bottom: clamp(8px, 1.8vh, 18px);
+.sl-intro__logo {
+  width: clamp(60px, 9vh, 88px);
+  height: clamp(60px, 9vh, 88px);
+  margin-bottom: clamp(14px, 2.5vh, 24px);
   border-radius: 50%;
   background: #fff;
-  padding: 6px;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 12px 40px rgba(8, 18, 45, 0.35);
+  padding: 5px;
+  box-shadow: 0 10px 30px rgba(8, 18, 45, 0.35);
 }
 
-.sl-finder__tagline {
-  max-width: 60ch;
-  margin: 0.6rem 0 clamp(12px, 2.4vh, 24px);
+.sl-intro__tagline {
+  margin: clamp(12px, 2.2vh, 22px) 0 0.4rem;
+  font-family: $sl-heading-font;
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  @include sl-text-color($sl-sun);
+}
+
+.sl-intro__lead {
+  max-width: 46ch;
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  @include sl-text-color(rgba(255, 255, 255, 0.88));
+}
+
+.sl-intro__place {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  @include sl-text-color(rgba(255, 255, 255, 0.7));
+}
+
+.sl-station {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-family: $sl-body-font;
   font-size: 1rem;
-  @include sl-text-color(rgba(255, 255, 255, 0.85));
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(8, 18, 45, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  --pref-text-color: #fff;
+
+  &::before { content: ""; flex: 0 0 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: #9aa8bb; }
+  &[data-state="open"]::before { background: #5fd17a; box-shadow: 0 0 0 4px rgba(95, 209, 122, 0.25); }
+  &[data-state="closed"]::before { background: #ff7a7a; }
+  &:hover { background: rgba(8, 18, 45, 0.65); }
 }
 
-.sl-finder__form {
-  position: relative;
-  width: 100%;
-}
-
-.sl-finder__icon {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #6b7280;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.sl-finder .ocs__input {
-  width: 100%;
-  height: auto;
-  padding: 1rem 1.1rem 1rem 3.1rem;
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background: #fff;
-  color: #1c244b;
-  font-size: 1.1rem;
-  box-shadow: 0 16px 40px rgba(8, 18, 45, 0.35);
-
-  &::placeholder { color: #6b7280; }
-  &:focus { outline: none; border-color: $sl-sun; }
-}
-
-// Matches drop over the chips; each is an OCS nav card.
-.sl-finder__results {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: calc(100% + 8px);
-  z-index: 10;
-  display: grid;
-  gap: 4px;
-  max-height: min(46vh, 420px);
-  overflow-y: auto;
-  padding: 8px;
-  border-radius: 18px;
-  background: $sl-surface;
-  box-shadow: 0 20px 50px rgba(8, 18, 45, 0.4);
-  text-align: left;
-
-  &[hidden] { display: none; }
-
-  .ocs__nav-card {
-    gap: 1px;
-    padding: 0.6rem 0.85rem;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    @include sl-text-color($sl-text);
-
-    &[aria-selected="true"], &:hover { background: $sl-mist; transform: none; }
-  }
-  .ocs__nav-card-title { font-family: $sl-heading-font; font-size: 1.02rem; @include sl-text-color($sl-heading); }
-  .ocs__text { font-size: 0.85rem; @include sl-text-color($sl-text); }
-}
-
-.sl-finder__none { margin: 0; padding: 0.75rem; @include sl-text-color($sl-text); }
-
-.sl-finder__chips {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: clamp(12px, 2.2vh, 20px);
-
-  .ocs__btn {
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff !important;
-    --pref-text-color: #fff;
-    font-weight: 600;
-
-    &:hover, &:focus-visible { color: #1c244b !important; background: #fff; color: #1c244b; --pref-text-color: #1c244b; }
-  }
-}
-
-// Doors along the bottom: one per page, each with its own drawing.
+// Right: glass doors, two by three.
 .sl-doors {
-  width: min(1180px, 100%);
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vh, 16px);
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .sl-door.ocs__nav-card {
-  align-items: flex-start;
+  min-height: clamp(96px, 17vh, 150px);
+  justify-content: flex-end;
   gap: 4px;
-  padding: 0.85rem 0.95rem;
-  border: 0;
-  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  @include sl-text-color(#fff);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:hover, &:focus-visible { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.6); transform: translateY(-2px); }
+  &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 3px; }
+
+  .ocs__nav-card-title { flex: 0 0 auto; font-family: $sl-heading-font; font-size: clamp(1.05rem, 1.5vw, 1.3rem); @include sl-text-color(#fff); }
+  .ocs__text { font-size: 0.85rem; line-height: 1.35; @include sl-text-color(rgba(255, 255, 255, 0.78)); }
+}
+.sl-door__icon { flex: 0 0 auto; width: 34px; height: 34px; margin-bottom: auto; color: $sl-sun; }
+.sl-door--1 { border-color: rgba(255, 140, 140, 0.55) !important; .sl-door__icon { color: #ff9b9b; } }
+
+// Help line, pinned bottom left (the language button sits bottom right).
+.sl-helpline {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
   background: $sl-surface;
-  box-shadow: 0 10px 30px rgba(8, 18, 45, 0.25);
-  @include sl-text-color($sl-text);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(28, 36, 75, 0.25);
+  @include sl-text-color($sl-heading);
 
-  &:hover, &:focus-visible { background: $sl-mist; transform: translateY(-3px); }
   &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 2px; }
-
-  .ocs__nav-card-title { flex: 0 0 auto; font-family: $sl-heading-font; font-size: 1.05rem; @include sl-text-color($sl-heading); }
-  .ocs__text { font-size: 0.8rem; line-height: 1.3; @include sl-text-color($sl-muted); }
 }
-.sl-door__icon { flex: 0 0 auto; width: 36px; height: 36px; color: $sl-teal-deep; margin-bottom: 2px; }
-.sl-door--1 .sl-door__icon { color: #cf2e2e; }   // Get Help stands out in the alert red
+.sl-helpline__dot { width: 10px; height: 10px; border-radius: 50%; background: #cf2e2e; }
 
-.sl-hubscreen__help {
-  margin: 0;
-  font-size: 0.9rem;
-  text-align: center;
-  @include sl-text-color(rgba(255, 255, 255, 0.92));
+// The read-aloud button also lives bottom left; lift it above the help line here.
+.sl-home ~ .sl-read-aloud,
+body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
 
-  a { font-weight: 700; color: $sl-sun; --pref-accent-color: #{$sl-sun}; }
-}
+[data-sl-motion="reduce"] .sl-door.ocs__nav-card { transition: none; &:hover { transform: none; } }
 
-[data-sl-motion="reduce"] .sl-door.ocs__nav-card:hover { transform: none; }
-
-// Tablets and phones: three doors a row, smaller type; still one screen.
-@media (max-width: 900px) {
-  .sl-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .sl-door.ocs__nav-card { align-items: center; text-align: center; padding: 0.6rem 0.4rem; .ocs__text { display: none; } }
-  .sl-door__icon { width: 30px; height: 30px; }
-}
-
-@media (max-width: 600px) {
-  .sl-hubscreen { padding: 12px 12px 48px; gap: 10px; }
-  .sl-hubscreen__brand { font-size: 1.05rem; small { display: none; } img { width: 36px; height: 36px; } }
-  .sl-station { font-size: 0.72rem; padding: 0.3rem 0.6rem; }
-  .sl-hubscreen__brand span { display: none; }
-  .sl-finder__tagline { display: none; }
-  .sl-finder h1 { margin-bottom: 14px; }
-  .sl-finder .ocs__input { font-size: 1rem; padding: 0.8rem 1rem 0.8rem 2.8rem; }
-  .sl-finder__icon { left: 14px; }
-  .sl-finder__chips .ocs__btn { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
-  .sl-door.ocs__nav-card .ocs__nav-card-title { font-size: 0.9rem; }
-  .sl-hubscreen__help { font-size: 0.78rem; }
+// Phones and narrow windows: name on top, doors below; still one screen.
+@media (max-width: 860px) {
+  .sl-hubscreen {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 18px;
+    padding: 64px 16px 84px;
+  }
+  .sl-intro h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .sl-intro__logo { width: 52px; height: 52px; margin-bottom: 10px; }
+  .sl-intro__tagline { margin-top: 8px; font-size: 1.1rem; }
+  .sl-intro__lead, .sl-intro__place { display: none; }
+  .sl-station { font-size: 0.9rem; padding: 0.5rem 0.85rem; }
+  .sl-door.ocs__nav-card { min-height: 0; padding: 0.75rem 0.85rem; .ocs__text { display: none; } }
+  .sl-door__icon { width: 28px; height: 28px; margin-bottom: 4px; }
 }
 
-@media (max-height: 700px) and (max-width: 600px) {
-  .sl-finder__logo { display: none; }
+@media (max-width: 860px) and (max-height: 700px) {
+  .sl-intro__logo { display: none; }
+  .sl-hubscreen { padding-top: 56px; gap: 12px; }
 }
