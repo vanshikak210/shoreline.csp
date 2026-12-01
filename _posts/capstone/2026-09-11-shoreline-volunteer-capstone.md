@@ -16,6 +16,29 @@ permalink: /capstone/shoreline-volunteer/
 .shoreline-capstone-card .ocs__grid-cell:not(.ocs__grid-cell--header) strong {
     font-size: 1rem;
 }
+/* Main project card on the kanban board (shoreline.csp issue #53, the hotspot map):
+   first in its column, bold, with a sun-yellow frame and a "Main project" tag. */
+.shoreline-capstone-card .ocs__kanban-column > div:first-child { order: -2; }
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"] {
+    order: -1;
+    border: 3px solid #fcb900;
+    background: rgba(252, 185, 0, 0.14);
+    box-shadow: 0 6px 18px rgba(252, 185, 0, 0.25);
+}
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"]::before {
+    content: "Main project";
+    justify-self: start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fcb900;
+    color: #1c244b;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"] .ocs__kanban-name {
+    font-size: 1.15em;
+    font-weight: 800;
+}
 </style>
 
 <div class="shoreline-capstone-card" markdown="1">
