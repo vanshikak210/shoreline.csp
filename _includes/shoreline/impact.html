@@ -78,7 +78,12 @@
                 <h3>{{ program.name }}</h3>
                 <p>{{ program.text }}</p>
                 <p class="sl-program__helps"><strong>Who it helps:</strong> {{ program.helps }}</p>
-                <a class="ocs__btn medium accent fill" href="{{ program.link.url | relative_url }}">{{ program.link.label }}</a>
+<div class="ocs__links">
+                    <a class="ocs__btn medium accent fill" href="{{ program.link.url | relative_url }}">{{ program.link.label }}</a>
+                    {%- if program.more %}
+                    <a class="ocs__btn medium accent" href="{{ program.more }}" target="_blank" rel="noopener">More on shorelinecs.org</a>
+                    {%- endif %}
+                </div>
             </div>
         </div>
         {%- endfor %}

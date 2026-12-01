@@ -1,7 +1,8 @@
 {%- comment -%}
   Renders one Shoreline section page from _data/shoreline_pages.yml.
   Usage: {% include shoreline/page.html key="impact" %}
-  Section types: cards, stats, list, steps, feature, chooser (see the data file header).
+  Section types: cards, stats, list, steps, feature, chooser, photo_split, faq, placeholder
+  (see the data file header).
 {%- endcomment -%}
 {%- assign page_data = site.data.shoreline_pages[include.key] -%}
 <!-- markdownlint-disable MD033 -->
@@ -45,6 +46,9 @@
                 {%- if url contains "://" or url contains "tel:" or url contains "mailto:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
                 <a class="ocs__btn medium {{ item.button.style }}" href="{{ url }}">{{ item.button.label }}</a>
                 {%- endif %}
+                {%- if item.more %}
+                <a class="ocs__btn medium accent" href="{{ item.more.url }}" target="_blank" rel="noopener">{{ item.more.label }}</a>
+                {%- endif %}
             </div>
             {%- endfor %}
         </div>
@@ -79,8 +83,54 @@
                 {%- if url contains "://" or url contains "tel:" or url contains "mailto:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
                 <a class="ocs__btn medium {{ item.button.style }}" href="{{ url }}">{{ item.button.label }}</a>
                 {%- endif %}
+                {%- if item.more %}
+                <a class="ocs__btn medium accent" href="{{ item.more.url }}" target="_blank" rel="noopener">{{ item.more.label }}</a>
+                {%- endif %}
             </div>
             {%- endfor %}
+        </div>
+
+        {%- elsif section.type == "photo_split" %}
+        <div class="ocs__split sl-photo-split{% if section.flip %} sl-photo-split--flip{% endif %}">
+            <figure class="sl-photo-split__photo"><img src="{{ section.photo }}" alt="{{ section.alt }}" loading="lazy"></figure>
+            <div class="sl-photo-split__text">
+                <p class="sl-photo-split__lead">{{ section.text }}</p>
+                {%- if section.points %}
+                <ul class="sl-list sl-photo-split__points">
+                    {%- for point in section.points %}<li>{{ point }}</li>{%- endfor %}
+                </ul>
+                {%- endif %}
+                {%- if section.button %}
+                {%- assign url = section.button.url -%}
+                {%- if url contains "://" or url contains "tel:" or url contains "mailto:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
+                <a class="ocs__btn medium {{ section.button.style | default: 'accent fill' }}" href="{{ url }}">{{ section.button.label }}</a>
+                {%- endif %}
+                {%- if section.more %}
+                <a class="ocs__btn medium accent" href="{{ section.more.url }}" target="_blank" rel="noopener">{{ section.more.label }}</a>
+                {%- endif %}
+            </div>
+        </div>
+
+        {%- elsif section.type == "faq" %}
+        <div class="sl-faq">
+            {%- for item in section.items %}
+            <details class="ocs__card sl-faq__item">
+                <summary>{{ item.q }}</summary>
+                <p>{{ item.a }}</p>
+            </details>
+            {%- endfor %}
+        </div>
+
+        {%- elsif section.type == "placeholder" %}
+        <div class="sl-placeholder" id="{{ section.id }}">
+            <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/></svg>
+            <p class="sl-placeholder__title">{{ section.title }}</p>
+            <p>{{ section.text }}</p>
+            {%- if section.points %}
+            <div class="ocs__links sl-placeholder__chips">
+                {%- for point in section.points %}<span class="ocs__status-pill">{{ point }}</span>{%- endfor %}
+            </div>
+            {%- endif %}
         </div>
 
         {%- elsif section.type == "feature" %}

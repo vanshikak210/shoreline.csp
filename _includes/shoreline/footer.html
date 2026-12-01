@@ -3,7 +3,16 @@
     <div class="sl-container">
         <p>{{ contact.address }} · Need help? <a href="tel:{{ contact.help_phone_tel }}">{{ contact.help_phone }}</a> · General: <a href="tel:{{ contact.phone_tel }}">{{ contact.phone }}</a> · <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
         <p>A student redesign project for <a href="{{ contact.official_site }}">Shoreline Community Services</a>. This is not the official Shoreline website.</p>
-        <p><a href="{{ '/capstone/shoreline-volunteer/' | relative_url }}">About this project</a></p>
+        <p class="sl-footer__links">On shorelinecs.org:
+            <a href="https://shorelinecs.org/compass-station/">The Compass Station</a> ·
+            <a href="https://shorelinecs.org/volunteer-community-outreach/">Outreach</a> ·
+            <a href="https://shorelinecs.org/medical-respite-hotel-program/">Medical Respite</a> ·
+            <a href="https://shorelinecs.org/community-care-crew/">Care Crew</a> ·
+            <a href="https://shorelinecs.org/leadership/">Leadership</a> ·
+            <a href="https://shorelinecs.org/contact-us/">Contact</a> ·
+            <a href="https://shorelinecs.org/stay-in-touch/">Newsletter</a>
+        </p>
+        <p><a href="{{ '/shoreline/report' | relative_url }}">2025 Annual Report</a> · <a href="{{ '/capstone/shoreline-volunteer/' | relative_url }}">About this project</a></p>
     </div>
 </footer>
 <script type="module">

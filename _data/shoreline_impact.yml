@@ -39,6 +39,7 @@ programs:
     text: "Shoreline's drop-in resource center and the heart of daily operations. Guests meet housing navigators, benefits specialists, healthcare providers and volunteer Guides; get mail, ID and document help; and use laundry, showers, haircuts, computers and Wi-Fi."
     helps: "Anyone experiencing homelessness in the Central Beach Area, five days a week."
     link: { label: "Hours and services", url: "/shoreline/get-help" }
+    more: "https://shorelinecs.org/compass-station/"
   - id: outreach
     name: "Volunteer Community Outreach"
     photo: outreach
@@ -46,6 +47,7 @@ programs:
     text: "Trained volunteers, accompanied by Family Health Centers, walk the Central Beach Area offering food, water, supplies, first aid and a friendly face, and invite people to The Compass Station."
     helps: "Neighbors living outside who haven't come in yet."
     link: { label: "Join the outreach team", url: "/shoreline/volunteer" }
+    more: "https://shorelinecs.org/volunteer-community-outreach/"
   - id: respite
     name: "Medical Respite Hotel Program"
     photo: respite
@@ -53,6 +55,7 @@ programs:
     text: "People discharged from a hospital or emergency room recover in a safe, dignified hotel room with follow-up care, food, medication support and case management, instead of going back to the street."
     helps: "Medically fragile neighbors who need a place to heal."
     link: { label: "Get help", url: "/shoreline/get-help" }
+    more: "https://shorelinecs.org/medical-respite-hotel-program/"
   - id: crew
     name: "Community Care Crew"
     photo: crew
@@ -60,6 +63,7 @@ programs:
     text: "Paid transitional jobs (street cleaning, power washing, landscaping, janitorial work and graffiti removal) with case management, career counseling and a path to move up. Coming in 2026: Compass Commons, micro-cabins where Crew members can live while they prepare for permanent housing."
     helps: "Neighbors ready to work their way home."
     link: { label: "Support the Crew", url: "/shoreline/donate" }
+    more: "https://shorelinecs.org/community-care-crew/"
 
 # 2025 highlights: tap a card to read the story.
 highlights:
