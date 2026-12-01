@@ -1,7 +1,7 @@
 {%- comment -%}
   Shoreline homepage: one screen, no scrolling, no top bar. The page is the hub:
-  Shoreline's name and live Compass Station status on the left, a door to every page on
-  the right, the help line pinned bottom left.
+  Shoreline's name on the left; on the right a mosaic of doors to every page, with Get Help
+  and Volunteer largest and a live Compass Station tile; the help line pinned bottom left.
   Words: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
   OCS components: ocs__nav-grid / ocs__nav-card, ocs__status-pill, ocs__btn.
 {%- endcomment -%}
@@ -24,8 +24,6 @@
         <h1 id="hubTitle" translate="no">{{ home.name }}</h1>
         <p class="sl-intro__tagline">{{ home.tagline }}</p>
         <p class="sl-intro__lead">{{ home.lead }}</p>
-        <p class="sl-intro__place">The Compass Station · {{ contact.address }}</p>
-        <a class="ocs__status-pill sl-station" id="stationStatus" href="{{ '/shoreline/get-help' | relative_url }}">The Compass Station</a>
     </section>
 
     <nav class="ocs__nav-grid sl-doors" aria-label="Where to go">
@@ -36,6 +34,11 @@
             <span class="ocs__text">{{ door.text }}</span>
         </a>
         {%- endfor %}
+        <a class="ocs__nav-card sl-door sl-door--station" href="{{ '/shoreline/get-help' | relative_url }}">
+            <span class="ocs__nav-card-title">The Compass Station</span>
+            <span class="ocs__status-pill sl-station" id="stationStatus">Hours on Get Help</span>
+            <span class="ocs__text">{{ contact.address | split: "," | first }}</span>
+        </a>
     </nav>
 
     <a class="sl-helpline" href="tel:{{ contact.help_phone_tel }}" aria-label="Call the Shoreline help line, {{ contact.help_phone }}">
