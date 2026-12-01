@@ -1,6 +1,7 @@
 {%- comment -%}
   Our Impact (/shoreline/impact): stories you click through, no numbers (they're on /shoreline/report).
-  1. Photo hero. 2. "A visit to The Compass Station" stepper (Back / Next, or tap a step).
+  1. Photo hero. 2. "A visit to The Compass Station" stepper (Back / Next, or tap a step);
+     the sun beside it rises a little with each step of the morning.
   3. Programs as tabs, each with Shoreline's photo. 4. Highlights you tap open. 5. Report + get involved.
   Words: _data/shoreline_impact.yml. Behaviour: assets/js/shoreline/impact.js.
   OCS components: ocs__btn, ocs__tabs-btn, ocs__split, ocs__card, ocs__links, ocs__badge.
@@ -27,9 +28,9 @@
         <h2 id="visitTitle">{{ impact.visit.heading }}</h2>
         <p class="sl-section__intro">{{ impact.visit.intro }}</p>
         <div class="ocs__split sl-visit__body">
-            <figure class="sl-visit__photo">
-                <img src="{{ impact.photos.compass }}" alt="The Compass Station, Shoreline's drop-in resource center" loading="lazy">
-            </figure>
+            <div class="sl-visit__sky" id="visitSky" aria-hidden="true" style="--progress: 0">
+                <span class="sl-visit__sun"></span>
+            </div>
             <div class="sl-visit__story">
                 <ol class="sl-visit__dots" aria-label="Steps">
                     {%- for step in impact.visit.steps %}

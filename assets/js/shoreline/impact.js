@@ -22,6 +22,9 @@ function mountVisit() {
             if (i === current) dot.setAttribute('aria-current', 'step');
             else dot.removeAttribute('aria-current');
         });
+        // The sun beside the story rises as the morning goes on.
+        const sky = document.getElementById('visitSky');
+        if (sky) sky.style.setProperty('--progress', String(cards.length > 1 ? current / (cards.length - 1) : 0));
         back.disabled = current === 0;
         next.textContent = current === cards.length - 1 ? 'Start over' : 'Next step';
     };

@@ -1259,7 +1259,6 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
 .sl-photo-credit { margin-top: 1.25rem; font-size: 0.85rem; opacity: 0.85; a { color: inherit; text-decoration: underline; } }
 
 // Shared look for photos in a frame.
-.sl-visit__photo,
 .sl-program__photo {
   margin: 0;
   overflow: hidden;
@@ -1270,7 +1269,51 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   img { display: block; width: 100%; height: 100%; min-height: 260px; max-height: 420px; object-fit: cover; }
 }
 
-// "A visit to The Compass Station": photo on one side, the step story on the other.
+// "A visit to The Compass Station": a little sunrise on one side, the step story on the other.
+// --progress (0 to 1, set by impact.js) lifts the sun and warms the sky as the steps go on.
+.sl-visit__sky {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 22px 22px 22px 6px;
+  background: linear-gradient(180deg, #1c244b 0%, #2b4f86 55%, #f6b26b calc(100% - var(--progress) * 30%), #ffd27a 100%);
+  box-shadow: 0 18px 40px rgba(28, 36, 75, 0.18);
+
+  // Waves along the bottom, like the banners.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 70px;
+    background: $sl-teal;
+    -webkit-mask-image: $sl-wave-back, $sl-wave-front;
+    mask-image: $sl-wave-back, $sl-wave-front;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-size: 720px 70px, 720px 44px;
+    mask-size: 720px 70px, 720px 44px;
+    -webkit-mask-position: 0 100%, 200px 100%;
+    mask-position: 0 100%, 200px 100%;
+  }
+}
+
+.sl-visit__sun {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe07a, #fcb900 70%);
+  box-shadow: 0 0 0 14px rgba(252, 185, 0, 0.18), 0 0 80px 20px rgba(252, 185, 0, 0.35);
+  transform: translateY(calc(40px - var(--progress) * 170px));
+  transition: transform 0.6s ease;
+}
+
+[data-sl-motion="reduce"] .sl-visit__sun { transition: none; }
 .sl-visit .sl-container,
 .sl-programs .sl-container { text-align: left; }
 .sl-visit h2, .sl-programs h2, .sl-highlights h2 { text-align: left; &::after { margin-left: 0; } }
@@ -1378,5 +1421,7 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
 
 @media (max-width: 760px) {
   .sl-highlights__grid { grid-template-columns: 1fr; }
-  .sl-visit__photo img, .sl-program__photo img { min-height: 180px; max-height: 240px; }
+  .sl-program__photo img { min-height: 180px; max-height: 240px; }
+  .sl-visit__sky { min-height: 180px; }
+  .sl-visit__sun { width: 84px; height: 84px; margin-left: -42px; transform: translateY(calc(30px - var(--progress) * 100px)); }
 }
