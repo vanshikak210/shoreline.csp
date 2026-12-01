@@ -8,6 +8,8 @@
 #   cards  - grid of cards: title, text, optional button {label, url, style},
 #            optional highlight {value, label} (one number per card at most)
 #   feature - one short story: text, optional highlight {value, label} and button
+#   chooser - "pick one": OCS tabs; each item has tab, title, text, optional button
+#   (any page) photo - a Shoreline photo behind the banner; (list) live_status - open/closed now
 #   (any section) intro - a line under the heading; (list) collapsed - hide it behind a button
 #   stats  - big-number tiles: value, label
 #   list   - simple bullet list: items
@@ -109,10 +111,50 @@ report:
 help:
   title: "Get Help"
   lead: "If you're unsheltered or about to lose housing in the Central Beach Area, we can help you find a next step."
+  photo: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
   note: "In danger right now? Call 911. For 24/7 shelter and food referrals anywhere in the county, call 2-1-1."
   sections:
+    - heading: "What do you need right now?"
+      type: chooser
+      intro: "Pick one and we'll show you where to go."
+      items:
+        - tab: "A bed tonight"
+          title: "Find a shelter bed tonight"
+          text: "2-1-1 San Diego is free and open 24/7. They check shelter beds across the county and can tell you where there's room tonight."
+          button: { label: "Call 2-1-1", url: "tel:211", style: "alert-red fill" }
+        - tab: "Shower and laundry"
+          title: "Showers, haircuts and laundry"
+          text: "Come to The Compass Station during open hours. Ask the Guide at the front for a shower or laundry slot. Towels and soap are there for you."
+          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
+        - tab: "Food"
+          title: "Food and water"
+          text: "Ask at The Compass Station for food and water, and for help applying for CalFresh so you can buy groceries."
+          button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
+        - tab: "Mail and ID"
+          title: "Mail and replacing an ID"
+          text: "Sign up to get mail at The Compass Station, and get help replacing a lost ID or birth certificate. Bring any papers you still have."
+          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
+        - tab: "Health care"
+          title: "See a nurse or get care"
+          text: "Volunteer nurses, dental visits, acupuncture, and mental health and substance use support. Just ask the Guide when you walk in."
+          button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
+        - tab: "Housing or a job"
+          title: "Housing, benefits or paid work"
+          text: "Meet a housing navigator and a benefits specialist for Medi-Cal, CalFresh and housing applications, or ask about paid work with the Community Care Crew."
+          button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
+    - heading: "Compass Station Hours"
+      type: list
+      live_status: true
+      items:
+        - "Monday: 10am to 4pm"
+        - "Tuesday: 10am to 1pm (appointments 1pm to 4pm)"
+        - "Wednesday: 10am to 4pm"
+        - "Thursday: 10am to 4pm"
+        - "Friday: 10am to 1pm"
+        - "Saturday and Sunday: closed"
     - heading: "Where to Start"
       type: cards
+      tone: teal
       items:
         - title: "Visit The Compass Station"
           text: "Drop in at 1004 Chalcedony St to talk with our team about housing, IDs, benefits, health care and next steps."
@@ -123,82 +165,67 @@ help:
         - title: "Find Shelter Tonight"
           text: "2-1-1 San Diego is free and open 24/7. They can check shelter beds county-wide."
           button: { label: "Call 2-1-1", url: "tel:211", style: "accent" }
-    - heading: "Compass Station Hours"
-      type: list
-      items:
-        - "Monday: 10am to 4pm"
-        - "Tuesday: 10am to 1pm (appointments 1pm to 4pm)"
-        - "Wednesday: 10am to 4pm"
-        - "Thursday: 10am to 4pm"
-        - "Friday: 10am to 1pm"
-        - "Saturday and Sunday: closed"
-    - heading: "What We Can Help With"
-      type: list
-      tone: teal
-      items:
-        - "Meeting housing navigators, benefits specialists and healthcare providers"
-        - "Applying for jobs, housing, Medi-Cal, CalFresh and other benefits"
-        - "Receiving mail, storing documents and replacing lost IDs"
-        - "Laundry, hot showers, haircuts, first aid and hygiene items"
-        - "Naturopathic care, acupuncture, and mental health and substance use support"
-        - "Computers, printers, Wi-Fi and charging stations"
-        - "Help with document fees and transportation"
-        - "A safe place to recover after a hospital stay (Medical Respite Hotel Program)"
-        - "Paid transitional jobs through the Community Care Crew"
 
 volunteer:
   title: "Volunteer"
-  lead: "Join the 130 neighbors who volunteered with Shoreline in 2025."
-  note: "Shift sign-up is coming soon. For now, contact Shoreline to get started."
+  lead: "Give a few hours and help a neighbor in the Central Beach Area find their way home."
+  photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
+  note: "Shift sign-up is coming soon. For now, create an account and pick Volunteer, and Shoreline will reach out."
   sections:
-    - heading: "Why It Matters"
-      type: feature
-      tone: teal
-      highlight: { value: "6,194", label: "hours given by volunteers in 2025" }
-      text: "Volunteers are Shoreline's Guides at The Compass Station, its outreach walkers and its nurses. Every shift means a neighbor is greeted by name and gets one step closer to home."
+    - heading: "Which role fits you?"
+      type: chooser
+      intro: "Pick what sounds most like you."
+      items:
+        - tab: "I like talking with people"
+          title: "Compass Station Guide"
+          text: "Greet guests by name, listen, and help them find their way through housing, benefits and health care. Training is included."
+          button: { label: "Sign up as a Guide", url: "/shoreline-login", style: "accent fill" }
+        - tab: "I like being outdoors"
+          title: "Community Outreach"
+          text: "Walk the Central Beach Area with a trained team and Family Health Centers, handing out food, water and supplies and inviting people to The Compass Station."
+          button: { label: "Join outreach", url: "/shoreline-login", style: "accent fill" }
+        - tab: "I'm a nurse"
+          title: "Volunteer Nurse"
+          text: "Give care in Shoreline's Wellness Program: wound care, check-ups, and a kind word for people who rarely see a doctor."
+          button: { label: "Volunteer as a nurse", url: "/shoreline-login", style: "accent fill" }
+        - tab: "I like organizing"
+          title: "Events and Drives"
+          text: "Help at community events, or run a drive at school or work for Share the Warmth, Socktober or No Neighbor Hungry."
+          button: { label: "Help with events", url: "/shoreline-login", style: "accent fill" }
     - heading: "How It Works"
       type: steps
       items:
         - { title: "Sign up", text: "Create an account on this site and choose \"I Want to Volunteer\"." }
         - { title: "Get trained", text: "Attend a short orientation on outreach, safety and local resources." }
         - { title: "Pick a role", text: "Choose where you want to help, from The Compass Station to street outreach." }
-        - { title: "Make a difference", text: "Build trust, hand out supplies and connect neighbors to services." }
-    - heading: "Ways to Help"
-      type: cards
-      tone: green
-      items:
-        - title: "Compass Station Guide"
-          text: "Greet Guests by name and help them navigate housing, benefits and health systems with trauma-informed support."
-        - title: "Community Outreach"
-          text: "Walk the Central Beach Area with a trained team and Family Health Centers, offering food, water, supplies and first aid."
-        - title: "Volunteer Nurse"
-          text: "Provide care in the Wellness Program. Eight volunteer nurses served in 2025."
-        - title: "Events and Drives"
-          text: "Help at community events or run a donation drive for Share the Warmth and No Neighbor Hungry."
-          button: { label: "Sign Up", url: "/shoreline-login", style: "accent fill" }
+        - { title: "Log your hours", text: "Add each shift to your profile and watch your total grow." }
 
 donate:
   title: "Donate"
   lead: "Every gift helps a neighbor in the Central Beach Area take a step toward home."
+  photo: "https://shorelinecs.org/wp-content/uploads/2026/04/shoreline1-16-1024x683.jpg"
   note: "Donations on this redesign are not processed. To give for real, use Shoreline's official Ways to Give page."
   sections:
-    - heading: "Where Your Gift Goes"
-      type: feature
-      tone: teal
-      highlight: { value: "68¢", label: "of every dollar goes straight to programs" }
-      text: "Your gift keeps The Compass Station's doors open: showers, mail, IDs, a nurse, and a team that helps neighbors find housing and work."
-    - heading: "Ways to Give"
-      type: cards
+    - heading: "What do you want to give?"
+      type: chooser
+      intro: "Pick one to see what it does and how to give it."
       items:
-        - title: "Give Money"
-          text: "One-time or monthly gifts fund The Compass Station, outreach, medical respite and the Care Crew."
+        - tab: "Money"
+          title: "Give money"
+          text: "One-time or monthly gifts keep The Compass Station open: showers, mail, IDs, a nurse, and a team that helps neighbors find housing and work."
           button: { label: "Give on shorelinecs.org", url: "https://shorelinecs.org/donate/", style: "accent fill" }
-        - title: "Donate Items"
-          text: "Drop off new socks, underwear, hygiene items and snacks at The Compass Station."
-        - title: "Share the Warmth"
-          text: "Collect new or gently used winter essentials for the annual Holiday Giveaway."
-        - title: "Socktober"
-          text: "Socks are the most-requested item on the street. Run a sock drive this October!"
+        - tab: "Socks and clothes"
+          title: "Socks, underwear and warm clothes"
+          text: "Socks are the most-requested item on the street. Bring new socks and underwear, or winter gear for Share the Warmth, to The Compass Station."
+          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
+        - tab: "Food and toiletries"
+          title: "Snacks, water bottles and toiletries"
+          text: "Granola bars and other non-perishable snacks, reusable water bottles, travel-size toiletries and sunscreen all go straight to guests."
+          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
+        - tab: "Run a drive"
+          title: "Run a drive"
+          text: "Rally your school, team or office for Socktober, Share the Warmth or No Neighbor Hungry, then drop everything off together."
+          button: { label: "Call (858) 900-7024", url: "tel:+18589007024", style: "accent fill" }
     - heading: "Most-Needed Items"
       type: list
       tone: green

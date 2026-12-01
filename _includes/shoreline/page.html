@@ -1,7 +1,7 @@
 {%- comment -%}
   Renders one Shoreline section page from _data/shoreline_pages.yml.
   Usage: {% include shoreline/page.html key="impact" %}
-  Section types: cards, stats, list, steps, feature (see the data file header).
+  Section types: cards, stats, list, steps, feature, chooser (see the data file header).
 {%- endcomment -%}
 {%- assign page_data = site.data.shoreline_pages[include.key] -%}
 <!-- markdownlint-disable MD033 -->
@@ -9,7 +9,7 @@
 
 {% include shoreline/header.html %}
 
-<section class="sl-hero sl-hero--short sl-hero--{{ include.key }}">
+<section class="sl-hero sl-hero--short sl-hero--{{ include.key }}{% if page_data.photo %} sl-photo-hero{% endif %}"{% if page_data.photo %} style="--photo: url('{{ page_data.photo }}')"{% endif %}>
     <div class="sl-container">
         <h1>{{ page_data.title }}</h1>
         <p>{{ page_data.lead }}</p>
@@ -56,6 +56,33 @@
             {%- endfor %}
         </ol>
 
+        {%- elsif section.type == "chooser" %}
+        {%- assign group = "choose" | append: forloop.index %}
+        <div class="sl-chooser" data-chooser>
+            <div class="ocs__tabs">
+                <ul class="ocs__tabs-list sl-chooser__options" role="tablist" aria-label="{{ section.heading }}">
+                    {%- for item in section.items %}
+                    <li role="presentation">
+                        <button type="button" class="ocs__tabs-btn{% if forloop.first %} active text-blue-500 border-blue-500{% endif %}" role="tab"
+                                id="{{ group }}-tab-{{ forloop.index }}" aria-controls="{{ group }}-panel-{{ forloop.index }}"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ item.tab }}</button>
+                    </li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            {%- for item in section.items %}
+            <div class="ocs__card sl-chooser__answer" role="tabpanel" id="{{ group }}-panel-{{ forloop.index }}" aria-labelledby="{{ group }}-tab-{{ forloop.index }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+                {%- if item.button %}
+                {%- assign url = item.button.url -%}
+                {%- if url contains "://" or url contains "tel:" or url contains "mailto:" -%}{%- else -%}{%- assign url = url | relative_url -%}{%- endif %}
+                <a class="ocs__btn medium {{ item.button.style }}" href="{{ url }}">{{ item.button.label }}</a>
+                {%- endif %}
+            </div>
+            {%- endfor %}
+        </div>
+
         {%- elsif section.type == "feature" %}
         <div class="sl-feature">
             {%- if section.highlight %}
@@ -70,6 +97,10 @@
         </div>
 
         {%- elsif section.type == "list" %}
+        {%- if section.live_status %}
+        <p class="sl-live"><span class="ocs__status-pill sl-live__pill" id="stationStatus">Checking hours…</span></p>
+        {%- assign has_live_status = true %}
+        {%- endif %}
         {%- if section.collapsed %}
         <details class="sl-details">
             <summary class="ocs__btn medium accent">{{ section.collapsed }}</summary>
@@ -99,3 +130,11 @@
 
 </div>
 <!-- markdownlint-enable MD033 -->
+
+{%- if has_live_status %}
+<script type="application/json" id="compassHours">{{ site.data.shoreline_home.compass_hours | jsonify }}</script>
+{%- endif %}
+<script type="module">
+import { mountSectionPage } from '{{ site.baseurl }}/assets/js/shoreline/section-page.js';
+mountSectionPage();
+</script>

@@ -1425,3 +1425,63 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-visit__sky { min-height: 180px; }
   .sl-visit__sun { width: 84px; height: 84px; margin-left: -42px; transform: translateY(calc(30px - var(--progress) * 100px)); }
 }
+
+// ── "Pick one" chooser on section pages (page.html type: chooser, section-page.js) ──
+// OCS tabs shown as a row of choices; the chosen one's answer appears in a card below.
+.sl-chooser {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: left;
+
+  .ocs__tabs { border-bottom: 0; }
+  .sl-chooser__options { flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  .ocs__tabs-btn {
+    padding: 0.65rem 1.1rem;
+    border: 2px solid $sl-border;
+    border-radius: 999px;
+    background: $sl-surface;
+    font-family: $sl-heading-font;
+    font-size: 1rem;
+    font-weight: 600;
+    @include sl-text-color($sl-heading);
+
+    &:hover { border-color: $sl-teal; }
+    &.active { background: $sl-sun; border-color: $sl-sun; @include sl-text-color(#1c244b); }
+    &:focus-visible { outline: 3px solid $sl-teal; outline-offset: 2px; }
+  }
+}
+
+.sl-chooser__answer.ocs__card {
+  margin-top: 1.25rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 20px 20px 20px 6px;
+  border: 1px solid $sl-border;
+  border-left: 6px solid $sl-sun;
+  background: $sl-surface;
+  @include sl-text-color($sl-text);
+
+  &[hidden] { display: none; }
+  h3 { margin: 0 0 0.5rem; font-size: 1.5rem; @include sl-text-color($sl-heading); }
+  p { font-size: 1.05rem; line-height: 1.6; @include sl-text-color($sl-text); }
+}
+
+.sl-section--teal .sl-chooser__answer.ocs__card p { @include sl-text-color($sl-text); }
+
+// Live open/closed pill above the Compass Station hours.
+.sl-live { margin: -0.25rem 0 1rem; }
+.sl-live__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.95rem;
+  font-family: $sl-body-font;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 0;
+  background: $sl-mist;
+  @include sl-text-color($sl-heading);
+
+  &::before { content: ""; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #9aa8bb; }
+  &[data-state="open"] { background: #dff5e1; color: #1f6b2a !important; &::before { background: #2e9e44; } }
+  &[data-state="closed"] { background: #fde7e7; color: #8f1d1d !important; &::before { background: #cf2e2e; } }
+}
