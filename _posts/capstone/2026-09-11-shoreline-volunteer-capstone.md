@@ -16,16 +16,16 @@ permalink: /capstone/shoreline-volunteer/
 .shoreline-capstone-card .ocs__grid-cell:not(.ocs__grid-cell--header) strong {
     font-size: 1rem;
 }
-/* Main project card on the kanban board (shoreline.csp issue #53, the hotspot map):
+/* Main project card on the kanban board (shoreline.csp issue #54, the Volunteer Hub):
    first in its column, bold, with a sun-yellow frame and a "Main project" tag. */
 .shoreline-capstone-card .ocs__kanban-column > div:first-child { order: -2; }
-.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"] {
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/54"] {
     order: -1;
     border: 3px solid #fcb900;
     background: rgba(252, 185, 0, 0.14);
     box-shadow: 0 6px 18px rgba(252, 185, 0, 0.25);
 }
-.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"]::before {
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/54"]::before {
     content: "Main project";
     justify-self: start;
     padding: 2px 10px;
@@ -35,7 +35,7 @@ permalink: /capstone/shoreline-volunteer/
     font-size: 0.75rem;
     font-weight: 800;
 }
-.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/53"] .ocs__kanban-name {
+.shoreline-capstone-card .ocs__kanban-item[href$="/shoreline.csp/issues/54"] .ocs__kanban-name {
     font-size: 1.15em;
     font-weight: 800;
 }
