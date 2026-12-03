@@ -1,8 +1,9 @@
 # Mandatory Shoreline team + partner meeting: every other Wednesday, 1:45-2:15 PM (Pacific).
 # Every Monday this checks whether this week's Wednesday is a meeting week (counted in
-# 14-day steps from FIRST_MEETING) and, if so, opens an agenda issue labeled meeting +
-# mandatory and assigned to the team. Those issues show on the kanban board (the board reads
-# this repo's issues). To change the rhythm, edit FIRST_MEETING, TIME or TEAM below.
+# 14-day steps from FIRST_MEETING) and, if so, posts that meeting's agenda as a comment on
+# the standing meeting card (MEETING_ISSUE, always open, so it stays In progress on the board:
+# meetings are ongoing and never go in Done). Add notes as replies on that card.
+# To change the rhythm, edit FIRST_MEETING, TIME, TEAM or MEETING_ISSUE below.
 name: Partner meeting reminder
 
 on:
@@ -17,6 +18,7 @@ env:
   FIRST_MEETING: "2026-11-18"          # a Wednesday that had a meeting
   TIME: "1:45 - 2:15 PM"
   TEAM: "vanshikak210,nkasse12"
+  MEETING_ISSUE: "35"                  # the standing "Meeting Times" card
 
 jobs:
   remind:
@@ -35,10 +37,13 @@ jobs:
             const label = wed.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
             const title = `Mandatory partner meeting: ${label}, ${process.env.TIME}`;
             const { owner, repo } = context.repo;
-            const existing = await github.paginate(github.rest.issues.listForRepo, { owner, repo, labels: 'meeting', state: 'all', per_page: 100 });
-            if (existing.some(i => i.title === title)) { core.info('Already created'); return; }
+            const issue_number = Number(process.env.MEETING_ISSUE);
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            if (comments.some(c => (c.body || '').includes(title))) { core.info('Already posted'); return; }
+            const mentions = process.env.TEAM.split(',').map(name => `@${name}`).join(' ');
             const body = [
-              `**Mandatory for everyone on the team.** Every other Wednesday, ${process.env.TIME}, with our Shoreline partners.`,
+              `## ${title}`,
+              `**Mandatory for everyone on the team** (${mentions}). Every other Wednesday, ${process.env.TIME}, with our Shoreline partners.`,
               '',
               '### Before the meeting',
               '- [ ] Update your cards on the kanban board (move them, close what is done)',
@@ -49,12 +54,7 @@ jobs:
               '- [ ] Partner feedback and requests',
               '- [ ] Plan the next two weeks: new issues and who owns each',
               '',
-              '### Notes',
-              '_Add notes and decisions as a comment, then close this issue._',
+              '_Reply with notes and decisions after the meeting._',
             ].join('\n');
-            const made = await github.rest.issues.create({
-              owner, repo, title, body,
-              labels: ['meeting', 'mandatory'],
-              assignees: process.env.TEAM.split(','),
-            });
-            core.info(`Opened ${made.data.html_url}`);
+            const made = await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            core.info(`Posted ${made.data.html_url}`);

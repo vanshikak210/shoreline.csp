@@ -173,13 +173,13 @@ Follow our team's actual issues, assignments, and progress on GitHub.
     var upcoming = [];
     for (var k = 1; k <= 4; k++) upcoming.push(fmt(meeting(i + k).start, { month: 'short', day: 'numeric' }));
     $('slMeetUpcoming').textContent = upcoming.join(' · ');
-    // The agenda: the open issue labeled "meeting" for this date, else the newest one.
+    // The agenda: the open issue labeled "meeting" (the standing meeting card).
     fetch('https://api.github.com/repos/' + REPO + '/issues?labels=meeting&state=open&per_page=20')
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (issues) {
             var dayName = fmt(next.start, { month: 'long', day: 'numeric' });
             var match = issues.filter(function (x) { return x.title.indexOf(dayName) !== -1; })[0]
-                || issues.filter(function (x) { return /partner meeting:/i.test(x.title); })[0];
+                || issues[0];  // the standing meeting card (#35), where each agenda is posted
             if (match) $('slMeetAgenda').href = match.html_url;
         })
         .catch(function () { /* keep the label search link */ });
