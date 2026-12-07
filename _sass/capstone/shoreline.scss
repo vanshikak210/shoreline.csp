@@ -1619,12 +1619,32 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
 .sl-placeholder__title { font-family: $sl-heading-font; font-size: 1.35rem; font-weight: 700; @include sl-text-color($sl-heading); }
 .sl-placeholder__chips { justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
+// Shoreline's embedded EveryAction form (volunteer information form). The form brings its own
+// dark-on-light styles, so its card stays light in every theme to keep it readable.
+.sl-everyaction {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1c244b;
+  // Room for the form's own scroll-to-error and focus outlines.
+  overflow: visible;
+  .at { font-family: $sl-body-font; }
+  .at-markup p, .at label, .at legend { color: #1c244b; }
+  .at input[type="submit"], .at .btn-at-primary { background: $sl-navy; border-color: $sl-navy; color: #ffffff; }
+  // The form pulls the SMS fine print up 24px to tuck it under a shorter checkbox row;
+  // our checkbox row is taller, so the pull made the fine print overlap the label.
+  .at-row.SmsLegalDisclaimer { margin-top: 0; }
+}
+
 .sl-footer__links a { white-space: nowrap; }
 
 @media (max-width: 760px) {
   .sl-photo-split--flip .sl-photo-split__photo { order: 0; }
   .sl-photo-split__photo img { min-height: 180px; max-height: 240px; }
   .sl-placeholder { min-height: 260px; }
+  .sl-everyaction { padding: 1rem; }
 }
 
 // ── Standalone pages: Get Help and Donate (subsection: true in _data/shoreline_pages.yml) ──

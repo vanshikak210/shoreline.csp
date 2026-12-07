@@ -39,10 +39,16 @@ function rememberUser(user) {
     return user;
 }
 
-/** Current user from /api/id, or null when there is no valid session. */
+// How long to wait for the backend to say who is signed in. A backend that is down can
+// leave the request hanging for minutes, which used to freeze language changes and the
+// Preferences page; after this the page carries on as signed out.
+const USER_CHECK_MS = 8000;
+
+/** Current user from /api/id, or null when there is no valid session (or no answer in time). */
 export function getShorelineUser() {
     if (!currentUserPromise) {
-        currentUserPromise = fetch(`${apiURI}/api/id`, fetchOptions)
+        const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(USER_CHECK_MS) : undefined;
+        currentUserPromise = fetch(`${apiURI}/api/id`, { ...fetchOptions, signal })
             .then(res => (res.ok ? res.json() : null))
             .catch(err => {
                 console.warn('Shoreline: could not reach backend for /api/id', err);

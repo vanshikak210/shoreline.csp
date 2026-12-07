@@ -7,7 +7,7 @@
 
 import { apiURI, usesOcsBackend, getShorelineUser } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 import { fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
-import { normalizePreferences, accountSyncAction } from '{{ site.baseurl }}/assets/js/shoreline/preferences-model.js';
+import { normalizePreferences, accountSyncAction, settleWithin } from '{{ site.baseurl }}/assets/js/shoreline/preferences-model.js';
 import {
     loadPreferences, savePreferences, applyLook, reloadInLanguage, markUnsynced, hasUnsyncedChanges,
 } from '{{ site.baseurl }}/assets/js/shoreline/preferences-store.js';
@@ -37,17 +37,34 @@ async function upload(prefs) {
     markUnsynced(false);
 }
 
+// How long a save waits for the account before the page moves on (e.g. reloads into a new
+// language). A reload would cancel a request still in flight, so a slow save is marked
+// unsynced and uploaded by syncPreferencesWithAccount on a later page.
+const ACCOUNT_SAVE_MS = 3000;
+const ACCOUNT_SLOW = 'slow';
+
+async function saveToAccount(prefs) {
+    const user = await getShorelineUser();
+    if (!user || usesOcsBackend) return 'device';
+    await upload(prefs);
+    return 'account';
+}
+
 /**
  * Save on this device, and on the account when signed in.
- * Resolves to 'account' or 'device' (signed out, or the OCS class backend without this route).
+ * Resolves to 'account' or 'device' (signed out, the OCS class backend without this route,
+ * or the account didn't answer in time: then it uploads on a later page).
  * Throws when the account save fails; the device copy is kept and uploaded on a later page.
  */
 export async function savePreferencesEverywhere(preferences) {
     const prefs = savePreferences(preferences);
-    const user = await getShorelineUser();
-    if (!user || usesOcsBackend) return { prefs, savedTo: 'device' };
-    await upload(prefs);
-    return { prefs, savedTo: 'account' };
+    const savedTo = await settleWithin(saveToAccount(prefs), ACCOUNT_SAVE_MS, ACCOUNT_SLOW);
+    if (savedTo === ACCOUNT_SLOW) {
+        // Without this flag the next page would download the account's older copy over it.
+        markUnsynced(true);
+        return { prefs, savedTo: 'device' };
+    }
+    return { prefs, savedTo };
 }
 
 let syncPromise = null;

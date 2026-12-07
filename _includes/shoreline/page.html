@@ -1,7 +1,8 @@
 {%- comment -%}
   Renders one Shoreline section page from _data/shoreline_pages.yml.
   Usage: {% include shoreline/page.html key="impact" %}
-  Section types: cards, stats, list, steps, feature, chooser, photo_split, faq, placeholder
+  Section types: cards, stats, list, steps, feature, chooser, photo_split, faq, placeholder,
+  everyaction_form
   (see the data file header).
 {%- endcomment -%}
 {%- assign page_data = site.data.shoreline_pages[include.key] -%}
@@ -143,6 +144,24 @@ no site nav or footer, only a slim bar back to the homepage. {%- endcomment %}
             {%- endif %}
         </div>
 
+        {%- elsif section.type == "everyaction_form" %}
+        {%- comment -%}
+          Shoreline's own EveryAction form (embed code from Shoreline). It renders here, but
+          answers go straight to Shoreline's volunteer records, not to our backend.
+          Light card in every theme: the form brings its own dark-on-light styles.
+        {%- endcomment %}
+        <div class="ocs__card sl-everyaction" id="{{ section.id }}">
+            <div class="ngp-form"
+                 data-form-url="{{ section.form_url }}"
+                 data-custom-css="{{ section.custom_css }}"
+                 data-fastaction-endpoint="https://fastaction.ngpvan.com"
+                 data-inline-errors="true"
+                 data-fastaction-nologin="true"
+                 data-mobile-autofocus="false"></div>
+            <noscript><p><a href="{{ section.fallback_url }}">Open the volunteer information form on shorelinecs.org</a></p></noscript>
+        </div>
+        {%- assign has_everyaction = true %}
+
         {%- elsif section.type == "feature" %}
         <div class="sl-feature">
             {%- if section.highlight %}
@@ -205,6 +224,9 @@ mountLanguageButton('{{ "/shoreline/preferences" | relative_url }}');
 </div>
 <!-- markdownlint-enable MD033 -->
 
+{%- if has_everyaction %}
+<script src="https://static.everyaction.com/ea-actiontag/at.js" crossorigin="anonymous"></script>
+{%- endif %}
 {%- if has_live_status %}
 <script type="application/json" id="compassHours">{{ site.data.shoreline_home.compass_hours | jsonify }}</script>
 {%- endif %}

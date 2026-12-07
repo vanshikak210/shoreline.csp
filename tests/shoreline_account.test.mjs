@@ -321,3 +321,11 @@ test('chunk offsets point back into the text they came from', async () => {
     assert.equal(text.slice(ranges[0].start, ranges[0].end), 'One sentence. Two sentence!');
     assert.ok(ranges.every(({ start, end }) => end - start <= 50 && text[start] !== ' ' && text[end - 1] !== ' '));
 });
+
+test('a slow backend gives way after the time limit instead of blocking the page', async () => {
+    const { settleWithin } = await import('../assets/js/shoreline/preferences-model.js');
+    const never = new Promise(() => {});
+    assert.equal(await settleWithin(never, 20, 'slow'), 'slow');
+    assert.equal(await settleWithin(Promise.resolve('account'), 1000, 'slow'), 'account');
+    await assert.rejects(settleWithin(Promise.reject(new Error('saved nothing')), 1000, 'slow'), /saved nothing/);
+});

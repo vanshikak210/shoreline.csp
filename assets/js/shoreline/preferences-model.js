@@ -132,3 +132,13 @@ export function accountSyncAction({ remote, local, unsynced }) {
     return JSON.stringify(normalizePreferences(remote)) === JSON.stringify(normalizePreferences(local))
         ? 'none' : 'download';
 }
+
+/**
+ * `promise`'s result, or `fallback` if it hasn't settled within `ms`. Used so a slow or
+ * unreachable backend can't stop the page from changing language or showing settings.
+ */
+export function settleWithin(promise, ms, fallback) {
+    let timer;
+    const late = new Promise(resolve => { timer = setTimeout(() => resolve(fallback), ms); });
+    return Promise.race([Promise.resolve(promise).finally(() => clearTimeout(timer)), late]);
+}

@@ -12,6 +12,8 @@
 #   photo_split - Shoreline photo beside text: photo, alt, text, optional points, button, more {label, url}
 #   faq    - questions that open on tap: items {q, a}
 #   placeholder - a reserved spot for something coming (e.g. the hotspot map): id, title, text, points
+#   everyaction_form - one of Shoreline's EveryAction forms, embedded: id, form_url, custom_css,
+#            fallback_url (their page with the same form). Answers go to Shoreline, not our backend.
 #   (any page) photo - a Shoreline photo behind the banner; (list) live_status - open/closed now
 #   (any section) intro - a line under the heading; (list) collapsed - hide it behind a button
 #   stats  - big-number tiles: value, label
@@ -198,6 +200,14 @@ volunteer:
         - title: "Afternoon shift"
           text: "1 PM to 4:30 PM, Monday to Friday."
           button: { label: "Sign up to volunteer", url: "/shoreline-login", style: "accent fill" }
+    - heading: "Before your first shift"
+      type: everyaction_form
+      tone: teal
+      intro: "Every Shoreline volunteer fills out this form once, before their first shift. It goes straight to Shoreline's volunteer team. Opt in to email updates to hear about new volunteer opportunities and events."
+      id: "volunteer-form"
+      form_url: "https://secure.everyaction.com/v1/Forms/rpu1Pe4JNku8CXjlNguaAA2"
+      custom_css: "https://nvlupin.blob.core.windows.net/designs/CustomStylesheet_3abe337d5232d1e71e5307450e9b54d8451728d2dfd43d7f34d898576b1a72c2.css"
+      fallback_url: "https://shorelinecs.org/active-volunteer-information-form/"
     - heading: "Where help is needed"
       type: placeholder
       id: "hotspot-map"
@@ -224,6 +234,7 @@ volunteer:
       type: steps
       items:
         - { title: "Sign up", text: "Create an account on this site and choose \"I Want to Volunteer\"." }
+        - { title: "Fill out the volunteer form", text: "Complete Shoreline's volunteer information form on this page, once, before your first shift." }
         - { title: "Get trained", text: "Attend a short orientation on outreach, safety and local resources." }
         - { title: "Pick a role", text: "Choose where you want to help, from The Compass Station to street outreach." }
         - { title: "Log your hours", text: "Add each shift to your profile and watch your total grow." }
