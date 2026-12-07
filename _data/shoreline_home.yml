@@ -28,7 +28,8 @@ doors:
   - { title: "My Profile", text: "Your details and volunteer hours", url: "/shoreline/profile", icon: "profile" }
   - { title: "Preferences", text: "Language, theme, text size, read aloud", url: "/shoreline/preferences", icon: "preferences" }
 
-# Subsections: small links, not part of the main hub.
+# Get Help and Donate: standalone pages, separate from the Volunteer Hub site.
+# The homepage is the ONLY place that links to them (no nav, no footer).
 more_title: "More from Shoreline"
 more:
   - { title: "Get Help", url: "/shoreline/get-help", icon: "help" }

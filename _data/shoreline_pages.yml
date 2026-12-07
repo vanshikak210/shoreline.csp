@@ -233,7 +233,7 @@ volunteer:
       items:
         - title: "Run a drive"
           text: "Collect socks, winter gear or snacks at school, work or with your team for Socktober, Share the Warmth or No Neighbor Hungry."
-          button: { label: "See what's needed", url: "/shoreline/donate", style: "accent" }
+          button: { label: "See what's needed", url: "https://shorelinecs.org/donate/", style: "accent" }
         - title: "Spread the word"
           text: "Follow Shoreline's news and share their events and drives with friends and family."
           button: { label: "Shoreline news", url: "https://shorelinecs.org/blog-news-media/", style: "accent" }

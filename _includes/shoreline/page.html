@@ -11,12 +11,12 @@
 {% include shoreline/header.html %}
 
 {%- if page_data.subsection %}
-{%- comment -%} Subsection pages (Get Help, Donate): smaller hero, breadcrumb back to the hub. {%- endcomment %}
-<nav class="sl-crumbs" aria-label="Breadcrumb">
+{%- comment -%} Get Help and Donate are standalone pages, apart from the Volunteer Hub site:
+no site nav or footer, only a slim bar back to the homepage. {%- endcomment %}
+<nav class="sl-standalone-bar" aria-label="Back">
     <div class="sl-container">
-        <a href="{{ '/shoreline/' | relative_url }}">Volunteer Hub</a> <span aria-hidden="true">›</span>
-        <span>More from Shoreline</span> <span aria-hidden="true">›</span>
-        <span aria-current="page">{{ page_data.title }}</span>
+        <a href="{{ '/shoreline/' | relative_url }}">‹ Shoreline Volunteer Hub</a>
+        <span>{{ page_data.title }}</span>
     </div>
 </nav>
 {%- endif %}
@@ -197,7 +197,10 @@
 </section>
 {%- endif %}
 
-{% include shoreline/footer.html %}
+{% unless page_data.subsection %}{% include shoreline/footer.html %}{% else %}<script type="module">
+import { mountLanguageButton } from '{{ site.baseurl }}/assets/js/shoreline/language-fab.js';
+mountLanguageButton('{{ "/shoreline/preferences" | relative_url }}');
+</script>{% endunless %}
 
 </div>
 <!-- markdownlint-enable MD033 -->

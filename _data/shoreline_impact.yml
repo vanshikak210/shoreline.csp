@@ -38,7 +38,7 @@ programs:
     alt: "The Compass Station, Shoreline's drop-in resource center"
     text: "Shoreline's drop-in resource center and the heart of daily operations. Guests meet housing navigators, benefits specialists, healthcare providers and volunteer Guides; get mail, ID and document help; and use laundry, showers, haircuts, computers and Wi-Fi."
     helps: "Anyone experiencing homelessness in the Central Beach Area, five days a week."
-    link: { label: "Hours and services", url: "/shoreline/get-help" }
+    link: { label: "Volunteer as a Guide", url: "/shoreline/volunteer#which-role-fits-you" }
     more: "https://shorelinecs.org/compass-station/"
   - id: outreach
     name: "Volunteer Community Outreach"
@@ -54,7 +54,7 @@ programs:
     alt: "A hotel used for the medical respite program"
     text: "People discharged from a hospital or emergency room recover in a safe, dignified hotel room with follow-up care, food, medication support and case management, instead of going back to the street."
     helps: "Medically fragile neighbors who need a place to heal."
-    link: { label: "Get help", url: "/shoreline/get-help" }
+    link: { label: "Ways to help", url: "/shoreline/volunteer" }
     more: "https://shorelinecs.org/medical-respite-hotel-program/"
   - id: crew
     name: "Community Care Crew"
@@ -62,7 +62,7 @@ programs:
     alt: "A Community Care Crew member sweeping up trash in Pacific Beach"
     text: "Paid transitional jobs (street cleaning, power washing, landscaping, janitorial work and graffiti removal) with case management, career counseling and a path to move up. Coming in 2026: Compass Commons, micro-cabins where Crew members can live while they prepare for permanent housing."
     helps: "Neighbors ready to work their way home."
-    link: { label: "Support the Crew", url: "/shoreline/donate" }
+    link: { label: "Ways to help", url: "/shoreline/volunteer#help-from-home" }
     more: "https://shorelinecs.org/community-care-crew/"
 
 # 2025 highlights: tap a card to read the story.

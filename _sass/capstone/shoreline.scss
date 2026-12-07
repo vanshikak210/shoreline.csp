@@ -1627,24 +1627,22 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-placeholder { min-height: 260px; }
 }
 
-// ── Subsections: Get Help and Donate (subsection: true in _data/shoreline_pages.yml) ──
-// The site is a Volunteer Hub now; these two pages are kept short and link out to shorelinecs.org.
-.sl-nav__more {
-  display: inline-flex;
-  gap: 14px;
-  margin-left: 6px;
-  padding-left: 14px;
-  border-left: 1px solid rgba(28, 36, 75, 0.18);
-  a { font-size: 0.86rem; opacity: 0.8; }
-}
+// ── Standalone pages: Get Help and Donate (subsection: true in _data/shoreline_pages.yml) ──
+// Kept apart from the Volunteer Hub site: no site header or footer, only a slim bar home.
+// The homepage's "More from Shoreline" tile is the only way in.
+body:has(.sl-standalone-bar) .sl-header { display: none; }
 
-.sl-crumbs {
-  padding: 10px 0;
-  font-size: 0.88rem;
-  background: $sl-page;
-  @include sl-text-color($sl-text);
-  a { font-weight: 600; }
-  span[aria-current] { font-weight: 700; }
+.sl-standalone-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 0;
+  background: $sl-navy;
+  @include sl-text-color(#fff);
+  .sl-container { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  a { font-weight: 700; color: $sl-sun !important; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  span { font-size: 0.9rem; opacity: 0.85; }
 }
 
 .sl-hero.sl-hero--sub {
