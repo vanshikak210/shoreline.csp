@@ -1,7 +1,8 @@
 ---
 ---
-// Homepage hub (_includes/shoreline/home.html): the live Compass Station status pill
-// and the sign-in / avatar corner. The doors are plain links.
+// Homepage hub (_includes/shoreline/home.html): the live "today's shifts" pill and the
+// sign-in / avatar corner. The doors are plain links. stationStatus is also used by
+// section-page.js for the Compass Station hours on Get Help and Donate.
 
 import { renderShorelineAuth } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 
@@ -60,18 +61,48 @@ export function stationStatus(hours, date = new Date()) {
     return { open: false, headline: 'Closed now', detail: 'Call the help line for what is open.' };
 }
 
+// ---- Volunteer shifts (pure: shift times + a moment in time -> words) ----
+
+const range = shift => `${clockLabel(shift.start)} to ${clockLabel(shift.end)}`;
+
+/**
+ * Which volunteer shift is on now, or when the next one starts.
+ * times = { days: [1..5], shifts: [{ name, start, end }] }. Returns { on, headline, detail }.
+ */
+export function shiftStatus(times, date = new Date()) {
+    const { day, minutes } = pacificClock(date);
+    const shifts = [...times.shifts].sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+    if (times.days.includes(day)) {
+        const now = shifts.find(s => minutes >= toMinutes(s.start) && minutes < toMinutes(s.end));
+        if (now) {
+            return { on: true, headline: `${now.name} on now, until ${clockLabel(now.end)}`, detail: `${now.name}: ${range(now)}, one volunteer.` };
+        }
+        const later = shifts.find(s => minutes < toMinutes(s.start));
+        if (later) {
+            return { on: false, headline: `Next: ${later.name.toLowerCase()} at ${clockLabel(later.start)}`, detail: `${later.name}: ${range(later)}, one volunteer.` };
+        }
+    }
+    for (let ahead = 1; ahead <= 7; ahead++) {
+        const d = (day + ahead) % 7;
+        if (!times.days.includes(d)) continue;
+        const when = ahead === 1 ? 'tomorrow' : DAY_NAMES[d];
+        return { on: false, headline: `Next shift ${when} at ${clockLabel(shifts[0].start)}`, detail: shifts.map(s => `${s.name}: ${range(s)}`).join('. ') + '.' };
+    }
+    return { on: false, headline: 'No shifts scheduled', detail: '' };
+}
+
 // ---- Live status and account corner ----
 
 function mountStatus() {
-    const pill = document.getElementById('stationStatus');
-    const hoursEl = document.getElementById('compassHours');
-    if (!pill || !hoursEl) return;
-    const hours = JSON.parse(hoursEl.textContent);
+    const pill = document.getElementById('shiftStatus');
+    const timesEl = document.getElementById('shiftTimes');
+    if (!pill || !timesEl) return;
+    const times = JSON.parse(timesEl.textContent);
     const render = () => {
-        const status = stationStatus(hours);
+        const status = shiftStatus(times);
         pill.textContent = status.headline;
-        pill.dataset.state = status.open ? 'open' : 'closed';
-        pill.title = `${status.detail} 1004 Chalcedony St.`;
+        pill.dataset.state = status.on ? 'open' : 'closed';
+        pill.title = status.detail;
     };
     render();
     setInterval(render, 60000);

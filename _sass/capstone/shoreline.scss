@@ -1121,11 +1121,12 @@ body:has(.sl-home) { overflow: hidden; }
   &[data-state="closed"]::before { background: #ff7a7a; }
 }
 
-// Right: a mosaic of doors. Get Help (tall, white) and Volunteer (wide, sun yellow) lead;
-// the rest are glass; the last tile is The Compass Station's live status.
+// Right: a mosaic of doors. The Volunteer Hub is the big sun-yellow tile (the site's main job);
+// today's shifts and Our Impact sit beside it; Profile and Preferences below; Get Help and
+// Donate are small links in the "More from Shoreline" tile, since they're subsections now.
 .sl-doors {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(clamp(92px, 15vh, 140px), auto));
+  grid-template-rows: repeat(3, minmax(clamp(88px, 14vh, 132px), auto));
   gap: clamp(10px, 1.6vh, 14px);
   margin: 0;
   padding: 0;
@@ -1143,7 +1144,7 @@ body:has(.sl-home) { overflow: hidden; }
   @include sl-text-color(#fff);
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 
-  &:hover, &:focus-visible { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.6); transform: translateY(-2px); }
+  &:is(a):hover, &:is(a):focus-visible { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.6); transform: translateY(-2px); }
   &:focus-visible { outline: 3px solid $sl-sun; outline-offset: 3px; }
 
   .ocs__nav-card-title { flex: 0 0 auto; margin-top: auto; font-family: $sl-heading-font; font-size: clamp(1rem, 1.4vw, 1.2rem); @include sl-text-color(#fff); }
@@ -1151,33 +1152,74 @@ body:has(.sl-home) { overflow: hidden; }
 }
 .sl-door__icon { flex: 0 0 auto; width: 32px; height: 32px; margin-bottom: auto; color: $sl-sun; }
 
-// Get Help: tall white card, red icon.
-.sl-door--1 {
-  grid-column: 1;
+// Volunteer Hub: two columns by two rows, sun yellow, with shortcut buttons.
+.sl-door--hub {
+  grid-column: 1 / span 2;
   grid-row: 1 / span 2;
-  &.ocs__nav-card { background: #fff; border-color: #fff; }
-  &.ocs__nav-card:hover { background: #fff3f3; }
-  .sl-door__icon { width: 46px; height: 46px; color: #cf2e2e; }
-  .ocs__nav-card-title { font-size: clamp(1.3rem, 2vw, 1.7rem); color: #1c244b !important; --pref-text-color: #1c244b; }
-  .ocs__text { color: #3c3c3c !important; --pref-text-color: #3c3c3c; font-size: 0.92rem; }
+  &.ocs__nav-card { padding: clamp(1rem, 2.4vh, 1.5rem) 1.3rem; background: $sl-sun; border-color: $sl-sun; gap: 14px; }
+  &.ocs__nav-card:has(.sl-door__main:hover) { background: #ffc933; }
+  .sl-door__icon { width: 52px; height: 52px; color: $sl-navy; }
+  .ocs__nav-card-title { font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.05; color: $sl-navy !important; --pref-text-color: #{$sl-navy}; }
+  .ocs__text { font-size: clamp(0.95rem, 1.2vw, 1.08rem); color: $sl-navy !important; --pref-text-color: #{$sl-navy}; }
+}
+.sl-door__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  border-radius: 12px;
+  &:focus-visible { outline: 3px solid $sl-navy; outline-offset: 4px; }
+}
+.sl-door__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { margin: 0; }
+  .ocs__btn {
+    border: 2px solid $sl-navy;
+    border-radius: 999px;
+    background: transparent;
+    color: $sl-navy !important;
+    --pref-text-color: #{$sl-navy};
+    font-weight: 700;
+    &:hover, &:focus-visible { background: $sl-navy; color: $sl-sun !important; }
+  }
 }
 
-// Volunteer: wide sun-yellow card.
-.sl-door--2 {
-  grid-column: 2 / span 2;
-  grid-row: 1;
-  &.ocs__nav-card { background: $sl-sun; border-color: $sl-sun; }
-  &.ocs__nav-card:hover { background: #ffc933; }
-  .sl-door__icon { color: #1c244b; }
-  .ocs__nav-card-title { font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: #1c244b !important; --pref-text-color: #1c244b; }
-  .ocs__text { color: #1c244b !important; --pref-text-color: #1c244b; }
-}
-
-// The Compass Station: darker tile with the live status.
-.sl-door--station.ocs__nav-card {
+// Today's shifts: darker tile with the live status.
+.sl-door--shifts { grid-column: 3; grid-row: 1; }
+.sl-door--shifts.ocs__nav-card {
   background: rgba(8, 18, 45, 0.45);
   border-style: dashed;
   .ocs__nav-card-title { font-size: 1rem; }
+}
+.sl-door--impact { grid-column: 3; grid-row: 2; }
+
+// More from Shoreline: the Get Help and Donate subsections, kept small.
+.sl-door--more.ocs__nav-card {
+  justify-content: center;
+  gap: 6px;
+  background: rgba(8, 18, 45, 0.3);
+}
+.sl-door__label { font-size: 0.78rem; font-weight: 700; @include sl-text-color(rgba(255, 255, 255, 0.75)); }
+.sl-door__mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: $sl-navy !important;
+  --pref-text-color: #{$sl-navy};
+  .sl-door__icon { width: 20px; height: 20px; margin: 0; color: #cf2e2e; }
+  &:hover, &:focus-visible { background: #fff; outline: 2px solid $sl-sun; outline-offset: 1px; }
 }
 
 // Help line, pinned bottom left (the language button sits bottom right).
@@ -1219,13 +1261,20 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-intro__logo { width: 52px; height: 52px; margin-bottom: 10px; }
   .sl-intro__tagline { margin-top: 8px; font-size: 1.1rem; }
   .sl-intro__lead { display: none; }
-  .sl-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-  .sl-door--1, .sl-door--2 { grid-column: auto; grid-row: auto; }
-  .sl-door--station { grid-column: 1 / -1; order: -1; }
-  .sl-door.ocs__nav-card { min-height: 0; padding: 0.7rem 0.85rem; .ocs__text { display: none; } }
-  .sl-door--station.ocs__nav-card { align-items: flex-start; text-align: left; .ocs__text { display: none; } }
-  .sl-door__icon, .sl-door--1 .sl-door__icon { width: 28px; height: 28px; margin-bottom: 4px; }
-  .sl-door--1 .ocs__nav-card-title, .sl-door--2 .ocs__nav-card-title { font-size: 1.05rem; }
+  .sl-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; gap: 8px; }
+  .sl-door--hub, .sl-door--shifts, .sl-door--impact { grid-row: auto; }
+  .sl-door--hub, .sl-door--shifts, .sl-door--more { grid-column: 1 / -1; }
+  .sl-door--impact { grid-column: auto; }
+  .sl-door.ocs__nav-card { min-height: 0; padding: 0.6rem 0.75rem; .ocs__text { display: none; } .ocs__nav-card-title { font-size: 0.95rem; } }
+  .sl-door__icon { width: 24px; height: 24px; margin-bottom: 2px; }
+  .sl-door--hub.ocs__nav-card { gap: 8px; padding: 0.9rem 1rem; }
+  .sl-door--hub.ocs__nav-card .ocs__text { display: block; font-size: 0.9rem; }
+  .sl-door--hub.ocs__nav-card .ocs__nav-card-title { font-size: 1.45rem; }
+  .sl-door--hub .sl-door__icon { display: none; }
+  .sl-door__links { gap: 6px; .ocs__btn { padding: 0.3rem 0.7rem; font-size: 0.85rem; } }
+  .sl-door--shifts.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 4px 10px; .ocs__nav-card-title { margin-top: 0; } .sl-door__icon { display: none; } }
+  .sl-door--more.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
+  .sl-door__mini { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
 }
 
 @media (max-width: 860px) and (max-height: 700px) {
@@ -1576,4 +1625,43 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-photo-split--flip .sl-photo-split__photo { order: 0; }
   .sl-photo-split__photo img { min-height: 180px; max-height: 240px; }
   .sl-placeholder { min-height: 260px; }
+}
+
+// ── Subsections: Get Help and Donate (subsection: true in _data/shoreline_pages.yml) ──
+// The site is a Volunteer Hub now; these two pages are kept short and link out to shorelinecs.org.
+.sl-nav__more {
+  display: inline-flex;
+  gap: 14px;
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(28, 36, 75, 0.18);
+  a { font-size: 0.86rem; opacity: 0.8; }
+}
+
+.sl-crumbs {
+  padding: 10px 0;
+  font-size: 0.88rem;
+  background: $sl-page;
+  @include sl-text-color($sl-text);
+  a { font-weight: 600; }
+  span[aria-current] { font-weight: 700; }
+}
+
+.sl-hero.sl-hero--sub {
+  padding: 48px 0 96px;
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  p { max-width: 60ch; margin-inline: auto; }
+}
+
+.sl-section--sub {
+  padding-block: 36px;
+  > .sl-container { max-width: 860px; }
+  h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+}
+
+.sl-sub-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
 }

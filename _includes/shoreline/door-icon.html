@@ -1,16 +1,18 @@
 {%- comment -%}
-  Line icons for the homepage doors, in door order (_data/shoreline_home.yml doors):
-  1 Get Help (hands holding a heart), 2 Volunteer (raised hand), 3 Donate (gift),
-  4 Our Impact (sun rising over waves), 5 My Profile (person), 6 Preferences (sliders).
-  Drawn with currentColor so they follow the theme.
+  Line icons for the homepage, by name (_data/shoreline_home.yml icon:):
+  help (hands holding a heart), volunteer (raised hand), donate (gift),
+  impact (sun rising over waves), profile (person), preferences (sliders).
+  Drawn with currentColor so they follow the theme. Optional size= (default 40).
 {%- endcomment -%}
-<svg class="sl-door__icon" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-{%- case include.index -%}
-{%- when 1 -%}<path d="M24 22c-3-4-9-3-9 2 0 4 9 9 9 9s9-5 9-9c0-5-6-6-9-2z"/><path d="M6 30l8 8h14l10-6"/><path d="M42 30l-8 8"/>
-{%- when 2 -%}<path d="M18 26V10a3 3 0 0 1 6 0v12"/><path d="M24 20v-4a3 3 0 0 1 6 0v8"/><path d="M30 22a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-10-7l-4-8a3 3 0 0 1 5-3l3 4"/>
-{%- when 3 -%}<rect x="8" y="18" width="32" height="8" rx="2"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-7-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-4-11 3z"/>
-{%- when 4 -%}<path d="M14 28a10 10 0 0 1 20 0"/><path d="M24 10v4M11 15l3 3M37 15l-3 3"/><path d="M5 34c4-3 7-3 10 0s6 3 9 0 6-3 9 0 6 3 10 0"/>
-{%- when 5 -%}<circle cx="24" cy="17" r="7"/><path d="M10 40c2-8 8-12 14-12s12 4 14 12"/>
+{%- assign size = include.size | default: 40 -%}
+<svg class="sl-door__icon" viewBox="0 0 48 48" width="{{ size }}" height="{{ size }}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+{%- case include.icon -%}
+{%- when "help" -%}<path d="M24 22c-3-4-9-3-9 2 0 4 9 9 9 9s9-5 9-9c0-5-6-6-9-2z"/><path d="M6 30l8 8h14l10-6"/><path d="M42 30l-8 8"/>
+{%- when "volunteer" -%}<path d="M18 26V10a3 3 0 0 1 6 0v12"/><path d="M24 20v-4a3 3 0 0 1 6 0v8"/><path d="M30 22a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-2c-5 0-8-3-10-7l-4-8a3 3 0 0 1 5-3l3 4"/>
+{%- when "donate" -%}<rect x="8" y="18" width="32" height="8" rx="2"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-7-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-4-11 3z"/>
+{%- when "impact" -%}<path d="M14 28a10 10 0 0 1 20 0"/><path d="M24 10v4M11 15l3 3M37 15l-3 3"/><path d="M5 34c4-3 7-3 10 0s6 3 9 0 6-3 9 0 6 3 10 0"/>
+{%- when "profile" -%}<circle cx="24" cy="17" r="7"/><path d="M10 40c2-8 8-12 14-12s12 4 14 12"/>
+{%- when "clock" -%}<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>
 {%- else -%}<path d="M8 14h20M36 14h4M8 24h6M22 24h18M8 34h18M34 34h6"/><circle cx="32" cy="14" r="3.5"/><circle cx="18" cy="24" r="3.5"/><circle cx="30" cy="34" r="3.5"/>
 {%- endcase -%}
 </svg>

@@ -111,10 +111,14 @@ report:
         - "Margarita Brandon-Tait and Jeff Blanton, Care Crew Coordinators"
         - "Alden Kane, Board President (2026)"
 
+# Get Help and Donate are SUBSECTIONS (Dec 2 meeting): the site is a Volunteer Hub, so these
+# stay short, sit off the main nav, and link out to shorelinecs.org for the full story.
 help:
   title: "Get Help"
-  lead: "If you're unsheltered or about to lose housing in the Central Beach Area, we can help you find a next step."
+  subsection: true
+  lead: "Unsheltered or about to lose housing in the Central Beach Area? Here's where to start."
   photo: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
+  official: { label: "Full services on shorelinecs.org", url: "https://shorelinecs.org/compass-station/" }
   note: "In danger right now? Call 911. For 24/7 shelter and food referrals anywhere in the county, call 2-1-1."
   sections:
     - heading: "What do you need right now?"
@@ -125,97 +129,41 @@ help:
           title: "Find a shelter bed tonight"
           text: "2-1-1 San Diego is free and open 24/7. They check shelter beds across the county and can tell you where there's room tonight."
           button: { label: "Call 2-1-1", url: "tel:211", style: "alert-red fill" }
-        - tab: "Shower and laundry"
-          title: "Showers, haircuts and laundry"
-          text: "Come to The Compass Station during open hours. Ask the Guide at the front for a shower or laundry slot. Towels and soap are there for you."
-          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
-        - tab: "Food"
-          title: "Food and water"
-          text: "Ask at The Compass Station for food and water, and for help applying for CalFresh so you can buy groceries."
-          button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
-        - tab: "Mail and ID"
-          title: "Mail and replacing an ID"
-          text: "Sign up to get mail at The Compass Station, and get help replacing a lost ID or birth certificate. Bring any papers you still have."
+        - tab: "Showers, food, mail"
+          title: "Showers, food, mail and IDs"
+          text: "Drop in at The Compass Station, 1004 Chalcedony St, during open hours. Ask the Guide at the front for a shower, food, mail sign-up or help replacing an ID."
           button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
         - tab: "Health care"
           title: "See a nurse or get care"
-          text: "Volunteer nurses, dental visits, acupuncture, and mental health and substance use support. Just ask the Guide when you walk in."
+          text: "Volunteer nurses, dental visits, and mental health and substance use support at The Compass Station. Just left the hospital? Ask about the Medical Respite Hotel Program."
           button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
         - tab: "Housing or a job"
           title: "Housing, benefits or paid work"
-          text: "Meet a housing navigator and a benefits specialist for Medi-Cal, CalFresh and housing applications, or ask about paid work with the Community Care Crew."
+          text: "Meet a housing navigator and a benefits specialist, or ask about paid work with the Community Care Crew."
           button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "accent fill" }
-    - heading: "Your first visit"
-      type: steps
-      items:
-        - { title: "Come during open hours", text: "The Compass Station is a drop-in center at 1004 Chalcedony St. Check the hours below, or call first." }
-        - { title: "Say hello at the front", text: "A volunteer Guide will welcome you and ask what you need today." }
-        - { title: "Get what you need now", text: "A shower, laundry, mail, a snack, a phone charge, or a talk with a nurse." }
-        - { title: "Make a plan", text: "Meet with staff about housing, benefits, an ID, or work, at your own pace." }
-    - heading: "The Compass Station"
-      type: photo_split
-      photo: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
-      alt: "The Compass Station, Shoreline's drop-in resource center"
-      text: "A drop-in resource center where people experiencing homelessness can get the services they need to begin their journey off the street."
-      points:
-        - "Housing navigators and benefits specialists"
-        - "Mail, document storage and help replacing IDs"
-        - "Showers, haircuts, laundry and hygiene items"
-        - "Nurses, acupuncture, and mental health support"
-        - "Computers, Wi-Fi and phone charging"
-      button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
-      more: { label: "About The Compass Station", url: "https://shorelinecs.org/compass-station/" }
-    - heading: "Just left the hospital?"
-      type: photo_split
-      flip: true
-      tone: teal
-      photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Respite-Hotels-web-e1705612206935.webp"
-      alt: "A hotel used for the Medical Respite Hotel Program"
-      text: "The Medical Respite Hotel Program gives medically fragile people who are released from a hospital stay a safe hotel room to recover in, with follow-up care, food and case management."
-      button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "sl-btn-light" }
-      more: { label: "About Medical Respite", url: "https://shorelinecs.org/medical-respite-hotel-program/" }
-    - heading: "Looking for work?"
-      type: photo_split
-      photo: "https://shorelinecs.org/wp-content/uploads/2024/01/CCC-Images-DSC-2925.webp"
-      alt: "A Community Care Crew member sweeping up trash in Pacific Beach"
-      text: "The Community Care Crew is a transitional employment program: paid work cleaning and caring for the neighborhood, plus case management, career counseling and temporary workforce housing."
-      button: { label: "Ask at The Compass Station", url: "tel:+18582477088", style: "accent fill" }
-      more: { label: "About the Care Crew", url: "https://shorelinecs.org/community-care-crew/" }
     - heading: "Compass Station Hours"
       type: list
       live_status: true
       items:
-        - "Monday: 10am to 4pm"
+        - "Monday, Wednesday, Thursday: 10am to 4pm"
         - "Tuesday: 10am to 1pm (appointments 1pm to 4pm)"
-        - "Wednesday: 10am to 4pm"
-        - "Thursday: 10am to 4pm"
         - "Friday: 10am to 1pm"
         - "Saturday and Sunday: closed"
-    - heading: "Questions people ask"
-      type: faq
-      items:
-        - { q: "Do I need an appointment?", a: "No. The Compass Station is a drop-in center, so you can come in during open hours. Some services on Tuesday afternoons are by appointment." }
-        - { q: "I lost my ID. Can I still get help?", a: "Yes. Helping people replace IDs and other documents is part of what The Compass Station does. Bring any papers you still have." }
-        - { q: "Can I get mail there?", a: "Yes. Ask at the front about signing up to receive mail at The Compass Station." }
-        - { q: "What if it's closed or it's the weekend?", a: "Call 2-1-1 San Diego, free and open 24/7, for shelter and food. In danger? Call 911." }
-        - { q: "I'm helping someone else. Who do I call?", a: "Call Shoreline's help line at (858) 247-7088, or bring them to The Compass Station during open hours." }
-        - { q: "Something else?", a: "Reach Shoreline on their contact page at shorelinecs.org/contact-us, or call (858) 900-7024 for general questions." }
-    - heading: "Where to Start"
+    - heading: "Learn more on shorelinecs.org"
       type: cards
-      tone: teal
       items:
-        - title: "Visit The Compass Station"
-          text: "Drop in at 1004 Chalcedony St to talk with our team about housing, IDs, benefits, health care and next steps."
-          button: { label: "Get Directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
-        - title: "Call Us"
-          text: "If you're experiencing homelessness or helping someone who is, call Shoreline at (858) 247-7088."
-          button: { label: "Call (858) 247-7088", url: "tel:+18582477088", style: "alert-red fill" }
-        - title: "Find Shelter Tonight"
-          text: "2-1-1 San Diego is free and open 24/7. They can check shelter beds county-wide."
-          button: { label: "Call 2-1-1", url: "tel:211", style: "accent" }
+        - title: "The Compass Station"
+          text: "Drop-in center for housing, benefits, IDs, showers and care."
+          more: { label: "Visit page", url: "https://shorelinecs.org/compass-station/" }
+        - title: "Medical Respite"
+          text: "A safe hotel room to recover after a hospital stay."
+          more: { label: "Visit page", url: "https://shorelinecs.org/medical-respite-hotel-program/" }
+        - title: "Community Care Crew"
+          text: "Paid transitional jobs caring for the neighborhood."
+          more: { label: "Visit page", url: "https://shorelinecs.org/community-care-crew/" }
 
 volunteer:
-  title: "Volunteer"
+  title: "Volunteer Hub"
   lead: "Give a few hours and help a neighbor in the Central Beach Area find their way home."
   photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
   note: "Shift sign-up is coming soon. For now, create an account and pick Volunteer, and Shoreline will reach out."
@@ -240,6 +188,16 @@ volunteer:
           title: "Events and Drives"
           text: "Help at community events, or run a drive at school or work for Share the Warmth, Socktober or No Neighbor Hungry."
           button: { label: "Help with events", url: "/shoreline-login", style: "accent fill" }
+    - heading: "Volunteer shifts"
+      type: cards
+      intro: "Monday to Friday, two shifts a day, one volunteer per shift. Online sign-up is coming soon."
+      items:
+        - title: "Morning shift"
+          text: "9:30 AM to 1 PM, Monday to Friday."
+          button: { label: "Sign up to volunteer", url: "/shoreline-login", style: "accent fill" }
+        - title: "Afternoon shift"
+          text: "1 PM to 4:30 PM, Monday to Friday."
+          button: { label: "Sign up to volunteer", url: "/shoreline-login", style: "accent fill" }
     - heading: "Where help is needed"
       type: placeholder
       id: "hotspot-map"
@@ -275,7 +233,7 @@ volunteer:
       items:
         - title: "Run a drive"
           text: "Collect socks, winter gear or snacks at school, work or with your team for Socktober, Share the Warmth or No Neighbor Hungry."
-          button: { label: "See what's needed", url: "/shoreline/donate", style: "accent fill" }
+          button: { label: "See what's needed", url: "/shoreline/donate", style: "accent" }
         - title: "Spread the word"
           text: "Follow Shoreline's news and share their events and drives with friends and family."
           button: { label: "Shoreline news", url: "https://shorelinecs.org/blog-news-media/", style: "accent" }
@@ -293,53 +251,28 @@ volunteer:
 
 donate:
   title: "Donate"
-  lead: "Every gift helps a neighbor in the Central Beach Area take a step toward home."
+  subsection: true
+  lead: "Gifts of money or items help a neighbor in the Central Beach Area take a step toward home."
   photo: "https://shorelinecs.org/wp-content/uploads/2026/04/shoreline1-16-1024x683.jpg"
-  note: "Donations on this redesign are not processed. To give for real, use Shoreline's official Ways to Give page."
+  official: { label: "Give on shorelinecs.org", url: "https://shorelinecs.org/donate/" }
+  note: "Donations on this site are not processed. To give, use Shoreline's official donate page. Shoreline Community Services is a nonprofit, EIN 47-4016591."
   sections:
     - heading: "What do you want to give?"
       type: chooser
-      intro: "Pick one to see what it does and how to give it."
+      intro: "Pick one to see how to give it."
       items:
         - tab: "Money"
           title: "Give money"
-          text: "One-time or monthly gifts keep The Compass Station open: showers, mail, IDs, a nurse, and a team that helps neighbors find housing and work."
+          text: "One-time or monthly gifts keep The Compass Station open and pay for outreach, respite rooms and Care Crew jobs."
           button: { label: "Give on shorelinecs.org", url: "https://shorelinecs.org/donate/", style: "accent fill" }
-        - tab: "Socks and clothes"
-          title: "Socks, underwear and warm clothes"
-          text: "Socks are the most-requested item on the street. Bring new socks and underwear, or winter gear for Share the Warmth, to The Compass Station."
-          button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
-        - tab: "Food and toiletries"
-          title: "Snacks, water bottles and toiletries"
-          text: "Granola bars and other non-perishable snacks, reusable water bottles, travel-size toiletries and sunscreen all go straight to guests."
+        - tab: "Items"
+          title: "Most-needed items"
+          text: "New socks and underwear, men's pants and sleeping bags, travel-size toiletries, sunscreen, reusable water bottles and non-perishable snacks. Drop them off at The Compass Station."
           button: { label: "Get directions", url: "https://maps.google.com/?q=1004+Chalcedony+St+San+Diego+CA+92109", style: "accent fill" }
         - tab: "Run a drive"
           title: "Run a drive"
           text: "Rally your school, team or office for Socktober, Share the Warmth or No Neighbor Hungry, then drop everything off together."
           button: { label: "Call (858) 900-7024", url: "tel:+18589007024", style: "accent fill" }
-    - heading: "Your gift at work"
-      type: photo_split
-      tone: teal
-      photo: "https://shorelinecs.org/wp-content/uploads/2026/04/shoreline1-16-1024x683.jpg"
-      alt: "Shoreline Community Services volunteers and supporters"
-      text: "Gifts keep The Compass Station open, send outreach volunteers into the neighborhood, give people leaving the hospital a safe place to heal, and pay Care Crew members for their work."
-      points:
-        - "Showers, laundry, mail and IDs at The Compass Station"
-        - "Food, water and supplies on outreach walks"
-        - "Hotel rooms for people recovering after a hospital stay"
-        - "Paid jobs on the Community Care Crew"
-      button: { label: "Give on shorelinecs.org", url: "https://shorelinecs.org/donate/", style: "sl-btn-light" }
-      more: { label: "Financial information", url: "https://shorelinecs.org/financial-information-and-policies/" }
-    - heading: "Most-Needed Items"
-      type: list
-      tone: green
-      items:
-        - "New socks and underwear"
-        - "Men's pants and sleeping bags (most needed for Share the Warmth)"
-        - "Travel-size toiletries and sunscreen"
-        - "Reusable water bottles"
-        - "Granola bars and other non-perishable snacks"
-        - "Backpacks and rain ponchos"
     - heading: "Drop off at The Compass Station"
       type: list
       live_status: true
@@ -347,26 +280,6 @@ donate:
         - "1004 Chalcedony St, San Diego, CA 92109"
         - "Monday, Wednesday, Thursday: 10am to 4pm"
         - "Tuesday and Friday: 10am to 1pm"
-        - "Saturday and Sunday: closed"
-    - heading: "Drives you can join"
-      type: cards
-      items:
-        - title: "Share the Warmth"
-          text: "Winter gear for the annual Holiday Giveaway, where guests choose what they need most. Shoreline also shares an Amazon wishlist on its Instagram."
-        - title: "Socktober"
-          text: "Socks are the most-requested item on the street. Run a sock drive every October."
-        - title: "No Neighbor Hungry"
-          text: "Shelf-stable food that goes out through The Compass Station when neighbors are at risk of going hungry."
-        - title: "Community events"
-          text: "Black Tie Bingo, Summer Hoopla, the Family Fall Festival and Cocktails & Carols bring supporters together and raise funds."
-          button: { label: "Shoreline news and events", url: "https://shorelinecs.org/blog-news-media/", style: "accent fill" }
-    - heading: "Questions donors ask"
-      type: faq
-      items:
-        - { q: "Is this page where I donate?", a: "No. This student redesign doesn't process payments. To give money, use Shoreline's official donate page at shorelinecs.org/donate." }
-        - { q: "Will I get a receipt for taxes?", a: "Shoreline Community Services is a nonprofit (EIN 47-4016591). Ask Shoreline for a receipt for your records, and check with a tax advisor about deductions." }
-        - { q: "Can I give used items?", a: "New socks and underwear are best. For winter gear and other items, call (858) 900-7024 to check what Shoreline can accept right now." }
-        - { q: "Where does the money go?", a: "Shoreline publishes its financial information and policies on its website, and the 2025 Annual Report on this site breaks it down." }
 
 # /shoreline/profile — choices for the profile form. The Flask backend
 # (api/shoreline.py: NEIGHBORHOODS, AVAILABILITY, INTERESTS, ACTIVITIES) validates

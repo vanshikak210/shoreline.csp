@@ -1,23 +1,47 @@
 # Homepage hub (_includes/shoreline/home.html + assets/js/shoreline/home-hub.js).
-# One screen: Shoreline's name and live status on the left, a door to every page on the right.
-# Edit the words here, not in the HTML. Numbers live on Our Impact.
+# One screen. The site is a Volunteer Hub: Volunteer is the big tile; Get Help and Donate
+# are small subsections tucked into the "More from Shoreline" tile.
+# Edit the words here, not in the HTML. Numbers live on the 2025 report page.
 #
 # Links: start with "/" for a Shoreline page, or use tel:, https:// as usual.
+# Icons: names drawn in _includes/shoreline/door-icon.html.
 
 name: "Shoreline Community Services"
 tagline: "Everyone deserves a place to live."
-lead: "Helping unsheltered neighbors in San Diego's Central Beach Area find housing, health care, work and support."
+lead: "Volunteer with Shoreline and help unsheltered neighbors in San Diego's Central Beach Area find housing, health care, work and support."
 
-# Doors: every page on the site (icons in _includes/shoreline/door-icon.html, same order).
+# The big tile.
+hub:
+  title: "Volunteer Hub"
+  text: "Pick a role, sign up for a shift, log your hours."
+  url: "/shoreline/volunteer"
+  icon: "volunteer"
+  links:
+    - { label: "Pick a role", url: "/shoreline/volunteer#which-role-fits-you" }
+    - { label: "Shifts", url: "/shoreline/volunteer#volunteer-shifts" }
+    - { label: "How it works", url: "/shoreline/volunteer#how-it-works" }
+    - { label: "Log my hours", url: "/shoreline/profile" }
+
+# The other doors on the main site.
 doors:
-  - { title: "Get Help", text: "Call, walk in, or find a bed tonight", url: "/shoreline/get-help" }
-  - { title: "Volunteer", text: "Sign up and pick a role", url: "/shoreline/volunteer" }
-  - { title: "Donate", text: "Give money, items, or run a drive", url: "/shoreline/donate" }
-  - { title: "Our Impact", text: "Programs, stories, the 2025 report", url: "/shoreline/impact" }
-  - { title: "My Profile", text: "Your details and volunteer hours", url: "/shoreline/profile" }
-  - { title: "Preferences", text: "Language, theme, text size, read aloud", url: "/shoreline/preferences" }
+  - { title: "Our Impact", text: "Programs, stories, the 2025 report", url: "/shoreline/impact", icon: "impact" }
+  - { title: "My Profile", text: "Your details and volunteer hours", url: "/shoreline/profile", icon: "profile" }
+  - { title: "Preferences", text: "Language, theme, text size, read aloud", url: "/shoreline/preferences", icon: "preferences" }
 
-# The Compass Station's hours (Pacific time); day 0 is Sunday. Matches Get Help.
+# Subsections: small links, not part of the main hub.
+more_title: "More from Shoreline"
+more:
+  - { title: "Get Help", url: "/shoreline/get-help", icon: "help" }
+  - { title: "Donate", url: "/shoreline/donate", icon: "donate" }
+
+# Volunteer shifts (Pacific time), Monday to Friday, one volunteer per shift.
+# Shown live on the homepage and listed on the Volunteer page.
+shift_days: [1, 2, 3, 4, 5]
+shifts:
+  - { name: "Morning shift", start: "09:30", end: "13:00" }
+  - { name: "Afternoon shift", start: "13:00", end: "16:30" }
+
+# The Compass Station's hours (Pacific time); day 0 is Sunday. Used by Get Help and Donate.
 compass_hours:
   - { day: 1, open: "10:00", close: "16:00" }
   - { day: 2, open: "10:00", close: "13:00", note: "appointments 1 to 4 PM" }

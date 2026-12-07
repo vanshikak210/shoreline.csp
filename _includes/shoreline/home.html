@@ -1,7 +1,8 @@
 {%- comment -%}
-  Shoreline homepage: one screen, no scrolling, no top bar. The page is the hub:
-  Shoreline's name on the left; on the right a mosaic of doors to every page, with Get Help
-  and Volunteer largest and a live Compass Station tile; the help line pinned bottom left.
+  Shoreline homepage: one screen, no scrolling, no top bar. The site is a Volunteer Hub:
+  Shoreline's name on the left; on the right the big Volunteer Hub tile (with quick links),
+  a live "today's shifts" tile, doors to Our Impact / Profile / Preferences, and a small
+  "More from Shoreline" tile holding the Get Help and Donate subsections.
   Words: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
   OCS components: ocs__nav-grid / ocs__nav-card, ocs__status-pill, ocs__btn.
 {%- endcomment -%}
@@ -27,18 +28,38 @@
     </section>
 
     <nav class="ocs__nav-grid sl-doors" aria-label="Where to go">
+        <div class="ocs__nav-card sl-door sl-door--hub">
+            <a class="sl-door__main" href="{{ home.hub.url | relative_url }}">
+                {%- include shoreline/door-icon.html icon=home.hub.icon size=52 %}
+                <span class="ocs__nav-card-title">{{ home.hub.title }}</span>
+                <span class="ocs__text">{{ home.hub.text }}</span>
+            </a>
+            <ul class="sl-door__links" aria-label="{{ home.hub.title }} shortcuts">
+                {%- for link in home.hub.links %}
+                <li><a class="ocs__btn small" href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+                {%- endfor %}
+            </ul>
+        </div>
+        <a class="ocs__nav-card sl-door sl-door--shifts" href="{{ '/shoreline/volunteer#volunteer-shifts' | relative_url }}">
+            {%- include shoreline/door-icon.html icon="clock" %}
+            <span class="ocs__nav-card-title">Today's shifts</span>
+            <span class="ocs__status-pill sl-station" id="shiftStatus">Mon to Fri, 9:30 to 4:30</span>
+        </a>
         {%- for door in home.doors %}
-        <a class="ocs__nav-card sl-door sl-door--{{ forloop.index }}" href="{{ door.url | relative_url }}">
-            {%- include shoreline/door-icon.html index=forloop.index %}
+        <a class="ocs__nav-card sl-door sl-door--{{ door.icon }}" href="{{ door.url | relative_url }}">
+            {%- include shoreline/door-icon.html icon=door.icon %}
             <span class="ocs__nav-card-title">{{ door.title }}</span>
             <span class="ocs__text">{{ door.text }}</span>
         </a>
         {%- endfor %}
-        <a class="ocs__nav-card sl-door sl-door--station" href="{{ '/shoreline/get-help' | relative_url }}">
-            <span class="ocs__nav-card-title">The Compass Station</span>
-            <span class="ocs__status-pill sl-station" id="stationStatus">Hours on Get Help</span>
-            <span class="ocs__text">{{ contact.address | split: "," | first }}</span>
-        </a>
+        <div class="ocs__nav-card sl-door sl-door--more">
+            <span class="sl-door__label">{{ home.more_title }}</span>
+            {%- for item in home.more %}
+            <a class="sl-door__mini" href="{{ item.url | relative_url }}">
+                {%- include shoreline/door-icon.html icon=item.icon size=22 %}{{ item.title }}
+            </a>
+            {%- endfor %}
+        </div>
     </nav>
 
     <a class="sl-helpline" href="tel:{{ contact.help_phone_tel }}" aria-label="Call the Shoreline help line, {{ contact.help_phone }}">
@@ -51,7 +72,7 @@
 </div>
 <!-- markdownlint-enable MD033 -->
 
-<script type="application/json" id="compassHours">{{ home.compass_hours | jsonify }}</script>
+<script type="application/json" id="shiftTimes">{"days": {{ home.shift_days | jsonify }}, "shifts": {{ home.shifts | jsonify }}}</script>
 <script type="module">
 import { mountHomeHub } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
 mountHomeHub();

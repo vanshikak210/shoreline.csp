@@ -1,5 +1,5 @@
 {%- comment -%}
-  Shared Shoreline header: logo, section nav, login/avatar slot.
+  Shared Shoreline header: logo, Volunteer Hub nav (Get Help and Donate as small links), login/avatar slot.
   Used by index.md and the section pages in shoreline/. Nav entries come from
   _data/shoreline_pages.yml order below so adding a page is one line here.
 {%- endcomment -%}
@@ -31,14 +31,18 @@ try {
             </span>
         </a>
         <nav class="ocs__links sl-nav" aria-label="Shoreline sections">
+            <a href="{{ '/shoreline/volunteer' | relative_url }}">Volunteer Hub</a>
+            <a href="{{ '/shoreline/profile' | relative_url }}">My Hours</a>
             <a href="{{ '/shoreline/impact' | relative_url }}">Our Impact</a>
-            <a href="{{ '/shoreline/get-help' | relative_url }}">Get Help</a>
-            <a href="{{ '/shoreline/volunteer' | relative_url }}">Volunteer</a>
-            <a href="{{ '/shoreline/donate' | relative_url }}">Donate</a>
+            {%- comment -%} Get Help and Donate are subsections now: small, off the main nav. {%- endcomment %}
+            <span class="sl-nav__more" aria-label="More from Shoreline">
+                <a href="{{ '/shoreline/get-help' | relative_url }}">Get Help</a>
+                <a href="{{ '/shoreline/donate' | relative_url }}">Donate</a>
+            </span>
         </nav>
         <div class="ocs__links">
             <span id="shorelineAuthArea"><a class="ocs__btn medium accent" href="{{ '/shoreline-login' | relative_url }}">Login</a></span>
-            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/donate' | relative_url }}">Donate Now</a>
+            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/volunteer#volunteer-shifts' | relative_url }}">Find a Shift</a>
         </div>
     </div>
 </header>
