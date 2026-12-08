@@ -250,13 +250,10 @@ volunteer_about:
 
 volunteer_signup:
   title: "Become a Volunteer"
-  lead: "Pick your role, then fill out Shoreline's volunteer form. Their volunteer team will reach out about orientation and your first shift."
+  lead: "Fill out Shoreline's volunteer form. Their volunteer team will reach out about orientation and your first shift."
   photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
   sections:
-    - heading: "Step 1: Pick a role"
-      type: signup
-      intro: "One role per person. You can change it later by telling the volunteer coordinator."
-    - heading: "Step 2: Shoreline's volunteer form"
+    - heading: "Shoreline's volunteer form"
       type: everyaction_form
       tone: teal
       intro: "Every Shoreline volunteer fills out this form once, before their first shift. It goes straight to Shoreline's volunteer team, so this is the only form you need. Opt in to email updates to hear about new volunteer opportunities and events."
@@ -267,7 +264,7 @@ volunteer_signup:
     - heading: "What happens after you sign up"
       type: steps
       items:
-        - { title: "Shoreline gets your form", text: "Your answers go to Shoreline's volunteer team, and your role is saved with your account." }
+        - { title: "Shoreline gets your form", text: "Your answers go to Shoreline's volunteer team." }
         - { title: "Shoreline reaches out", text: "The volunteer coordinator contacts you about orientation." }
         - { title: "You pick shifts", text: "Use the Volunteer Hub to see open shifts and log your hours." }
 
