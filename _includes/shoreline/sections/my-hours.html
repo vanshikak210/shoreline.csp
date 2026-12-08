@@ -1,0 +1,38 @@
+{%- comment -%}
+  Volunteer Hub: "Your shifts and hours". Signed out: a login prompt. Signed in: your total
+  and a quick form to add an entry (same save as My Profile: POST /api/shoreline/hours).
+  Behaviour: assets/js/shoreline/volunteer.js → mountMyHours.
+{%- endcomment -%}
+{%- assign activities = site.data.shoreline_pages.profile.activities -%}
+<div class="ocs__card sl-myhours" id="myHours">
+    <div id="myHoursOut">
+        <p>Log in to see your shifts and add your hours.</p>
+        <a class="ocs__btn medium accent fill" href="{{ '/shoreline-login' | relative_url }}">Log in</a>
+    </div>
+    <div id="myHoursIn" hidden>
+        <div class="sl-myhours__totals">
+            <p><strong id="myHoursTotal">0</strong> hours</p>
+            <p><strong id="myHoursShifts">0</strong> shifts logged</p>
+            <!-- TODO(shift API): list this volunteer's upcoming shifts here. -->
+        </div>
+        <form id="myHoursForm" class="sl-myhours__form">
+            <div class="ocs__field">
+                <label class="ocs__label" for="mhDate">Date</label>
+                <input class="ocs__input medium" type="date" id="mhDate" name="date" required>
+            </div>
+            <div class="ocs__field">
+                <label class="ocs__label" for="mhActivity">Activity</label>
+                <select class="ocs__input medium" id="mhActivity" name="activity" required>
+                    {%- for a in activities %}<option>{{ a }}</option>{%- endfor %}
+                </select>
+            </div>
+            <div class="ocs__field">
+                <label class="ocs__label" for="mhHours">Hours</label>
+                <input class="ocs__input medium" type="number" id="mhHours" name="hours" min="0.25" max="24" step="0.25" value="3.5" required>
+            </div>
+            <button type="submit" class="ocs__btn medium accent fill">Add hours</button>
+        </form>
+        <p class="sl-note" id="myHoursStatus" role="status"></p>
+        <a href="{{ '/shoreline/profile' | relative_url }}">See or edit every entry on My Profile</a>
+    </div>
+</div>

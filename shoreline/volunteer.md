@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: Volunteer | Shoreline Community Services
+title: Volunteer Hub | Shoreline Community Services
 permalink: /shoreline/volunteer
 search_exclude: true
 show_reading_time: false

@@ -1683,3 +1683,105 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
   gap: 12px;
   justify-content: center;
 }
+
+// ── Volunteer section: About / Become a Volunteer / Volunteer Hub ────────────────
+.sl-cta { justify-content: center; gap: 12px; }
+
+// Become a Volunteer: role picker + one interest form
+.sl-signup { max-width: 900px; margin: 0 auto; display: grid; gap: 24px; }
+.sl-signup__step {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  legend { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: $sl-heading-font; font-size: 1.25rem; font-weight: 700; color: $sl-heading; }
+}
+.sl-signup__num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $sl-sun;
+  color: $sl-navy;
+  font-size: 1rem;
+}
+.sl-role-option.ocs__grid-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+  border: 2px solid $sl-border;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  input { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; accent-color: $sl-navy; }
+  &:has(input:checked) { border-color: $sl-sun; box-shadow: 0 0 0 3px rgba(252, 185, 0, 0.35); }
+  &:has(input:focus-visible) { outline: 3px solid $sl-teal; outline-offset: 2px; }
+}
+.sl-role-option__title { padding-right: 28px; font-family: $sl-heading-font; font-weight: 700; font-size: 1.05rem; color: $sl-heading; }
+.sl-role-option__text { color: $sl-text; }
+.sl-checks { display: grid; gap: 6px; label { display: flex; gap: 8px; align-items: center; } }
+.sl-form__wide { grid-column: 1 / -1; }
+.sl-signup-done { max-width: 900px; margin: 0 auto; border-left: 6px solid $sl-sun; }
+
+// Volunteer Hub: shift calendar next to the hotspot map
+.sl-shiftboard {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: stretch;
+  .sl-placeholder { max-width: none; min-height: 0; margin: 0; }
+}
+.sl-shiftboard__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; h3 { margin: 0; } }
+.sl-shiftboard__legend { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: $sl-muted; }
+.sl-slot-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; }
+.sl-slot-dot--open { background: #e6f6ec; border: 1px solid #2e9e5b; }
+.sl-slot-dot--taken { background: #e9ecf1; border: 1px solid #9aa3b2; }
+.sl-shiftgrid {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) repeat(var(--days, 5), minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.sl-shiftgrid__day { text-align: center; font-weight: 700; color: $sl-heading; }
+.sl-shiftgrid__shift { display: flex; flex-direction: column; justify-content: center; span { color: $sl-muted; font-size: 0.78rem; } }
+.sl-slot {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border-radius: 10px;
+  text-align: center;
+}
+.sl-slot--open { background: #e6f6ec; .ocs__btn { width: 100%; height: 100%; min-height: 56px; border: 1px solid #2e9e5b; color: #1d6b3d !important; font-weight: 700; background: transparent; } }
+.sl-slot--open .ocs__btn:hover, .sl-slot--open .ocs__btn:focus-visible { background: #2e9e5b; color: #fff !important; }
+.sl-slot--taken { background: #e9ecf1; color: #4b5563; font-weight: 600; span { display: block; font-weight: 400; font-size: 0.75rem; } }
+
+// Announcements
+.sl-news { display: grid; gap: 12px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+.sl-news__item.ocs__card {
+  text-align: left;
+  background: #fff;
+  h3 { margin: 8px 0 4px; font-size: 1.1rem; @include sl-text-color($sl-navy); }
+  p { margin: 0; @include sl-text-color(#3c3c3c); }
+  .ocs__status-pill { background: #eef8fa; @include sl-text-color($sl-navy); font-weight: 700; }
+}
+
+// Your shifts and hours
+.sl-myhours { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
+.sl-myhours__totals { display: flex; flex-wrap: wrap; gap: 24px; p { margin: 0; } strong { font-size: 1.8rem; color: $sl-heading; margin-right: 4px; } }
+.sl-myhours__form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+
+@media (max-width: 860px) {
+  .sl-shiftboard { grid-template-columns: minmax(0, 1fr); }
+  .sl-myhours__form { grid-template-columns: minmax(0, 1fr); }
+  .sl-shiftgrid { grid-template-columns: minmax(70px, auto) repeat(var(--days, 5), minmax(0, 1fr)); font-size: 0.75rem; gap: 4px; }
+  .sl-slot, .sl-slot--open .ocs__btn { min-height: 44px; }
+  .sl-slot--open .ocs__btn { padding: 0; font-size: 0.75rem; }
+}
+@media (max-width: 560px) {
+  .sl-shiftboard__calendar.ocs__card { padding: 0.9rem 0.7rem; }
+  .sl-shiftgrid { grid-template-columns: 54px repeat(var(--days, 5), minmax(0, 1fr)); gap: 3px; font-size: 0.68rem; }
+  .sl-shiftgrid__shift span { display: none; }
+  .sl-slot--taken { font-size: 0.6rem; overflow-wrap: anywhere; }
+  .sl-slot--open .ocs__btn { font-size: 0.68rem; }
+}

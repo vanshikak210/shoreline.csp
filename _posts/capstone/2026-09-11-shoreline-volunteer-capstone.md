@@ -47,7 +47,7 @@ permalink: /capstone/shoreline-volunteer/
 
 ## Shoreline Community Services, Volunteer Page 2026-27
 
-<a class="ocs__btn large" href="https://github.com/vanshikak210/shorelineproject.git">
+<a class="ocs__btn large" href="https://github.com/vanshikak210/shoreline.csp">
     Github Repository
 </a>
 

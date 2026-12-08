@@ -1,0 +1,25 @@
+{%- comment -%}
+  Volunteer Hub: this week's shift calendar NEXT TO the hotspot map (one idea, per the
+  capstone plan). Calendar cells are drawn by assets/js/shoreline/volunteer.js → mountShiftBoard.
+  TODO(shift API): real sign-ups and names come from GET/POST /api/shoreline/shifts (not built).
+{%- endcomment -%}
+{%- assign map = include.section.map -%}
+<div class="sl-shiftboard">
+    <div class="ocs__card sl-shiftboard__calendar">
+        <div class="sl-shiftboard__head">
+            <h3 id="shiftWeek">This week</h3>
+            <span class="sl-shiftboard__legend"><span class="sl-slot-dot sl-slot-dot--open"></span>Open <span class="sl-slot-dot sl-slot-dot--taken"></span>Occupied</span>
+        </div>
+        <div class="sl-shiftgrid" id="shiftGrid" data-sample-taken='{{ include.section.sample_taken | jsonify }}'
+             data-login-url="{{ '/shoreline-login' | relative_url }}" role="grid" aria-labelledby="shiftWeek"></div>
+        <p class="sl-note" id="shiftNote" role="status">Sample data: real sign-ups will show here once shift sign-up is live.</p>
+    </div>
+    <div class="sl-placeholder sl-shiftboard__map" id="{{ map.id }}">
+        <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/></svg>
+        <p class="sl-placeholder__title">{{ map.title }}</p>
+        <p>{{ map.text }}</p>
+        <div class="ocs__links sl-placeholder__chips">
+            {%- for point in map.points %}<span class="ocs__status-pill">{{ point }}</span>{%- endfor %}
+        </div>
+    </div>
+</div>

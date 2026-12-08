@@ -13,20 +13,19 @@ lead: "Volunteer with Shoreline and help unsheltered neighbors in San Diego's Ce
 # The big tile.
 hub:
   title: "Volunteer Hub"
-  text: "Pick a role, sign up for a shift, log your hours."
+  text: "Shifts, the hotspot map, announcements and your hours."
   url: "/shoreline/volunteer"
   icon: "volunteer"
   links:
-    - { label: "Pick a role", url: "/shoreline/volunteer#which-role-fits-you" }
-    - { label: "Shifts", url: "/shoreline/volunteer#volunteer-shifts" }
-    - { label: "How it works", url: "/shoreline/volunteer#how-it-works" }
-    - { label: "Log my hours", url: "/shoreline/profile" }
+    - { label: "Shift calendar", url: "/shoreline/volunteer#volunteer-shifts" }
+    - { label: "Announcements", url: "/shoreline/volunteer#announcements" }
+    - { label: "Log my hours", url: "/shoreline/volunteer#your-shifts-and-hours" }
 
 # The other doors on the main site.
 doors:
   - { title: "Our Impact", text: "Programs, stories, the 2025 report", url: "/shoreline/impact", icon: "impact" }
-  - { title: "My Profile", text: "Your details and volunteer hours", url: "/shoreline/profile", icon: "profile" }
-  - { title: "Preferences", text: "Language, theme, text size, read aloud", url: "/shoreline/preferences", icon: "preferences" }
+  - { title: "About the Program", text: "Roles, how it works, the handbook", url: "/shoreline/volunteer-about", icon: "about" }
+  - { title: "Become a Volunteer", text: "Pick a role and fill out one form", url: "/shoreline/volunteer-signup", icon: "signup" }
 
 # Get Help and Donate: standalone pages, separate from the Volunteer Hub site.
 # The homepage is the ONLY place that links to them (no nav, no footer).

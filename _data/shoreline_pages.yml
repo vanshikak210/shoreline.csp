@@ -164,43 +164,104 @@ help:
           text: "Paid transitional jobs caring for the neighborhood."
           more: { label: "Visit page", url: "https://shorelinecs.org/community-care-crew/" }
 
-volunteer:
-  title: "Volunteer Hub"
-  lead: "Give a few hours and help a neighbor in the Central Beach Area find their way home."
-  photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
-  note: "Shift sign-up is coming soon. For now, create an account and pick Volunteer, and Shoreline will reach out."
+# ── Volunteer section: three pages ──────────────────────────────────────────────
+#   /shoreline/volunteer-about   About the Volunteer Program (volunteer_about)
+#   /shoreline/volunteer-signup  Become a Volunteer: pick a role + one interest form (volunteer_signup)
+#   /shoreline/volunteer         Volunteer Hub: shifts + hotspot map, announcements, your hours (volunteer)
+# Roles are listed once here and used by About (cards) and Become a Volunteer (role picker).
+volunteer_roles:
+  - id: guide
+    title: "Compass Station Guide"
+    short: "Welcome guests and help them find the right service."
+    text: "Greet guests by name, listen, and help them find their way through housing, benefits and health care at The Compass Station. Training is included."
+  - id: outreach
+    title: "Community Outreach"
+    short: "Walk the neighborhood with a trained team."
+    text: "Walk the Central Beach Area with a trained team and Family Health Centers, handing out food, water and supplies and inviting people to The Compass Station."
+  - id: nurse
+    title: "Volunteer Nurse"
+    short: "Give care in Shoreline's Wellness Program."
+    text: "Wound care, check-ups, and a kind word for people who rarely see a doctor. For licensed nurses."
+  - id: events
+    title: "Events and Drives"
+    short: "Help at events or run a drive."
+    text: "Help at community events, or run a drive at school or work for Share the Warmth, Socktober or No Neighbor Hungry."
+
+volunteer_about:
+  title: "About the Volunteer Program"
+  lead: "What Shoreline volunteers do, how the program works, and what to expect before you sign up."
+  photo: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
   sections:
-    - heading: "Which role fits you?"
-      type: chooser
-      intro: "Pick what sounds most like you."
+    - heading: "Our mission"
+      type: photo_split
+      photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
+      alt: "Volunteers working together in the community"
+      text: "Shoreline Community Services believes everyone deserves a place to live. Volunteers help unsheltered neighbors in San Diego's Central Beach Area find housing, health care, work and support, at The Compass Station and out in the neighborhood."
+      more: { label: "About Shoreline", url: "https://shorelinecs.org/" }
+    - heading: "Volunteer roles"
+      type: roles
+      intro: "There are four ways to volunteer. You'll pick one when you sign up."
+    - heading: "How it works"
+      type: steps
       items:
-        - tab: "I like talking with people"
-          title: "Compass Station Guide"
-          text: "Greet guests by name, listen, and help them find their way through housing, benefits and health care. Training is included."
-          button: { label: "Sign up as a Guide", url: "/shoreline-login", style: "accent fill" }
-        - tab: "I like being outdoors"
-          title: "Community Outreach"
-          text: "Walk the Central Beach Area with a trained team and Family Health Centers, handing out food, water and supplies and inviting people to The Compass Station."
-          button: { label: "Join outreach", url: "/shoreline-login", style: "accent fill" }
-        - tab: "I'm a nurse"
-          title: "Volunteer Nurse"
-          text: "Give care in Shoreline's Wellness Program: wound care, check-ups, and a kind word for people who rarely see a doctor."
-          button: { label: "Volunteer as a nurse", url: "/shoreline-login", style: "accent fill" }
-        - tab: "I like organizing"
-          title: "Events and Drives"
-          text: "Help at community events, or run a drive at school or work for Share the Warmth, Socktober or No Neighbor Hungry."
-          button: { label: "Help with events", url: "/shoreline-login", style: "accent fill" }
-    - heading: "Volunteer shifts"
-      type: cards
-      intro: "Monday to Friday, two shifts a day, one volunteer per shift. Online sign-up is coming soon."
+        - { title: "Learn about the program", text: "Read this page and the volunteer handbook." }
+        - { title: "Sign up and pick a role", text: "Fill out one short interest form on Become a Volunteer." }
+        - { title: "Fill out Shoreline's volunteer form", text: "Shoreline's volunteer team uses it to reach you and plan your first shift." }
+        - { title: "Get trained", text: "Attend a short orientation on outreach, safety and local resources." }
+        - { title: "Take shifts and log hours", text: "Use the Volunteer Hub to see shifts and add your hours." }
+    - heading: "Time commitment"
+      type: list
+      tone: teal
       items:
-        - title: "Morning shift"
-          text: "9:30 AM to 1 PM, Monday to Friday."
-          button: { label: "Sign up to volunteer", url: "/shoreline-login", style: "accent fill" }
-        - title: "Afternoon shift"
-          text: "1 PM to 4:30 PM, Monday to Friday."
-          button: { label: "Sign up to volunteer", url: "/shoreline-login", style: "accent fill" }
-    - heading: "Before your first shift"
+        - "Shifts run Monday to Friday: mornings 9:30 AM to 1 PM, afternoons 1 PM to 4:30 PM."
+        - "One volunteer per shift, so every shift you take matters."
+        - "Can't do regular shifts? Help at a single event or run a drive from home."
+        - "New volunteers attend an orientation before their first shift."
+    - heading: "Volunteer handbook"
+      type: placeholder
+      id: "handbook"
+      title: "The volunteer handbook is coming soon"
+      text: "Shoreline's handbook will cover safety, privacy, what to bring, and who to call. It will be posted here."
+      # TODO: replace with the handbook PDF/link once Shoreline sends it.
+    - heading: "What we expect from volunteers"
+      type: list
+      items:
+        - "Show up on time for your shift, and tell the coordinator early if you can't make it."
+        - "Treat every guest with respect and keep what they share private."
+        - "Follow your safety training, and stay with your team on outreach walks."
+        - "Log your hours after each shift."
+        - "Ask when you're not sure. The coordinator is there to help."
+    - heading: "Questions volunteers ask"
+      type: faq
+      items:
+        - { q: "Do I need experience?", a: "No. New volunteers start with an orientation on outreach, safety and local resources." }
+        - { q: "Is there an age requirement or background check?", a: "That depends on the role. Ask Shoreline when they reach out after you sign up, or contact them at shorelinecs.org/contact-us." }
+        - { q: "How much time does it take?", a: "A shift is about three and a half hours. Take regular shifts, help at a single event, or run a drive from home." }
+        - { q: "Can I change my role later?", a: "Yes. Tell the volunteer coordinator and they'll move you." }
+        - { q: "How do I track my hours?", a: "Sign in and use Your shifts and hours on the Volunteer Hub. Your total adds up automatically." }
+        - { q: "Can my class, team or company volunteer together?", a: "Yes. Group drives are a great fit. Call Shoreline at (858) 900-7024 to plan one." }
+    - heading: "Ready to join?"
+      type: cta
+      tone: green
+      intro: "Sign up in a few minutes, or look around the Volunteer Hub first."
+      buttons:
+        - { label: "Become a Volunteer", url: "/shoreline/volunteer-signup", style: "accent fill" }
+        - { label: "See what's happening", url: "/shoreline/volunteer", style: "accent" }
+
+volunteer_signup:
+  title: "Become a Volunteer"
+  lead: "Pick a role and fill out one short form. Shoreline's volunteer team will reach out about orientation and your first shift."
+  photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
+  sections:
+    - heading: "What happens after you sign up"
+      type: steps
+      items:
+        - { title: "We save your form", text: "Your role and answers are saved with your account." }
+        - { title: "Shoreline reaches out", text: "The volunteer coordinator contacts you about orientation." }
+        - { title: "You pick shifts", text: "Use the Volunteer Hub to see open shifts and log your hours." }
+    - heading: "Sign up"
+      type: signup
+    - heading: "Shoreline's volunteer information form"
       type: everyaction_form
       tone: teal
       intro: "Every Shoreline volunteer fills out this form once, before their first shift. It goes straight to Shoreline's volunteer team. Opt in to email updates to hear about new volunteer opportunities and events."
@@ -208,57 +269,46 @@ volunteer:
       form_url: "https://secure.everyaction.com/v1/Forms/rpu1Pe4JNku8CXjlNguaAA2"
       custom_css: "https://nvlupin.blob.core.windows.net/designs/CustomStylesheet_3abe337d5232d1e71e5307450e9b54d8451728d2dfd43d7f34d898576b1a72c2.css"
       fallback_url: "https://shorelinecs.org/active-volunteer-information-form/"
-    - heading: "Where help is needed"
-      type: placeholder
-      id: "hotspot-map"
-      title: "Volunteer hotspot map: coming soon"
-      text: "We're building a map of the Central Beach Area that shows where outreach help is needed most, so you know where your shift makes a difference."
-      points: ["Pacific Beach", "Mission Beach", "La Jolla", "Garnet Ave", "Mission Blvd"]
-    - heading: "Walk with the outreach team"
-      type: photo_split
+
+volunteer:
+  title: "Volunteer Hub"
+  lead: "Shifts, updates and your hours, all in one place."
+  photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
+  note: "Online shift sign-up is coming soon. Until then, sign up as a volunteer and Shoreline's coordinator will schedule you."
+  sections:
+    - heading: "Volunteer shifts"
+      type: shift_board
+      intro: "Monday to Friday, two shifts a day, one volunteer per shift. Log in to sign up."
+      # TODO(shift API): taken slots come from GET /api/shoreline/shifts once it exists.
+      # Until then these sample slots show what "Occupied" looks like.
+      sample_taken: ["2-morning", "4-afternoon"]
+      map:
+        id: "hotspot-map"
+        title: "Hotspot map: coming soon"
+        text: "A map of the Central Beach Area showing where outreach help is needed most, next to the shifts that cover it."
+        points: ["Pacific Beach", "Mission Beach", "La Jolla", "Garnet Ave", "Mission Blvd"]
+    - heading: "Announcements"
+      type: announcements
       tone: teal
-      photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
-      alt: "Volunteers working together in the community"
-      text: "Volunteer Community Outreach is a team of trained volunteers who meet unsheltered neighbors where they are: building trust, sharing food, water and supplies, and connecting people to resources."
-      button: { label: "Join outreach", url: "/shoreline-login", style: "sl-btn-light" }
-      more: { label: "About outreach", url: "https://shorelinecs.org/volunteer-community-outreach/" }
-    - heading: "Be a Guide at The Compass Station"
-      type: photo_split
-      flip: true
-      photo: "https://shorelinecs.org/wp-content/uploads/2024/03/compass-station-blurred.webp"
-      alt: "The Compass Station, Shoreline's drop-in resource center"
-      text: "Guides are the first friendly face guests see. You welcome people, listen, and help them find the right service, whether that's a shower, a nurse, or a housing navigator."
-      button: { label: "Sign up as a Guide", url: "/shoreline-login", style: "accent fill" }
-      more: { label: "About The Compass Station", url: "https://shorelinecs.org/compass-station/" }
-    - heading: "How It Works"
-      type: steps
       items:
-        - { title: "Sign up", text: "Create an account on this site and choose \"I Want to Volunteer\"." }
-        - { title: "Fill out the volunteer form", text: "Complete Shoreline's volunteer information form on this page, once, before your first shift." }
-        - { title: "Get trained", text: "Attend a short orientation on outreach, safety and local resources." }
-        - { title: "Pick a role", text: "Choose where you want to help, from The Compass Station to street outreach." }
-        - { title: "Log your hours", text: "Add each shift to your profile and watch your total grow." }
-    - heading: "Help from home"
+        - { date: "Dec 2026", title: "Online shift sign-up is on the way", text: "Soon you'll claim a shift right from the calendar above. For now, the coordinator schedules you after you sign up." }
+        - { date: "Dec 2026", title: "New volunteers: one form before your first shift", text: "Fill out Shoreline's volunteer information form on Become a Volunteer so the team can reach you." }
+        - { date: "Dec 2026", title: "Volunteer handbook coming soon", text: "It'll be posted on About the Volunteer Program." }
+    - heading: "Your shifts and hours"
+      type: my_hours
+    - heading: "Handbook and contact"
       type: cards
-      tone: green
       items:
-        - title: "Run a drive"
-          text: "Collect socks, winter gear or snacks at school, work or with your team for Socktober, Share the Warmth or No Neighbor Hungry."
-          button: { label: "See what's needed", url: "https://shorelinecs.org/donate/", style: "accent" }
-        - title: "Spread the word"
-          text: "Follow Shoreline's news and share their events and drives with friends and family."
-          button: { label: "Shoreline news", url: "https://shorelinecs.org/blog-news-media/", style: "accent" }
-        - title: "Join the newsletter"
-          text: "Get updates on volunteer needs, events and Shoreline's work in the Central Beach Area."
-          button: { label: "Stay in touch", url: "https://shorelinecs.org/stay-in-touch/", style: "accent" }
-    - heading: "Questions volunteers ask"
-      type: faq
-      items:
-        - { q: "Do I need experience?", a: "No. Outreach volunteers are trained, and new volunteers start with an orientation on outreach, safety and local resources." }
-        - { q: "Is there an age requirement or background check?", a: "That depends on the role. Ask Shoreline when they reach out after you sign up, or contact them at shorelinecs.org/contact-us." }
-        - { q: "How much time does it take?", a: "Pick what fits: a single event, a drive you run from home, or regular shifts at The Compass Station or on outreach walks." }
-        - { q: "How do I track my hours?", a: "Sign in, open My Profile, and add each shift under Log Volunteer Hours. Your total adds up automatically." }
-        - { q: "Can my class, team or company volunteer together?", a: "Yes. Group drives are a great fit. Call Shoreline at (858) 900-7024 to plan one." }
+        - title: "Volunteer handbook"
+          text: "Safety, privacy, what to bring and who to call."
+          button: { label: "Open the handbook", url: "/shoreline/volunteer-about#handbook", style: "accent" }
+        - title: "Volunteer coordinator"
+          # TODO: add the coordinator's name and direct contact once Shoreline confirms them.
+          text: "Questions about shifts or your role? Call (858) 900-7024 or email info@shorelinecs.org."
+          button: { label: "Call (858) 900-7024", url: "tel:+18589007024", style: "accent fill" }
+        - title: "New here?"
+          text: "Read about the program, then sign up and pick a role."
+          button: { label: "About the program", url: "/shoreline/volunteer-about", style: "accent" }
 
 donate:
   title: "Donate"

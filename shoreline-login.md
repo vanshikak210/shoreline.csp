@@ -75,7 +75,7 @@ custom_header: true
             <div class="ocs__grid-cell">
                 <h3>Volunteer</h3>
                 <p>See where help is needed most and pick a shift that works for you.</p>
-                <button type="button" class="ocs__btn medium accent fill" data-choice="volunteer" data-redirect="{{ '/shoreline/volunteer' | relative_url }}">I Want to Volunteer</button>
+                <button type="button" class="ocs__btn medium accent fill" data-choice="volunteer" data-redirect="{{ '/shoreline/volunteer-signup' | relative_url }}">I Want to Volunteer</button>
             </div>
             <div class="ocs__grid-cell">
                 <h3>None</h3>

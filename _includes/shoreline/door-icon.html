@@ -1,7 +1,8 @@
 {%- comment -%}
   Line icons for the homepage, by name (_data/shoreline_home.yml icon:):
   help (hands holding a heart), volunteer (raised hand), donate (gift),
-  impact (sun rising over waves), profile (person), preferences (sliders).
+  impact (sun rising over waves), profile (person), about (open book), signup (clipboard),
+  clock, preferences (sliders, the default).
   Drawn with currentColor so they follow the theme. Optional size= (default 40).
 {%- endcomment -%}
 {%- assign size = include.size | default: 40 -%}
@@ -12,6 +13,8 @@
 {%- when "donate" -%}<rect x="8" y="18" width="32" height="8" rx="2"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-7-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-4-11 3z"/>
 {%- when "impact" -%}<path d="M14 28a10 10 0 0 1 20 0"/><path d="M24 10v4M11 15l3 3M37 15l-3 3"/><path d="M5 34c4-3 7-3 10 0s6 3 9 0 6-3 9 0 6 3 10 0"/>
 {%- when "profile" -%}<circle cx="24" cy="17" r="7"/><path d="M10 40c2-8 8-12 14-12s12 4 14 12"/>
+{%- when "about" -%}<path d="M8 10c5-2 11-2 16 2 5-4 11-4 16-2v28c-5-2-11-2-16 2-5-4-11-4-16-2z"/><path d="M24 12v28"/>
+{%- when "signup" -%}<rect x="11" y="8" width="26" height="34" rx="3"/><path d="M19 8v-2h10v2"/><path d="M17 22l4 4 8-8"/><path d="M17 33h14"/>
 {%- when "clock" -%}<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>
 {%- else -%}<path d="M8 14h20M36 14h4M8 24h6M22 24h18M8 34h18M34 34h6"/><circle cx="32" cy="14" r="3.5"/><circle cx="18" cy="24" r="3.5"/><circle cx="30" cy="34" r="3.5"/>
 {%- endcase -%}

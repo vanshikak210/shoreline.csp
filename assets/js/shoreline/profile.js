@@ -81,7 +81,7 @@ function deviceStore(user) {
 }
 
 /** Use the server when it has the Shoreline routes (a 404 means the route isn't there). */
-async function pickStore(user) {
+export async function pickStore(user) {
     const server = serverStore();
     try {
         return { store: server, profile: await server.load() };
@@ -96,7 +96,7 @@ async function pickStore(user) {
 
 const $ = id => document.getElementById(id);
 
-function formatHours(n) {
+export function formatHours(n) {
     return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, '');
 }
 

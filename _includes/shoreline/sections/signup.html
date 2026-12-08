@@ -1,0 +1,68 @@
+{%- comment -%}
+  Become a Volunteer: step 1 pick ONE role, step 2 ONE interest form for every role.
+  The chosen role is saved with the answers (assets/js/shoreline/volunteer.js → mountSignup).
+  Roles: _data/shoreline_pages.yml volunteer_roles.
+{%- endcomment -%}
+{%- assign roles = site.data.shoreline_pages.volunteer_roles -%}
+<form class="sl-signup" id="volunteerSignup" novalidate>
+    <fieldset class="sl-signup__step">
+        <legend><span class="sl-signup__num">1</span> Pick a role</legend>
+        <div class="ocs__grid ocs__grid--card cols-2 sl-signup__roles">
+            {%- for role in roles %}
+            <label class="ocs__grid-cell sl-role-option">
+                <input type="radio" name="role" value="{{ role.id }}" data-title="{{ role.title }}" required>
+                <span class="sl-role-option__title">{{ role.title }}</span>
+                <span class="sl-role-option__text">{{ role.short }}</span>
+            </label>
+            {%- endfor %}
+        </div>
+    </fieldset>
+
+    <fieldset class="sl-signup__step">
+        <legend><span class="sl-signup__num">2</span> Tell us about you</legend>
+        <div class="ocs__grid--col2 sl-form">
+            <div class="ocs__field">
+                <label class="ocs__label" for="suName">Name</label>
+                <input class="ocs__input medium" id="suName" name="name" autocomplete="name" required>
+            </div>
+            <div class="ocs__field">
+                <label class="ocs__label" for="suEmail">Email</label>
+                <input class="ocs__input medium" type="email" id="suEmail" name="email" autocomplete="email" required>
+            </div>
+            <div class="ocs__field">
+                <label class="ocs__label" for="suPhone">Phone (optional)</label>
+                <input class="ocs__input medium" type="tel" id="suPhone" name="phone" autocomplete="tel">
+            </div>
+            <div class="ocs__field">
+                <span class="ocs__label">When can you help?</span>
+                <div class="sl-checks">
+                    <label><input type="checkbox" name="availability" value="Weekday mornings"> Weekday mornings (9:30 to 1)</label>
+                    <label><input type="checkbox" name="availability" value="Weekday afternoons"> Weekday afternoons (1 to 4:30)</label>
+                    <label><input type="checkbox" name="availability" value="Events and drives"> Events and drives only</label>
+                </div>
+            </div>
+            <div class="ocs__field sl-form__wide">
+                <label class="ocs__label" for="suWhy">Why do you want to volunteer? Any experience? (optional)</label>
+                <textarea class="ocs__input medium" id="suWhy" name="bio" rows="3" maxlength="500"></textarea>
+            </div>
+        </div>
+    </fieldset>
+
+    <p class="sl-note" id="signupStatus" role="status"></p>
+    <button type="submit" class="ocs__btn large accent fill">Send my interest form</button>
+</form>
+
+<div class="ocs__card sl-signup-done" id="signupDone" hidden tabindex="-1">
+    <h3 id="signupDoneTitle">Thanks, you're signed up!</h3>
+    <p id="signupDoneText"></p>
+    <h4>Next steps</h4>
+    <ol class="sl-list">
+        <li>Fill out Shoreline's volunteer information form below. It goes straight to their volunteer team.</li>
+        <li>Watch for a message from the volunteer coordinator about orientation.</li>
+        <li>Check the Volunteer Hub for shifts and announcements.</li>
+    </ol>
+    <div class="ocs__links">
+        <a class="ocs__btn medium accent fill" href="#volunteer-form">Shoreline's volunteer form</a>
+        <a class="ocs__btn medium accent" href="{{ '/shoreline/volunteer' | relative_url }}">Go to the Volunteer Hub</a>
+    </div>
+</div>

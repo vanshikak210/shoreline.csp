@@ -2,7 +2,8 @@
   Renders one Shoreline section page from _data/shoreline_pages.yml.
   Usage: {% include shoreline/page.html key="impact" %}
   Section types: cards, stats, list, steps, feature, chooser, photo_split, faq, placeholder,
-  everyaction_form
+  everyaction_form, and for the volunteer pages: roles, cta, signup, shift_board,
+  announcements, my_hours (the last three live in _includes/shoreline/sections/)
   (see the data file header).
 {%- endcomment -%}
 {%- assign page_data = site.data.shoreline_pages[include.key] -%}
@@ -175,6 +176,46 @@ no site nav or footer, only a slim bar back to the homepage. {%- endcomment %}
             {%- endif %}
         </div>
 
+        {%- elsif section.type == "roles" %}
+        <div class="ocs__grid ocs__grid--card cols-2 sl-roles">
+            {%- for role in site.data.shoreline_pages.volunteer_roles %}
+            <div class="ocs__grid-cell">
+                <h3>{{ role.title }}</h3>
+                <p>{{ role.text }}</p>
+            </div>
+            {%- endfor %}
+        </div>
+
+        {%- elsif section.type == "cta" %}
+        <div class="ocs__links sl-cta">
+            {%- for b in section.buttons %}
+            <a class="ocs__btn large {{ b.style }}" href="{{ b.url | relative_url }}">{{ b.label }}</a>
+            {%- endfor %}
+        </div>
+
+        {%- elsif section.type == "signup" %}
+        {% include shoreline/sections/signup.html %}
+        {%- assign has_volunteer = true %}
+
+        {%- elsif section.type == "shift_board" %}
+        {% include shoreline/sections/shift-board.html section=section %}
+        {%- assign has_volunteer = true %}
+
+        {%- elsif section.type == "announcements" %}
+        <ol class="sl-news">
+            {%- for item in section.items %}
+            <li class="ocs__card sl-news__item">
+                <span class="ocs__status-pill">{{ item.date }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </li>
+            {%- endfor %}
+        </ol>
+
+        {%- elsif section.type == "my_hours" %}
+        {% include shoreline/sections/my-hours.html %}
+        {%- assign has_volunteer = true %}
+
         {%- elsif section.type == "list" %}
         {%- if section.live_status %}
         <p class="sl-live"><span class="ocs__status-pill sl-live__pill" id="stationStatus">Checking hours…</span></p>
@@ -234,3 +275,10 @@ mountLanguageButton('{{ "/shoreline/preferences" | relative_url }}');
 import { mountSectionPage } from '{{ site.baseurl }}/assets/js/shoreline/section-page.js';
 mountSectionPage();
 </script>
+{%- if has_volunteer %}
+<script type="application/json" id="shiftTimes">{"days": {{ site.data.shoreline_home.shift_days | jsonify }}, "shifts": {{ site.data.shoreline_home.shifts | jsonify }}}</script>
+<script type="module">
+import { mountVolunteerPage } from '{{ site.baseurl }}/assets/js/shoreline/volunteer.js';
+mountVolunteerPage();
+</script>
+{%- endif %}
