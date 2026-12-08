@@ -13,12 +13,20 @@
 {% include shoreline/header.html %}
 
 {%- if page_data.subsection %}
-{%- comment -%} Get Help and Donate are standalone pages, apart from the Volunteer Hub site:
-no site nav or footer, only a slim bar back to the homepage. {%- endcomment %}
+{%- comment -%} Get Help, Donate and the volunteer program (About + Become a Volunteer) are standalone,
+apart from the Volunteer Hub site: no site nav or footer, only a slim bar back to the homepage
+(the program pages show each other as tabs). {%- endcomment %}
 <nav class="sl-standalone-bar" aria-label="Back">
     <div class="sl-container">
         <a href="{{ '/shoreline/' | relative_url }}">‹ Shoreline Volunteer Hub</a>
+        {%- if page_data.program %}
+        <span class="sl-standalone-bar__tabs">
+            <a href="{{ '/shoreline/volunteer-about' | relative_url }}"{% if include.key == 'volunteer_about' %} aria-current="page"{% endif %}>About the Program</a>
+            <a href="{{ '/shoreline/volunteer-signup' | relative_url }}"{% if include.key == 'volunteer_signup' %} aria-current="page"{% endif %}>Become a Volunteer</a>
+        </span>
+        {%- else %}
         <span>{{ page_data.title }}</span>
+        {%- endif %}
     </div>
 </nav>
 {%- endif %}

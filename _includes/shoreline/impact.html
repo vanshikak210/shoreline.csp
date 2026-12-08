@@ -12,6 +12,14 @@
 
 {% include shoreline/header.html %}
 
+{%- comment -%} Standalone page, like Get Help and Donate: no site nav or footer, only a slim bar back to the homepage. {%- endcomment %}
+<nav class="sl-standalone-bar" aria-label="Back">
+    <div class="sl-container">
+        <a href="{{ '/shoreline/' | relative_url }}">‹ Shoreline Volunteer Hub</a>
+        <span>Our Impact</span>
+    </div>
+</nav>
+
 <section class="sl-hero sl-photo-hero" style="--photo: url('{{ impact.photos.hero }}')">
     <div class="sl-container">
         <h1>{{ impact.hero.title }}</h1>
@@ -114,18 +122,18 @@
         <p class="sl-section__intro">Every figure from Shoreline's 2025 Annual Impact Report, from guest visits to where each dollar went.</p>
         <div class="ocs__links">
             <a class="ocs__btn medium sl-btn-light" href="{{ '/shoreline/report' | relative_url }}">Open the 2025 Annual Report</a>
-            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/volunteer' | relative_url }}">Volunteer</a>
+            <a class="ocs__btn medium accent fill" href="{{ '/shoreline/volunteer-signup' | relative_url }}">Become a Volunteer</a>
         </div>
         <p class="sl-photo-credit">Photos: Shoreline Community Services (<a href="https://shorelinecs.org">shorelinecs.org</a>).</p>
     </div>
 </section>
 
-{% include shoreline/footer.html %}
-
 </div>
 <!-- markdownlint-enable MD033 -->
 
 <script type="module">
+import { mountLanguageButton } from '{{ site.baseurl }}/assets/js/shoreline/language-fab.js';
+mountLanguageButton('{{ "/shoreline/preferences" | relative_url }}');
 import { mountImpactPage } from '{{ site.baseurl }}/assets/js/shoreline/impact.js';
 mountImpactPage();
 </script>

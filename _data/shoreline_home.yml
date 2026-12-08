@@ -1,6 +1,6 @@
 # Homepage hub (_includes/shoreline/home.html + assets/js/shoreline/home-hub.js).
-# One screen. The site is a Volunteer Hub: Volunteer is the big tile; Get Help and Donate
-# are small subsections tucked into the "More from Shoreline" tile.
+# One screen. The site is a Volunteer Hub: Volunteer is the big tile, the volunteer program is
+# its own tile, and Our Impact, Get Help and Donate are small links in the "More from Shoreline" strip.
 # Edit the words here, not in the HTML. Numbers live on the 2025 report page.
 #
 # Links: start with "/" for a Shoreline page, or use tel:, https:// as usual.
@@ -21,16 +21,21 @@ hub:
     - { label: "Announcements", url: "/shoreline/volunteer#announcements" }
     - { label: "Log my hours", url: "/shoreline/volunteer#your-shifts-and-hours" }
 
-# The other doors on the main site.
-doors:
-  - { title: "Our Impact", text: "Programs, stories, the 2025 report", url: "/shoreline/impact", icon: "impact" }
-  - { title: "About the Program", text: "Roles, how it works, the handbook", url: "/shoreline/volunteer-about", icon: "about" }
-  - { title: "Become a Volunteer", text: "Pick a role and fill out one form", url: "/shoreline/volunteer-signup", icon: "signup" }
+# The volunteer program: a subsection of its own (About the Program + Become a Volunteer).
+program:
+  title: "Volunteer Program"
+  text: "How it works, then sign up"
+  url: "/shoreline/volunteer-about"
+  icon: "about"
+  links:
+    - { label: "About the Program", url: "/shoreline/volunteer-about" }
+    - { label: "Become a Volunteer", url: "/shoreline/volunteer-signup" }
 
-# Get Help and Donate: standalone pages, separate from the Volunteer Hub site.
+# Our Impact, Get Help and Donate: standalone pages, separate from the Volunteer Hub site.
 # The homepage is the ONLY place that links to them (no nav, no footer).
 more_title: "More from Shoreline"
 more:
+  - { title: "Our Impact", url: "/shoreline/impact", icon: "impact" }
   - { title: "Get Help", url: "/shoreline/get-help", icon: "help" }
   - { title: "Donate", url: "/shoreline/donate", icon: "donate" }
 

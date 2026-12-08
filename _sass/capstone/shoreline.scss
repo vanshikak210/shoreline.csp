@@ -1122,11 +1122,11 @@ body:has(.sl-home) { overflow: hidden; }
 }
 
 // Right: a mosaic of doors. The Volunteer Hub is the big sun-yellow tile (the site's main job);
-// today's shifts and Our Impact sit beside it; Profile and Preferences below; Get Help and
-// Donate are small links in the "More from Shoreline" tile, since they're subsections now.
+// today's shifts and the Volunteer Program (About + Become a Volunteer) sit beside it; Our Impact,
+// Get Help and Donate are small links in the "More from Shoreline" strip, since they're subsections.
 .sl-doors {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(clamp(88px, 14vh, 132px), auto));
+  grid-template-rows: repeat(2, minmax(clamp(88px, 14vh, 132px), auto)) auto;
   gap: clamp(10px, 1.6vh, 14px);
   margin: 0;
   padding: 0;
@@ -1197,12 +1197,28 @@ body:has(.sl-home) { overflow: hidden; }
   border-style: dashed;
   .ocs__nav-card-title { font-size: 1rem; }
 }
-.sl-door--impact { grid-column: 3; grid-row: 2; }
+
+// Volunteer Program: a subsection of its own, with a button for each of its two pages.
+.sl-door--program { grid-column: 3; grid-row: 2; }
+.sl-door--program.ocs__nav-card { gap: 8px; }
+.sl-door--program .sl-door__main { flex: 0 1 auto; }
+.sl-door--program .sl-door__links .ocs__btn {
+  border-color: #fff;
+  color: #fff !important;
+  --pref-text-color: #fff;
+  &:hover, &:focus-visible { background: #fff; color: $sl-navy !important; --pref-text-color: #{$sl-navy}; }
+}
 
 // More from Shoreline: the Get Help and Donate subsections, kept small.
 .sl-door--more.ocs__nav-card {
-  justify-content: center;
-  gap: 6px;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 10px;
+  padding-block: 0.7rem;
   background: rgba(8, 18, 45, 0.3);
 }
 .sl-door__label { font-size: 0.78rem; font-weight: 700; @include sl-text-color(rgba(255, 255, 255, 0.75)); }
@@ -1262,15 +1278,13 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-intro__tagline { margin-top: 8px; font-size: 1.1rem; }
   .sl-intro__lead { display: none; }
   .sl-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; gap: 8px; }
-  .sl-door--hub, .sl-door--shifts, .sl-door--impact { grid-row: auto; }
-  .sl-door--hub, .sl-door--shifts, .sl-door--more { grid-column: 1 / -1; }
-  .sl-door--impact { grid-column: auto; }
+  .sl-door--hub, .sl-door--shifts, .sl-door--program, .sl-door--more.ocs__nav-card { grid-row: auto; grid-column: 1 / -1; }
   .sl-door.ocs__nav-card { min-height: 0; padding: 0.6rem 0.75rem; .ocs__text { display: none; } .ocs__nav-card-title { font-size: 0.95rem; } }
   .sl-door__icon { width: 24px; height: 24px; margin-bottom: 2px; }
   .sl-door--hub.ocs__nav-card { gap: 8px; padding: 0.9rem 1rem; }
   .sl-door--hub.ocs__nav-card .ocs__text { display: block; font-size: 0.9rem; }
   .sl-door--hub.ocs__nav-card .ocs__nav-card-title { font-size: 1.45rem; }
-  .sl-door--hub .sl-door__icon { display: none; }
+  .sl-door--hub .sl-door__icon, .sl-door--program .sl-door__icon { display: none; }
   .sl-door__links { gap: 6px; .ocs__btn { padding: 0.3rem 0.7rem; font-size: 0.85rem; } }
   .sl-door--shifts.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 4px 10px; .ocs__nav-card-title { margin-top: 0; } .sl-door__icon { display: none; } }
   .sl-door--more.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
@@ -1663,6 +1677,10 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
   a { font-weight: 700; color: $sl-sun !important; text-decoration: none; }
   a:hover, a:focus-visible { text-decoration: underline; }
   span { font-size: 0.9rem; opacity: 0.85; }
+  // The volunteer program's two pages, side by side. The current one is underlined.
+  .sl-standalone-bar__tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; opacity: 1; }
+  .sl-standalone-bar__tabs a { font-size: 0.9rem; color: #fff !important; padding: 2px 0; border-bottom: 2px solid transparent; }
+  .sl-standalone-bar__tabs a[aria-current="page"] { color: $sl-sun !important; border-bottom-color: $sl-sun; }
 }
 
 .sl-hero.sl-hero--sub {

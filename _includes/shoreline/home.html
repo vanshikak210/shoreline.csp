@@ -1,8 +1,8 @@
 {%- comment -%}
   Shoreline homepage: one screen, no scrolling, no top bar. The site is a Volunteer Hub:
   Shoreline's name on the left; on the right the big Volunteer Hub tile (with quick links),
-  a live "today's shifts" tile, doors to Our Impact / Profile / Preferences, and a small
-  "More from Shoreline" tile holding the Get Help and Donate subsections.
+  a live "today's shifts" tile, the Volunteer Program tile (About + Become a Volunteer), and a
+  small "More from Shoreline" strip holding the Our Impact, Get Help and Donate subsections.
   Words: _data/shoreline_home.yml. Behaviour: assets/js/shoreline/home-hub.js.
   OCS components: ocs__nav-grid / ocs__nav-card, ocs__status-pill, ocs__btn.
 {%- endcomment -%}
@@ -45,13 +45,18 @@
             <span class="ocs__nav-card-title">Today's shifts</span>
             <span class="ocs__status-pill sl-station" id="shiftStatus">Mon to Fri, 9:30 to 4:30</span>
         </a>
-        {%- for door in home.doors %}
-        <a class="ocs__nav-card sl-door sl-door--{{ door.icon }}" href="{{ door.url | relative_url }}">
-            {%- include shoreline/door-icon.html icon=door.icon %}
-            <span class="ocs__nav-card-title">{{ door.title }}</span>
-            <span class="ocs__text">{{ door.text }}</span>
-        </a>
-        {%- endfor %}
+        <div class="ocs__nav-card sl-door sl-door--program">
+            <a class="sl-door__main" href="{{ home.program.url | relative_url }}">
+                {%- include shoreline/door-icon.html icon=home.program.icon %}
+                <span class="ocs__nav-card-title">{{ home.program.title }}</span>
+                <span class="ocs__text">{{ home.program.text }}</span>
+            </a>
+            <ul class="sl-door__links" aria-label="{{ home.program.title }} pages">
+                {%- for link in home.program.links %}
+                <li><a class="ocs__btn small" href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+                {%- endfor %}
+            </ul>
+        </div>
         <div class="ocs__nav-card sl-door sl-door--more">
             <span class="sl-door__label">{{ home.more_title }}</span>
             {%- for item in home.more %}
