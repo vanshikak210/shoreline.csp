@@ -250,25 +250,26 @@ volunteer_about:
 
 volunteer_signup:
   title: "Become a Volunteer"
-  lead: "Pick a role and fill out one short form. Shoreline's volunteer team will reach out about orientation and your first shift."
+  lead: "Pick your role, then fill out Shoreline's volunteer form. Their volunteer team will reach out about orientation and your first shift."
   photo: "https://shorelinecs.org/wp-content/uploads/2024/01/Outreach-Image-Hero-1024x576.webp"
   sections:
-    - heading: "What happens after you sign up"
-      type: steps
-      items:
-        - { title: "We save your form", text: "Your role and answers are saved with your account." }
-        - { title: "Shoreline reaches out", text: "The volunteer coordinator contacts you about orientation." }
-        - { title: "You pick shifts", text: "Use the Volunteer Hub to see open shifts and log your hours." }
-    - heading: "Sign up"
+    - heading: "Step 1: Pick a role"
       type: signup
-    - heading: "Shoreline's volunteer information form"
+      intro: "One role per person. You can change it later by telling the volunteer coordinator."
+    - heading: "Step 2: Shoreline's volunteer form"
       type: everyaction_form
       tone: teal
-      intro: "Every Shoreline volunteer fills out this form once, before their first shift. It goes straight to Shoreline's volunteer team. Opt in to email updates to hear about new volunteer opportunities and events."
+      intro: "Every Shoreline volunteer fills out this form once, before their first shift. It goes straight to Shoreline's volunteer team, so this is the only form you need. Opt in to email updates to hear about new volunteer opportunities and events."
       id: "volunteer-form"
       form_url: "https://secure.everyaction.com/v1/Forms/rpu1Pe4JNku8CXjlNguaAA2"
       custom_css: "https://nvlupin.blob.core.windows.net/designs/CustomStylesheet_3abe337d5232d1e71e5307450e9b54d8451728d2dfd43d7f34d898576b1a72c2.css"
       fallback_url: "https://shorelinecs.org/active-volunteer-information-form/"
+    - heading: "What happens after you sign up"
+      type: steps
+      items:
+        - { title: "Shoreline gets your form", text: "Your answers go to Shoreline's volunteer team, and your role is saved with your account." }
+        - { title: "Shoreline reaches out", text: "The volunteer coordinator contacts you about orientation." }
+        - { title: "You pick shifts", text: "Use the Volunteer Hub to see open shifts and log your hours." }
 
 volunteer:
   title: "Volunteer Hub"

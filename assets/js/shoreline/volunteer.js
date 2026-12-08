@@ -1,7 +1,7 @@
 ---
 ---
 // Volunteer pages (_includes/shoreline/sections/):
-//   mountSignup     Become a Volunteer: one role + one interest form, saved together
+//   mountSignup     Become a Volunteer: pick one role (saved at once); step 2 is Shoreline's form
 //   mountShiftBoard Volunteer Hub: this week's shifts (Open / Occupied) next to the hotspot map
 //   mountMyHours    Volunteer Hub: your total hours + quick "add hours" form
 // Each one only runs if its section is on the page.
@@ -12,81 +12,62 @@ import { pacificClock, clockLabel } from '{{ site.baseurl }}/assets/js/shoreline
 
 const $ = id => document.getElementById(id);
 const escapeHtml = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const INTEREST_KEY = 'shoreline.volunteerInterest';
+const ROLE_KEY = 'shoreline.volunteerRole';
 
 function todayPacific() {
     return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 }
 
 // ---- Become a Volunteer ----
+// Step 1 saves the chosen role the moment it is picked. Step 2 is Shoreline's own form.
+
+const ROLE_TITLES = [...document.querySelectorAll('#volunteerSignup input[name="role"]')].map(r => r.dataset.title);
 
 async function mountSignup() {
     const form = $('volunteerSignup');
     if (!form) return;
     const status = $('signupStatus');
     const user = await getShorelineUser();
-    if (user) {
-        if (user.name && !form.elements.name.value) form.elements.name.value = user.name;
-        if (user.email && user.email !== '?' && !form.elements.email.value) form.elements.email.value = user.email;
+
+    // Show the role saved earlier (account first, then this device).
+    let store = null;
+    try {
+        if (user) {
+            ({ store } = await pickStore(user));
+            const profile = await store.load();
+            const saved = (profile.interests || []).find(title => ROLE_TITLES.includes(title));
+            if (saved) select(saved);
+        } else {
+            const saved = localStorage.getItem(ROLE_KEY);
+            if (saved) select(saved);
+        }
+    } catch (_) { /* the role just starts empty */ }
+
+    function select(title) {
+        const radio = [...form.querySelectorAll('input[name="role"]')].find(r => r.dataset.title === title);
+        if (radio) radio.checked = true;
     }
 
-    form.addEventListener('submit', async event => {
-        event.preventDefault();
-        const role = form.querySelector('input[name="role"]:checked');
-        if (!role) {
-            status.textContent = 'Pick a role in step 1 first.';
-            form.querySelector('input[name="role"]').focus();
+    form.addEventListener('change', async event => {
+        const radio = event.target.closest('input[name="role"]');
+        if (!radio) return;
+        const title = radio.dataset.title;
+        if (!user) {
+            // TODO(backend): save for visitors without an account. Until then, keep it on this device.
+            localStorage.setItem(ROLE_KEY, title);
+            status.innerHTML = `Picked ${escapeHtml(title)}. <a href="${form.dataset.loginUrl}">Log in</a> to save your role to your account.`;
             return;
         }
-        if (!form.reportValidity()) return;
-
-        const el = form.elements;
-        const answers = {
-            role: role.value,
-            roleTitle: role.dataset.title,
-            name: el.name.value.trim(),
-            email: el.email.value.trim(),
-            phone: el.phone.value.trim(),
-            availability: [...form.querySelectorAll('input[name="availability"]:checked')].map(b => b.value),
-            bio: el.bio.value.trim(),
-        };
-
-        const button = form.querySelector('button[type=submit]');
-        button.disabled = true;
         status.textContent = 'Saving...';
         try {
-            if (user) {
-                // Saved with the account: the role goes in interests, the answers in the profile.
-                const { store } = await pickStore(user);
-                await store.save({
-                    name: answers.name,
-                    email: answers.email,
-                    phone: answers.phone,
-                    availability: answers.availability.join(', '),
-                    bio: answers.bio,
-                    interests: [answers.roleTitle],
-                    choice: 'volunteer',
-                });
-            } else {
-                // TODO(backend): POST /api/shoreline/volunteer-interest for visitors without an
-                // account. Until that route exists, keep the form on this device only.
-                localStorage.setItem(INTEREST_KEY, JSON.stringify({ ...answers, saved: new Date().toISOString() }));
-            }
+            // One role per person: replace any earlier role, keep the other interests.
+            const profile = await store.load();
+            const others = (profile.interests || []).filter(i => !ROLE_TITLES.includes(i));
+            await store.save({ interests: [...others, title], choice: 'volunteer' });
+            status.textContent = `Saved: ${title}.`;
         } catch (err) {
-            status.textContent = `Couldn't save your form: ${err.message}`;
-            button.disabled = false;
-            return;
+            status.textContent = `Couldn't save your role: ${err.message}`;
         }
-
-        status.textContent = '';
-        form.hidden = true;
-        const done = $('signupDone');
-        $('signupDoneTitle').textContent = `Thanks, ${answers.name.split(' ')[0]}!`;
-        $('signupDoneText').textContent = user
-            ? `You signed up as a ${answers.roleTitle}. Your answers are saved to your account.`
-            : `You picked ${answers.roleTitle}. Your answers are saved on this device. Create an account so Shoreline can see them.`;
-        done.hidden = false;
-        done.focus();
     });
 }
 

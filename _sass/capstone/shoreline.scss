@@ -1687,24 +1687,11 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
 // ── Volunteer section: About / Become a Volunteer / Volunteer Hub ────────────────
 .sl-cta { justify-content: center; gap: 12px; }
 
-// Become a Volunteer: role picker + one interest form
-.sl-signup { max-width: 900px; margin: 0 auto; display: grid; gap: 24px; }
-.sl-signup__step {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  legend { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: $sl-heading-font; font-size: 1.25rem; font-weight: 700; color: $sl-heading; }
-}
-.sl-signup__num {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: $sl-sun;
-  color: $sl-navy;
-  font-size: 1rem;
-}
+// Become a Volunteer: step 1 role picker (step 2 is Shoreline's own form)
+.sl-signup { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; justify-items: center; }
+.sl-signup__step { width: 100%; margin: 0; padding: 0; border: 0; }
+.sl-signup__status { min-height: 1.4em; margin: 0; text-align: center; font-weight: 600; @include sl-text-color($sl-heading); }
+.sl-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sl-role-option.ocs__grid-cell {
   position: relative;
   display: flex;
@@ -1720,9 +1707,6 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
 }
 .sl-role-option__title { padding-right: 28px; font-family: $sl-heading-font; font-weight: 700; font-size: 1.05rem; color: $sl-heading; }
 .sl-role-option__text { color: $sl-text; }
-.sl-checks { display: grid; gap: 6px; label { display: flex; gap: 8px; align-items: center; } }
-.sl-form__wide { grid-column: 1 / -1; }
-.sl-signup-done { max-width: 900px; margin: 0 auto; border-left: 6px solid $sl-sun; }
 
 // Volunteer Hub: shift calendar next to the hotspot map
 .sl-shiftboard {
@@ -1784,4 +1768,38 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
   .sl-shiftgrid__shift span { display: none; }
   .sl-slot--taken { font-size: 0.6rem; overflow-wrap: anywhere; }
   .sl-slot--open .ocs__btn { font-size: 0.68rem; }
+}
+
+// ── Capitals for the volunteer pages (.sl-caps, set in page.html) ──────────────────
+// Headings, card titles, buttons, pills and calendar labels are set in wide, bold capitals so
+// the pages read as one confident system. Paragraphs stay in normal case so they're easy to read.
+.sl-caps {
+  .sl-hero h1,
+  .sl-section h2,
+  .ocs__grid-cell h3,
+  .sl-news__item h3,
+  .sl-role-option__title,
+  .sl-myhours__totals p,
+  .sl-shiftboard__head h3,
+  .sl-placeholder__title,
+  .sl-faq__item summary,
+  .ocs__btn,
+  .ocs__status-pill,
+  .sl-shiftgrid__day,
+  .sl-shiftgrid__shift strong,
+  .sl-slot,
+  .sl-steps strong,
+  .sl-crumbs {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .sl-hero h1 { letter-spacing: 0.08em; font-weight: 800; }
+  .sl-section h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 800; }
+  .ocs__btn { font-weight: 800; letter-spacing: 0.08em; }
+  .ocs__grid-cell h3, .sl-role-option__title { font-weight: 800; }
+}
+@media (max-width: 560px) {
+  .sl-caps .sl-hero h1 { letter-spacing: 0.04em; font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .sl-caps .sl-section h2 { letter-spacing: 0.04em; }
+  .sl-caps .ocs__btn { letter-spacing: 0.04em; }
 }

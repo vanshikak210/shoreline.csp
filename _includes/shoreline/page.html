@@ -8,7 +8,7 @@
 {%- endcomment -%}
 {%- assign page_data = site.data.shoreline_pages[include.key] -%}
 <!-- markdownlint-disable MD033 -->
-<div class="shoreline-site">
+<div class="shoreline-site{% if include.key contains 'volunteer' %} sl-caps{% endif %}">
 
 {% include shoreline/header.html %}
 
