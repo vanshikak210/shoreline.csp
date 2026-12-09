@@ -28,8 +28,8 @@ program:
   url: "/shoreline/volunteer-about"
   icon: "about"
   links:
-    - { label: "About the Program", url: "/shoreline/volunteer-about" }
-    - { label: "Become a Volunteer", url: "/shoreline/volunteer-signup" }
+    - { label: "About", url: "/shoreline/volunteer-about" }
+    - { label: "Sign up", url: "/shoreline/volunteer-signup" }
 
 # Our Impact, Get Help and Donate: standalone pages, separate from the Volunteer Hub site.
 # The homepage is the ONLY place that links to them (no nav, no footer).
