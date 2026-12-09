@@ -1125,7 +1125,7 @@ body:has(.sl-home) { overflow: hidden; }
 // today's shifts and the Volunteer Program (About + Become a Volunteer) sit beside it; Our Impact,
 // Get Help and Donate are small links in the "More from Shoreline" strip, since they're subsections.
 .sl-doors {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
   grid-template-rows: repeat(2, minmax(clamp(88px, 14vh, 132px), auto)) auto;
   gap: clamp(10px, 1.6vh, 14px);
   margin: 0;
@@ -1200,9 +1200,21 @@ body:has(.sl-home) { overflow: hidden; }
 
 // Volunteer Program: a subsection of its own, with a button for each of its two pages.
 .sl-door--program { grid-column: 3; grid-row: 2; }
-.sl-door--program.ocs__nav-card { gap: 8px; }
+.sl-door--program.ocs__nav-card { gap: 8px; padding-inline: 0.85rem; }
 .sl-door--program .sl-door__main { flex: 0 1 auto; }
+// The two page buttons stack, full width, one line each (the pill used to wrap and spill its text).
+.sl-door--program .sl-door__links { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
 .sl-door--program .sl-door__links .ocs__btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0.4rem 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
   border-color: #fff;
   color: #fff !important;
   --pref-text-color: #fff;
@@ -1286,6 +1298,7 @@ body:has(.sl-home) .sl-read-aloud { bottom: 72px; }
   .sl-door--hub.ocs__nav-card .ocs__nav-card-title { font-size: 1.45rem; }
   .sl-door--hub .sl-door__icon, .sl-door--program .sl-door__icon { display: none; }
   .sl-door__links { gap: 6px; .ocs__btn { padding: 0.3rem 0.7rem; font-size: 0.85rem; } }
+  .sl-door--program .sl-door__links { flex-direction: row; flex-wrap: wrap; .ocs__btn { width: auto; } }
   .sl-door--shifts.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 4px 10px; .ocs__nav-card-title { margin-top: 0; } .sl-door__icon { display: none; } }
   .sl-door--more.ocs__nav-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
   .sl-door__mini { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
