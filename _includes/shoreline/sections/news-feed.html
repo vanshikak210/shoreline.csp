@@ -1,0 +1,8 @@
+{%- comment -%}
+  "Shoreline in the news": links from Shoreline's public news page, collected by the backend's
+  ethical scraper (shoreline-flask: api/scraper.py, saved in the database, read from GET /api/resources).
+  assets/js/shoreline/volunteer.js (mountNewsFeed) fills the list.
+{%- endcomment -%}
+<ol class="sl-news" id="newsFeed" aria-live="polite">
+    <li class="ocs__card sl-news__item"><p>Loading Shoreline news…</p></li>
+</ol>

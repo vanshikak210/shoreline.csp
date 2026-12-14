@@ -4,9 +4,10 @@
 //   mountSignup     Become a Volunteer: pick one role (saved at once); step 2 is Shoreline's form
 //   mountShiftBoard Volunteer Hub: this week's shifts (Open / Occupied) next to the hotspot map
 //   mountMyHours    Volunteer Hub: your total hours + quick "add hours" form
+//   mountNewsFeed   Volunteer Hub: links from Shoreline's public news page (the backend's scraper)
 // Each one only runs if its section is on the page.
 
-import { getShorelineUser } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
+import { getShorelineUser, apiURI } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 import { pickStore, formatHours } from '{{ site.baseurl }}/assets/js/shoreline/profile.js';
 import { pacificClock, clockLabel } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
 
@@ -168,8 +169,33 @@ async function mountMyHours() {
     });
 }
 
+// ---- Shoreline in the news ----
+// The backend scrapes Shoreline's public news page (ethical scraper, no duplicates) and serves the
+// saved links at GET /api/resources. Only http(s) links are shown, and every title is escaped.
+
+const isHttpUrl = url => /^https?:\/\//i.test(url);
+
+async function mountNewsFeed() {
+    const list = $('newsFeed');
+    if (!list) return;
+    const note = text => { list.innerHTML = `<li class="ocs__card sl-news__item"><p>${escapeHtml(text)}</p></li>`; };
+    try {
+        const res = await fetch(`${apiURI}/api/resources`);
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        const { items = [] } = await res.json();
+        const links = items.filter(item => item.title && isHttpUrl(item.url)).slice(-8).reverse();
+        if (!links.length) return note('No news saved yet. Check back soon.');
+        list.innerHTML = links.map(item => `<li class="ocs__card sl-news__item">
+            <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${escapeHtml(item.title)}</a></h3>
+        </li>`).join('');
+    } catch (err) {
+        note('Shoreline news is unavailable right now. Try again later.');
+    }
+}
+
 export function mountVolunteerPage() {
     mountSignup();
     mountShiftBoard();
     mountMyHours();
+    mountNewsFeed();
 }

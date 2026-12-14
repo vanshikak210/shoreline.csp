@@ -369,6 +369,9 @@ volunteer:
         - { date: "Dec 2026", title: "Online shift sign-up is on the way", text: "Soon you'll claim a shift right from the calendar above. For now, the coordinator schedules you after you sign up." }
         - { date: "Dec 2026", title: "New volunteers: start with the interest form", text: "Fill out Shoreline's Volunteer Interest Form on Become a Volunteer. The coordinator will email you the next steps." }
         - { date: "Dec 2026", title: "The volunteer handbook is posted", text: "Read it on About the Volunteer Program before your first shift." }
+    - heading: "Shoreline in the news"
+      type: news_feed
+      intro: "Recent stories and updates from Shoreline's public news page."
     - heading: "Your shifts and hours"
       type: my_hours
     - heading: "Handbook and contact"
