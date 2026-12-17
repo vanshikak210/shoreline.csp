@@ -353,10 +353,11 @@ volunteer:
   sections:
     - heading: "Volunteer shifts"
       type: shift_board
-      intro: "Monday to Friday, two shifts a day, one volunteer per shift. Log in to sign up."
-      # TODO(shift API): taken slots come from GET /api/shoreline/shifts once it exists.
-      # Until then these sample slots show what "Occupied" looks like.
-      sample_taken: ["2-morning", "4-afternoon"]
+      intro: "Monday to Friday, two shifts a day, up to three volunteers per shift. Log in, pick a shift, and we hold your spot for 10 minutes while you confirm."
+      capacity: 3
+      hold_minutes: 10
+      # TODO(shift API): sign-ups come from GET /api/shoreline/shifts once it exists.
+      # Until then other volunteers on the calendar are sample data (shift-model.js sampleFilled).
       map:
         id: "hotspot-map"
         title: "Hotspot map: coming soon"

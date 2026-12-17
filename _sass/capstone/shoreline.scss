@@ -1747,29 +1747,59 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
   align-items: stretch;
   .sl-placeholder { max-width: none; min-height: 0; margin: 0; }
 }
-.sl-shiftboard__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; h3 { margin: 0; } }
-.sl-shiftboard__legend { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: $sl-muted; }
+.sl-shiftboard__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 12px; h3 { margin: 0; text-align: center; min-width: 9ch; } }
+.sl-shiftboard__nav { display: inline-flex; align-items: center; gap: 10px; }
+.sl-shiftboard__legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.8rem; color: $sl-muted; }
 .sl-slot-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; }
 .sl-slot-dot--open { background: #e6f6ec; border: 1px solid #2e9e5b; }
+.sl-slot-dot--held { background: #fff3bf; border: 1px solid #d4a017; }
+.sl-slot-dot--mine { background: #1d6b3d; border: 1px solid #1d6b3d; }
 .sl-slot-dot--taken { background: #e9ecf1; border: 1px solid #9aa3b2; }
-.sl-shiftgrid {
+
+// Month: Monday to Friday columns, one box per day with a morning and an afternoon button.
+.sl-monthgrid {
   display: grid;
-  grid-template-columns: minmax(96px, auto) repeat(var(--days, 5), minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   font-size: 0.85rem;
 }
-.sl-shiftgrid__day { text-align: center; font-weight: 700; color: $sl-heading; }
-.sl-shiftgrid__shift { display: flex; flex-direction: column; justify-content: center; span { color: $sl-muted; font-size: 0.78rem; } }
-.sl-slot {
+.sl-monthgrid__head { text-align: center; font-weight: 700; color: $sl-heading; }
+.sl-day {
   display: grid;
-  place-items: center;
-  min-height: 56px;
+  gap: 4px;
+  align-content: start;
+  min-height: 92px;
+  padding: 6px;
+  border: 1px solid #dfe5ec;
   border-radius: 10px;
-  text-align: center;
+  background: #fff;
 }
-.sl-slot--open { background: #e6f6ec; .ocs__btn { width: 100%; height: 100%; min-height: 56px; border: 1px solid #2e9e5b; color: #1d6b3d !important; font-weight: 700; background: transparent; } }
-.sl-slot--open .ocs__btn:hover, .sl-slot--open .ocs__btn:focus-visible { background: #2e9e5b; color: #fff !important; }
-.sl-slot--taken { background: #e9ecf1; color: #4b5563; font-weight: 600; span { display: block; font-weight: 400; font-size: 0.75rem; } }
+.sl-day--empty { border-style: dashed; background: transparent; }
+.sl-day--past { opacity: 0.55; }
+.sl-day__num { font-weight: 700; color: $sl-heading; font-size: 0.8rem; }
+.sl-slot.ocs__btn {
+  width: 100%;
+  min-height: 30px;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.sl-slot--open.ocs__btn { background: #e6f6ec; border-color: #2e9e5b; color: #1d6b3d !important; }
+.sl-slot--open.ocs__btn:hover, .sl-slot--open.ocs__btn:focus-visible { background: #2e9e5b; color: #fff !important; }
+.sl-slot--held.ocs__btn { background: #fff3bf; border-color: #d4a017; color: #7a5b00 !important; }
+.sl-slot--mine.ocs__btn { background: #1d6b3d; border-color: #1d6b3d; color: #fff !important; }
+.sl-slot--full.ocs__btn, .sl-slot--past.ocs__btn { background: #e9ecf1; border-color: #c5ccd8; color: #4b5563 !important; cursor: not-allowed; }
+
+// The 10 minute hold: what is held, the countdown, and Confirm / Let it go.
+.sl-holdbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin-top: 12px; padding: 10px 12px; border: 1px solid #d4a017; border-radius: 10px; background: #fff8d6;
+  p { margin: 0; flex: 1 1 220px; @include sl-text-color(#5c4500); }
+}
+.sl-holdbar[hidden] { display: none; }
+.sl-holdbar__actions { display: flex; gap: 8px; }
 
 // Announcements
 .sl-news { display: grid; gap: 12px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
@@ -1789,16 +1819,14 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
 @media (max-width: 860px) {
   .sl-shiftboard { grid-template-columns: minmax(0, 1fr); }
   .sl-myhours__form { grid-template-columns: minmax(0, 1fr); }
-  .sl-shiftgrid { grid-template-columns: minmax(70px, auto) repeat(var(--days, 5), minmax(0, 1fr)); font-size: 0.75rem; gap: 4px; }
-  .sl-slot, .sl-slot--open .ocs__btn { min-height: 44px; }
-  .sl-slot--open .ocs__btn { padding: 0; font-size: 0.75rem; }
+  .sl-monthgrid { gap: 4px; font-size: 0.75rem; }
+  .sl-day { padding: 4px; min-height: 84px; }
 }
 @media (max-width: 560px) {
   .sl-shiftboard__calendar.ocs__card { padding: 0.9rem 0.7rem; }
-  .sl-shiftgrid { grid-template-columns: 54px repeat(var(--days, 5), minmax(0, 1fr)); gap: 3px; font-size: 0.68rem; }
-  .sl-shiftgrid__shift span { display: none; }
-  .sl-slot--taken { font-size: 0.6rem; overflow-wrap: anywhere; }
-  .sl-slot--open .ocs__btn { font-size: 0.68rem; }
+  .sl-monthgrid { gap: 3px; font-size: 0.68rem; }
+  .sl-day { padding: 3px; min-height: 78px; border-radius: 8px; }
+  .sl-slot.ocs__btn { font-size: 0.6rem; min-height: 28px; padding: 0; overflow-wrap: anywhere; }
 }
 
 // ── Capitals for the volunteer pages (.sl-caps, set in page.html) ──────────────────
@@ -1816,9 +1844,7 @@ body:has(.sl-standalone-bar) .sl-header { display: none; }
   .sl-faq__item summary,
   .ocs__btn,
   .ocs__status-pill,
-  .sl-shiftgrid__day,
-  .sl-shiftgrid__shift strong,
-  .sl-slot,
+  .sl-monthgrid__head,
   .sl-steps strong,
   .sl-crumbs {
     text-transform: uppercase;

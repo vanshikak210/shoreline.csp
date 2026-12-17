@@ -2,14 +2,17 @@
 ---
 // Volunteer pages (_includes/shoreline/sections/):
 //   mountSignup     Become a Volunteer: pick one role (saved at once); step 2 is Shoreline's form
-//   mountShiftBoard Volunteer Hub: this week's shifts (Open / Occupied) next to the hotspot map
+//   mountShiftBoard Volunteer Hub: monthly shift calendar (3 per shift, 10 minute hold) next to the hotspot map
 //   mountMyHours    Volunteer Hub: your total hours + quick "add hours" form
 //   mountNewsFeed   Volunteer Hub: links from Shoreline's public news page (the backend's scraper)
 // Each one only runs if its section is on the page.
 
 import { getShorelineUser, apiURI } from '{{ site.baseurl }}/assets/js/shoreline/auth.js';
 import { pickStore, formatHours } from '{{ site.baseurl }}/assets/js/shoreline/profile.js';
-import { pacificClock, clockLabel } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
+import { clockLabel } from '{{ site.baseurl }}/assets/js/shoreline/home-hub.js';
+import {
+    SLOTS, monthGrid, shiftMonth, startHold, holdActive, countdownLabel, slotState,
+} from '{{ site.baseurl }}/assets/js/shoreline/shift-model.js';
 
 const $ = id => document.getElementById(id);
 const escapeHtml = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -73,59 +76,137 @@ async function mountSignup() {
 }
 
 // ---- Volunteer Hub: shift calendar ----
+// Rules (3 volunteers per shift, 10 minute hold, month layout) are in shift-model.js.
+// This part only reads and writes the page and this device's storage.
 
-/** Monday of the week to show (next week on Saturday and Sunday), as a Date. */
-function weekStart(now = new Date()) {
-    const { day } = pacificClock(now);
-    const offset = day === 0 ? 1 : day === 6 ? 2 : 1 - day;
-    return new Date(now.getTime() + offset * 86400000);
+const HOLD_KEY = 'shoreline.shiftHold';
+const BOOKINGS_KEY = 'shoreline.shiftBookings';
+
+/** Small wrapper so a blocked or full localStorage never breaks the calendar. */
+function readJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; }
+}
+function writeJson(key, value) {
+    try {
+        if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) { /* the calendar still works for this visit */ }
 }
 
-const dayLabel = date => date.toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric' });
+const monthTitle = ({ year, month }) => new Date(Date.UTC(year, month - 1, 1))
+    .toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+const dayName = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+const WEEKDAY_HEADS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const SLOT_SHORT = { morning: 'AM', afternoon: 'PM' };
+
+function slotButton({ iso, slot, shift, info }) {
+    const { state, spotsLeft, capacity } = info;
+    const what = `${dayName(iso)}, ${shift.name}, ${clockLabel(shift.start)} to ${clockLabel(shift.end)}`;
+    const text = { open: `${SLOT_SHORT[slot]} ${spotsLeft} open`, held: `${SLOT_SHORT[slot]} held`,
+        mine: `${SLOT_SHORT[slot]} yours`, full: `${SLOT_SHORT[slot]} full`, past: SLOT_SHORT[slot] }[state];
+    const aria = { open: `${what}: ${spotsLeft} of ${capacity} spots open, hold a spot`, held: `${what}: held for you`,
+        mine: `${what}: you are booked`, full: `${what}: full`, past: `${what}: already over` }[state];
+    const disabled = state === 'full' || state === 'past' || state === 'mine' ? ' disabled' : '';
+    return `<button type="button" class="ocs__btn small sl-slot sl-slot--${state}" data-iso="${iso}" data-slot="${slot}" aria-label="${aria}"${disabled}>${text}</button>`;
+}
 
 async function mountShiftBoard() {
     const grid = $('shiftGrid');
     if (!grid) return;
     const times = JSON.parse($('shiftTimes').textContent);
-    // TODO(shift API): replace with GET /api/shoreline/shifts?week=YYYY-MM-DD →
-    // [{ key: "2-morning", volunteer: "Name" }]. Names show only to signed-in users.
-    const taken = new Map(JSON.parse(grid.dataset.sampleTaken || '[]').map(key => [key, null]));
+    const capacity = Number(grid.dataset.capacity);
+    const holdMinutes = Number(grid.dataset.holdMinutes);
     const user = await getShorelineUser();
     const note = $('shiftNote');
+    const holdBar = $('shiftHold');
+    const who = user ? `.${user.uid || 'account'}` : '';
 
-    const monday = weekStart();
-    $('shiftWeek').textContent = `Week of ${dayLabel(monday)}`;
-    const days = times.days.map((d, i) => ({ d, date: new Date(monday.getTime() + i * 86400000) }));
+    const today = todayPacific();
+    const [thisYear, thisMonth] = today.split('-').map(Number);
+    let shown = { year: thisYear, month: thisMonth };
+    let hold = user ? readJson(HOLD_KEY + who, null) : null;
+    let bookings = user ? readJson(BOOKINGS_KEY + who, []) : [];
 
-    grid.style.setProperty('--days', days.length);
-    const cells = [`<div class="sl-shiftgrid__corner"></div>`];
-    days.forEach(({ date }) => cells.push(`<div class="sl-shiftgrid__day" role="columnheader">${dayLabel(date)}</div>`));
-    times.shifts.forEach(shift => {
-        const slot = shift.name.split(' ')[0].toLowerCase();
-        cells.push(`<div class="sl-shiftgrid__shift" role="rowheader"><strong>${shift.name}</strong><span>${clockLabel(shift.start)} to ${clockLabel(shift.end)}</span></div>`);
-        days.forEach(({ d, date }) => {
-            const key = `${d}-${slot}`;
-            const label = `${dayLabel(date)}, ${shift.name}`;
-            if (taken.has(key)) {
-                const name = user && taken.get(key);
-                cells.push(`<div class="sl-slot sl-slot--taken" role="gridcell" aria-label="${label}: occupied">Occupied${name ? `<span>${escapeHtml(name)}</span>` : ''}</div>`);
-            } else {
-                cells.push(`<div class="sl-slot sl-slot--open" role="gridcell"><button type="button" class="ocs__btn small accent" data-slot="${key}" aria-label="${label}: open, sign up">Open</button></div>`);
+    const saveHold = next => { hold = next; writeJson(HOLD_KEY + who, next); };
+
+    function releaseIfExpired() {
+        if (hold && !holdActive(hold, Date.now())) {
+            saveHold(null);
+            note.textContent = 'Your 10 minute hold ran out and the spot was released. Pick the shift again to hold it.';
+        }
+    }
+
+    function drawHoldBar() {
+        const active = holdActive(hold, Date.now());
+        holdBar.hidden = !active;
+        if (!active) return;
+        const shift = times.shifts.find(s => s.name.toLowerCase().startsWith(hold.slot));
+        $('shiftHoldText').textContent =
+            `Holding ${shift.name.toLowerCase()} on ${dayName(hold.iso)} (${clockLabel(shift.start)} to ${clockLabel(shift.end)}). ` +
+            `Confirm within ${countdownLabel(hold, Date.now())} or the spot is released.`;
+    }
+
+    function draw() {
+        releaseIfExpired();
+        const now = Date.now();
+        $('shiftMonth').textContent = monthTitle(shown);
+        $('shiftPrev').disabled = shown.year === thisYear && shown.month === thisMonth;
+        const cells = WEEKDAY_HEADS.map(name => `<div class="sl-monthgrid__head" role="columnheader">${name}</div>`);
+        for (const week of monthGrid(shown.year, shown.month)) {
+            for (const iso of week) {
+                if (!iso) { cells.push('<div class="sl-day sl-day--empty" role="gridcell"></div>'); continue; }
+                const slots = SLOTS.map((slot, i) => slotButton({
+                    iso, slot, shift: times.shifts[i],
+                    info: slotState({ iso, slot, today, hold, bookings, now, capacity }),
+                })).join('');
+                cells.push(`<div class="sl-day${iso < today ? ' sl-day--past' : ''}" role="gridcell"><span class="sl-day__num">${Number(iso.slice(8))}</span>${slots}</div>`);
             }
-        });
-    });
-    grid.innerHTML = cells.join('');
+        }
+        grid.innerHTML = cells.join('');
+        drawHoldBar();
+    }
 
     grid.addEventListener('click', event => {
         const button = event.target.closest('button[data-slot]');
-        if (!button) return;
-        if (!user) {
-            window.location.href = grid.dataset.loginUrl;
-            return;
-        }
-        // TODO(shift API): POST /api/shoreline/shifts { key, week } to claim the slot.
-        note.textContent = 'Shift sign-up isn\'t live yet. Sign up as a volunteer and the coordinator will schedule you.';
+        if (!button || button.disabled) return;
+        if (!user) { window.location.href = grid.dataset.loginUrl; return; }
+        // One hold at a time: picking another shift moves the hold there.
+        saveHold(startHold(button.dataset.iso, button.dataset.slot, Date.now(), holdMinutes));
+        note.textContent = `Spot held for ${holdMinutes} minutes. Confirm it below to book the shift.`;
+        draw();
     });
+
+    $('shiftConfirm').addEventListener('click', () => {
+        if (!holdActive(hold, Date.now())) { draw(); return; }
+        // TODO(shift API): POST /api/shoreline/shifts { iso, slot } and use the server's answer.
+        bookings = [...bookings, { iso: hold.iso, slot: hold.slot }];
+        writeJson(BOOKINGS_KEY + who, bookings);
+        saveHold(null);
+        note.textContent = 'Shift booked on this device. It will be shared with Shoreline once shift sign-up is live.';
+        draw();
+    });
+
+    $('shiftCancel').addEventListener('click', () => {
+        saveHold(null);
+        note.textContent = 'Spot released.';
+        draw();
+    });
+
+    const step = delta => {
+        const next = shiftMonth(shown, delta);
+        if (next.year * 12 + next.month < thisYear * 12 + thisMonth) return;
+        shown = next;
+        draw();
+    };
+    $('shiftPrev').addEventListener('click', () => step(-1));
+    $('shiftNext').addEventListener('click', () => step(1));
+
+    // Once a second: tick the countdown, and redraw when a hold runs out.
+    setInterval(() => {
+        if (!hold) return;
+        if (holdActive(hold, Date.now())) drawHoldBar(); else draw();
+    }, 1000);
+
+    draw();
 }
 
 // ---- Volunteer Hub: your shifts and hours ----
